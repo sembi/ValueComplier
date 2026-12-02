@@ -1,0 +1,607 @@
+{
+  "label": "RECORDED SANDBOX RUN — invoice previews, not finalized invoices",
+  "runId": "hybrid_mx5wy8qj_28eu00",
+  "recordedAt": "2026-12-02T09:19:19.167Z",
+  "config": {
+    "meter": {
+      "id": "mtr_test_61VrXdXC8KvqsaNsQ41BNNStq9YfzG3s",
+      "event_name": "vc_credit_unit"
+    },
+    "fixedPrice": {
+      "id": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+      "unit_amount": 2000
+    },
+    "overagePrice": {
+      "id": "price_1Ui9gCBNNStq9YfzSbTwye98",
+      "tiers_mode": "graduated"
+    }
+  },
+  "poll": {
+    "maxAttempts": 18,
+    "intervalMs": 10000
+  },
+  "results": [
+    {
+      "scenarioId": "units_90",
+      "expected": {
+        "quantity": 90,
+        "overage": 0,
+        "fixed": 2000,
+        "total": 2000
+      },
+      "observed": {
+        "meteredQuantity": 90,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "previewTotal": 2000
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_90",
+        "customerId": "cus_VjcwuQeSDpX0iR",
+        "subscriptionId": "sub_1Ui9gDBNNStq9YfzJJJr1ors",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_90",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_yHaSKxjDAHuiP9",
+            "submittedAt": "2026-12-02T09:18:26.202Z"
+          }
+        ],
+        "acceptedUniqueTotal": 90,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51591,
+          "total": 90,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 90,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 517
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2000,
+          "total": 2000,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9Yfzj5qdSQcy",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9Yfz0JeSjgPL",
+              "description": "90 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 90,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_bbdHiNjDUJw93h"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 90,
+          "amount": 0
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.048Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.498Z",
+          "finishedAt": "2026-12-02T09:19:18.606Z"
+        }
+      }
+    },
+    {
+      "scenarioId": "units_95",
+      "expected": {
+        "quantity": 95,
+        "overage": 0,
+        "fixed": 2000,
+        "total": 2000
+      },
+      "observed": {
+        "meteredQuantity": 95,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "previewTotal": 2000
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_95",
+        "customerId": "cus_VjcwEa7WFi6wgM",
+        "subscriptionId": "sub_1Ui9gDBNNStq9YfzTuuAjzc2",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_95",
+            "value": 95,
+            "outcome": "accepted",
+            "stripeRequestId": "req_jNyal5AO1YCplS",
+            "submittedAt": "2026-12-02T09:18:26.402Z"
+          }
+        ],
+        "acceptedUniqueTotal": 95,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51847,
+          "total": 95,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 95,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 467
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2000,
+          "total": 2000,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9YfzjiGnPrrg",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9YfzTI9cKuNe",
+              "description": "95 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 95,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_5Z3InSaq923MLq"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 95,
+          "amount": 0
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.049Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.661Z",
+          "finishedAt": "2026-12-02T09:19:18.975Z"
+        }
+      }
+    },
+    {
+      "scenarioId": "units_100",
+      "expected": {
+        "quantity": 100,
+        "overage": 0,
+        "fixed": 2000,
+        "total": 2000
+      },
+      "observed": {
+        "meteredQuantity": 100,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "previewTotal": 2000
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_100",
+        "customerId": "cus_Vjcw7IP3hSXVv7",
+        "subscriptionId": "sub_1Ui9gDBNNStq9YfzP5B8j5qX",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_100",
+            "value": 100,
+            "outcome": "accepted",
+            "stripeRequestId": "req_8UqPeHMSbK32Mt",
+            "submittedAt": "2026-12-02T09:18:26.347Z"
+          }
+        ],
+        "acceptedUniqueTotal": 100,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51874,
+          "total": 100,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 100,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 503
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2000,
+          "total": 2000,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9Yfz1JYBwNPQ",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9YfzF2ZTu5ke",
+              "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 100,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_8tCswgq89iXXFd"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 100,
+          "amount": 0
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.050Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.595Z",
+          "finishedAt": "2026-12-02T09:19:18.972Z"
+        }
+      }
+    },
+    {
+      "scenarioId": "units_101",
+      "expected": {
+        "quantity": 101,
+        "overage": 20,
+        "fixed": 2000,
+        "total": 2020
+      },
+      "observed": {
+        "meteredQuantity": 101,
+        "meteredAmount": 20,
+        "fixedAmount": 2000,
+        "previewTotal": 2020
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_101",
+        "customerId": "cus_VjcwclxHybdAbX",
+        "subscriptionId": "sub_1Ui9gDBNNStq9Yfz62fOjV2u",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_101",
+            "value": 101,
+            "outcome": "accepted",
+            "stripeRequestId": "req_zm9m9kgteCxO0W",
+            "submittedAt": "2026-12-02T09:18:26.385Z"
+          }
+        ],
+        "acceptedUniqueTotal": 101,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51401,
+          "total": 101,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 101,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 544
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2020,
+          "total": 2020,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9YfzFq8eXWnT",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9YfzXRBV25dG",
+              "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 100,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            },
+            {
+              "id": "il_tmp_1UtOSFBNNStq9YfzbFUl1Eyo",
+              "description": "1 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+              "amount": 20,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_QWdB5Td5HV9MoD"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 101,
+          "amount": 20
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.050Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.639Z",
+          "finishedAt": "2026-12-02T09:19:18.584Z"
+        }
+      }
+    },
+    {
+      "scenarioId": "units_110",
+      "expected": {
+        "quantity": 110,
+        "overage": 200,
+        "fixed": 2000,
+        "total": 2200
+      },
+      "observed": {
+        "meteredQuantity": 110,
+        "meteredAmount": 200,
+        "fixedAmount": 2000,
+        "previewTotal": 2200
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_110",
+        "customerId": "cus_VjcwsJ4LlLDoYd",
+        "subscriptionId": "sub_1Ui9gDBNNStq9YfzOq8u3x1Y",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_110",
+            "value": 110,
+            "outcome": "accepted",
+            "stripeRequestId": "req_hQ5yCvwoDm4OqR",
+            "submittedAt": "2026-12-02T09:18:26.420Z"
+          }
+        ],
+        "acceptedUniqueTotal": 110,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51991,
+          "total": 110,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 110,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 486
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2200,
+          "total": 2200,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9Yfz9ePGmU73",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9YfzHUq7O4Dl",
+              "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 100,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            },
+            {
+              "id": "il_tmp_1UtOSFBNNStq9YfzsismbHvl",
+              "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+              "amount": 200,
+              "currency": "usd",
+              "quantity": 10,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_ThFmOul50s3Xp9"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 110,
+          "amount": 200
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.050Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.690Z",
+          "finishedAt": "2026-12-02T09:19:19.167Z"
+        }
+      }
+    },
+    {
+      "scenarioId": "units_115",
+      "expected": {
+        "quantity": 115,
+        "overage": 300,
+        "fixed": 2000,
+        "total": 2300
+      },
+      "observed": {
+        "meteredQuantity": 115,
+        "meteredAmount": 300,
+        "fixedAmount": 2000,
+        "previewTotal": 2300
+      },
+      "verdict": "pass",
+      "reasons": [],
+      "evidence": {
+        "scenarioId": "units_115",
+        "customerId": "cus_VjcwJK104b8Z4r",
+        "subscriptionId": "sub_1Ui9gDBNNStq9YfzJh3Nk1I4",
+        "submissions": [
+          {
+            "identifier": "hybrid_mx5wy8qj_28eu00-units_115",
+            "value": 115,
+            "outcome": "accepted",
+            "stripeRequestId": "req_lbl7n2nKMTQq5N",
+            "submittedAt": "2026-12-02T09:18:26.387Z"
+          }
+        ],
+        "acceptedUniqueTotal": 115,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 6,
+          "elapsedMs": 51477,
+          "total": 115,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202960000",
+              "aggregated_value": 115,
+              "start_time": 1796202960,
+              "end_time": 1796203260
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 461
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 2300,
+          "total": 2300,
+          "periodStart": 1796203105,
+          "periodEnd": 1798881505,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOSDBNNStq9YfzPISg1LYZ",
+              "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+              "amount": 2000,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+              "periodStart": 1798881505,
+              "periodEnd": 1801559905
+            },
+            {
+              "id": "il_tmp_1UtOSEBNNStq9YfzF5lyg6HZ",
+              "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 100,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            },
+            {
+              "id": "il_tmp_1UtOSFBNNStq9YfzA9ivYQbW",
+              "description": "15 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+              "amount": 300,
+              "currency": "usd",
+              "quantity": 15,
+              "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+              "periodStart": 1796203080,
+              "periodEnd": 1798881480
+            }
+          ],
+          "stripeRequestId": "req_y6D3nPPAEiHVHU"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 115,
+          "amount": 300
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:18:25.050Z",
+          "eventsSubmittedAt": "2026-12-02T09:18:26.637Z",
+          "finishedAt": "2026-12-02T09:19:18.575Z"
+        }
+      }
+    }
+  ]
+}

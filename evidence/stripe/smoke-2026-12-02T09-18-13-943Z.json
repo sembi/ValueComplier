@@ -1,0 +1,271 @@
+{
+  "label": "RECORDED SANDBOX RUN — invoice previews, not finalized invoices",
+  "runId": "smoke_mx5wwfiv_f11b06",
+  "recordedAt": "2026-12-02T09:18:13.942Z",
+  "stripeApiVersion": "2026-11-18.endive",
+  "config": {
+    "meter": {
+      "id": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+      "event_name": "vc_smoke_unit",
+      "created": false
+    },
+    "price": {
+      "id": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+      "unit_amount": 100,
+      "created": false
+    }
+  },
+  "poll": {
+    "maxAttempts": 18,
+    "intervalMs": 10000
+  },
+  "results": [
+    {
+      "id": "two_distinct",
+      "events": [
+        {
+          "identifier": "smoke_mx5wwfiv_f11b06-a1",
+          "value": 1
+        },
+        {
+          "identifier": "smoke_mx5wwfiv_f11b06-a2",
+          "value": 1
+        }
+      ],
+      "expected": {
+        "quantity": 2,
+        "amount": 200
+      },
+      "evidence": {
+        "scenarioId": "two_distinct",
+        "customerId": "cus_VjcuzIPc7OjfQE",
+        "subscriptionId": "sub_1Ui9eqBNNStq9YfzUZvWmVD0",
+        "submissions": [
+          {
+            "identifier": "smoke_mx5wwfiv_f11b06-a1",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_j70m7T3g75lh5q",
+            "submittedAt": "2026-12-02T09:17:00.446Z"
+          },
+          {
+            "identifier": "smoke_mx5wwfiv_f11b06-a2",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_wcOe8ms9rZHBoN",
+            "submittedAt": "2026-12-02T09:17:00.740Z"
+          }
+        ],
+        "acceptedUniqueTotal": 2,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 7,
+          "elapsedMs": 62205,
+          "total": 2,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202840000",
+              "aggregated_value": 2,
+              "start_time": 1796202840,
+              "end_time": 1796203200
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 494
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 200,
+          "total": 200,
+          "periodStart": 1796203019,
+          "periodEnd": 1798881419,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOQpBNNStq9YfzPJ4N1Jk9",
+              "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+              "amount": 200,
+              "currency": "usd",
+              "quantity": 2,
+              "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+              "periodStart": 1796202960,
+              "periodEnd": 1798881360
+            }
+          ],
+          "stripeRequestId": "req_tjQ98wnlrmnq5k"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 2,
+          "amount": 200
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:16:59.369Z",
+          "eventsSubmittedAt": "2026-12-02T09:17:01.015Z",
+          "finishedAt": "2026-12-02T09:18:03.714Z"
+        }
+      },
+      "verdict": "pass",
+      "reasons": []
+    },
+    {
+      "id": "duplicate_delivery",
+      "events": [
+        {
+          "identifier": "smoke_mx5wwfiv_f11b06-b1",
+          "value": 1
+        },
+        {
+          "identifier": "smoke_mx5wwfiv_f11b06-b1",
+          "value": 1
+        }
+      ],
+      "expected": {
+        "quantity": 1,
+        "amount": 100
+      },
+      "evidence": {
+        "scenarioId": "duplicate_delivery",
+        "customerId": "cus_Vjcu3EnaNRvLXU",
+        "subscriptionId": "sub_1Ui9epBNNStq9YfzuVbImGw6",
+        "submissions": [
+          {
+            "identifier": "smoke_mx5wwfiv_f11b06-b1",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_Ysap0fQXPh4EBw",
+            "submittedAt": "2026-12-02T09:17:00.420Z"
+          },
+          {
+            "identifier": "smoke_mx5wwfiv_f11b06-b1",
+            "value": 1,
+            "outcome": "rejected",
+            "stripeRequestId": "req_XWbUMmJHbnLxyu",
+            "error": {
+              "type": "StripeInvalidRequestError",
+              "message": "[req_XWbUMmJHbnLxyu] An event already exists with identifier smoke_mx5wwfiv_f11b06-b1.",
+              "statusCode": 400
+            },
+            "submittedAt": "2026-12-02T09:17:00.727Z"
+          }
+        ],
+        "acceptedUniqueTotal": 1,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 8,
+          "elapsedMs": 72461,
+          "total": 1,
+          "summaries": [
+            {
+              "id": "mtrusg_test_1796202840000",
+              "aggregated_value": 1,
+              "start_time": 1796202840,
+              "end_time": 1796203200
+            }
+          ]
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 501
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 100,
+          "total": 100,
+          "periodStart": 1796203019,
+          "periodEnd": 1798881419,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOQpBNNStq9YfziWpi33fa",
+              "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+              "amount": 100,
+              "currency": "usd",
+              "quantity": 1,
+              "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+              "periodStart": 1796202960,
+              "periodEnd": 1798881360
+            }
+          ],
+          "stripeRequestId": "req_O5ZRisIGWBgEBL"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 1,
+          "amount": 100
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:16:59.370Z",
+          "eventsSubmittedAt": "2026-12-02T09:17:00.980Z",
+          "finishedAt": "2026-12-02T09:18:13.942Z"
+        }
+      },
+      "verdict": "pass",
+      "reasons": []
+    },
+    {
+      "id": "zero_usage",
+      "events": [],
+      "expected": {
+        "quantity": 0,
+        "amount": 0
+      },
+      "evidence": {
+        "scenarioId": "zero_usage",
+        "customerId": "cus_VjcupaGtuNt6zL",
+        "subscriptionId": "sub_1Ui9epBNNStq9YfzHU5L5nF3",
+        "submissions": [],
+        "acceptedUniqueTotal": 0,
+        "summaryPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 235,
+          "total": 0,
+          "summaries": []
+        },
+        "previewPoll": {
+          "status": "settled",
+          "attempts": 1,
+          "elapsedMs": 748
+        },
+        "preview": {
+          "kind": "invoice_preview",
+          "currency": "usd",
+          "subtotal": 0,
+          "total": 0,
+          "periodStart": 1796203019,
+          "periodEnd": 1798881419,
+          "lines": [
+            {
+              "id": "il_tmp_1UtOQpBNNStq9YfzNhkQPIal",
+              "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+              "amount": 0,
+              "currency": "usd",
+              "quantity": 0,
+              "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+              "periodStart": 1796202960,
+              "periodEnd": 1798881360
+            }
+          ],
+          "stripeRequestId": "req_cEvEl27lCwfe1O"
+        },
+        "metered": {
+          "present": true,
+          "quantity": 0,
+          "amount": 0
+        },
+        "timings": {
+          "startedAt": "2026-12-02T09:16:59.371Z",
+          "eventsSubmittedAt": "2026-12-02T09:17:00.423Z",
+          "finishedAt": "2026-12-02T09:17:01.406Z"
+        }
+      },
+      "verdict": "pass",
+      "reasons": []
+    }
+  ]
+}

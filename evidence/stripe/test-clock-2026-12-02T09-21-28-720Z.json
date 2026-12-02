@@ -1,0 +1,99 @@
+{
+  "label": "RECORDED SANDBOX RUN — subscription-generated invoice via test clock",
+  "runId": "clock_mx5x04r1_1zsq1e",
+  "recordedAt": "2026-12-02T09:21:28.720Z",
+  "clock": "clock_1Ui9hcBNNStq9YfzpVHnvut4",
+  "customer": "cus_VjcxUA1zAEa3I2",
+  "subscription": "sub_1Ui9hdBNNStq9YfzOr6ki99M",
+  "submission": {
+    "identifier": "clock_mx5x04r1_1zsq1e-u",
+    "value": 110,
+    "outcome": "accepted",
+    "stripeRequestId": "req_gm5OTFj3gXUQBi",
+    "submittedAt": "2026-12-02T09:19:54.221Z"
+  },
+  "summary": {
+    "status": "settled",
+    "total": 110,
+    "elapsedMs": 62072
+  },
+  "advances": [
+    "settled",
+    "settled"
+  ],
+  "expected": {
+    "meteredQuantity": 110,
+    "meteredAmount": 200,
+    "fixedAmount": 2000
+  },
+  "observed": {
+    "meteredQty": 110,
+    "meteredAmt": 200,
+    "fixedAmt": 2000,
+    "cycleInvoice": "in_1Ui9ioBNNStq9Yfzn2lXFGvb",
+    "cycleStatus": "open"
+  },
+  "verdict": "pass",
+  "invoices": [
+    {
+      "id": "in_1Ui9ioBNNStq9Yfzn2lXFGvb",
+      "status": "open",
+      "billing_reason": "subscription_cycle",
+      "total": 2200,
+      "period_start": 1796203192,
+      "period_end": 1798881592,
+      "lines": [
+        {
+          "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+          "quantity": 1,
+          "amount": 2000,
+          "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+          "period": {
+            "end": 1801559992,
+            "start": 1798881592
+          }
+        },
+        {
+          "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+          "quantity": 100,
+          "amount": 0,
+          "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+          "period": {
+            "end": 1798881540,
+            "start": 1796203140
+          }
+        },
+        {
+          "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+          "quantity": 10,
+          "amount": 200,
+          "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+          "period": {
+            "end": 1798881540,
+            "start": 1796203140
+          }
+        }
+      ]
+    },
+    {
+      "id": "in_1Ui9hdBNNStq9Yfzo1274rZB",
+      "status": "open",
+      "billing_reason": "subscription_create",
+      "total": 2000,
+      "period_start": 1796203192,
+      "period_end": 1796203192,
+      "lines": [
+        {
+          "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+          "quantity": 1,
+          "amount": 2000,
+          "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+          "period": {
+            "end": 1798881592,
+            "start": 1796203192
+          }
+        }
+      ]
+    }
+  ]
+}
