@@ -62,3 +62,28 @@ settled in ~62 s. Stripe aggregate == ResolveAI ledger in every case; v1.2.0 pre
 $12.00 vs $6.00 expected under the frozen policy; v1.1.0 vs v1.2.0 for identical activity:
 $0.00 vs $2.00. A transport-level resend of the same usage identifier was rejected by Stripe
 (HTTP 400), consistent with the smoke test. Details: `docs/RESOLVEAI.md`.
+
+## ResolveAI agent-discovered behaviours → Stripe (`sandbox:resolveai --cases …d1…,…d2…`)
+Evidence `evidence/stripe/resolveai-2026-12-02T11-07-24-821Z.json`, 4 isolated customers, all settled:
+- **d1 (historical closure redelivered after AI involvement changed):**
+  - v1.2.0: 1 unit → $2.00, expected $0.00 under every defined policy.
+  - v1.1.0: also $2.00.
+- **d2 (approved AI-executed refund, no conversational answer):**
+  - v1.2.0: 0 units → $0.00, expected $2.00 under the example policy.
+  - v1.0.0: bills customer confirmations, so $2.00 (match).
+
+## CreditStack credit consumption → Stripe hybrid price (`npm run sandbox:creditstack`)
+Run `cs_mx616h5c_7lsuve`, 11 isolated customers on the Phase 1 hybrid config (`vc_credit_unit`,
+$20 fixed fee, graduated 100 × $0 then $0.20). All settled in about 2 min; the Stripe aggregate
+equalled the app ledger in every case.
+- **What was sent:** total raw units including prior usage in the period; Stripe computed the
+  overage. Tier lines were summed per price, and the fixed fee (next period) was judged separately,
+  as in Phase 1.
+- **Required evidence types:**
+  - correct usage and correct invoice: v1.1.0 c1, 110 units, $22.00;
+  - wrong usage and wrong invoice: v1.1.0 c2, 115 vs 110, $23.00 vs $22.00;
+  - **wrong usage, correct invoice**: v1.1.0 c3, 95 vs 90 credits, $20.00 = $20.00, flagged on
+    quantity;
+  - allowance boundaries: c4 100 → $20.00 and c5 101 → $20.20.
+- **Paired automatic-retry regression:** the same request gives v1.0.0 $22.00 vs v1.1.0 $23.00.
+- Details: `docs/CREDITSTACK.md`.

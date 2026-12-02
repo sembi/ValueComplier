@@ -1,0 +1,1393 @@
+{
+  "label": "RECORDED SANDBOX RUN — CreditStack credit consumption → Stripe $20 + graduated meter; invoice PREVIEWS, not finalized invoices",
+  "runId": "cs_mx616h5c_7lsuve",
+  "recordedAt": "2026-12-02T11:18:45.578Z",
+  "approvedPolicy": "successful_pages",
+  "alternativePolicy": "all_attempts",
+  "config": {
+    "meter": "mtr_test_61VrXdXC8KvqsaNsQ41BNNStq9YfzG3s",
+    "fixedPrice": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+    "graduatedPrice": "price_1Ui9gCBNNStq9YfzSbTwye98",
+    "tiers": [
+      {
+        "flat_amount": null,
+        "flat_amount_decimal": null,
+        "unit_amount": 0,
+        "unit_amount_decimal": "0",
+        "up_to": 100
+      },
+      {
+        "flat_amount": null,
+        "flat_amount_decimal": null,
+        "unit_amount": 20,
+        "unit_amount_decimal": "20",
+        "up_to": null
+      }
+    ]
+  },
+  "poll": {
+    "maxAttempts": 18,
+    "intervalMs": 10000
+  },
+  "results": [
+    {
+      "caseId": "v1.1.0.c1_all_success",
+      "ref": "v1.1.0",
+      "scenarioId": "c1_all_success",
+      "title": "90 prior units + 20 successful pages",
+      "application": {
+        "units": 110,
+        "usageRecords": 110,
+        "attempts": 110,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c1_all_success.s2.555bddb20360e148",
+          "value": 90,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c1_all_success.s4.a9db1badaa7a0b92",
+          "value": 20,
+          "step": 4,
+          "firstKey": "attempt:att_0091",
+          "lastKey": "attempt:att_0110"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqeYVkLAwxYf",
+        "subscriptionId": "sub_1UiBWlBNNStq9Yfz9DTpHVif",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c1_all_success.s2.555bddb20360e148",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_4VeQR5gChgapLe",
+            "submittedAt": "2026-12-02T11:16:48.039Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c1_all_success.s4.a9db1badaa7a0b92",
+            "value": 20,
+            "outcome": "accepted",
+            "stripeRequestId": "req_LrMOMYYITlwXRd",
+            "submittedAt": "2026-12-02T11:16:48.273Z"
+          }
+        ],
+        "aggregate": 110,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51574,
+        "previewStatus": "settled",
+        "meteredQuantity": 110,
+        "meteredAmount": 200,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9YfzKFK1y7l4",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9YfzvfN5u9jP",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          },
+          {
+            "id": "il_tmp_1UtQInBNNStq9YfzzvjPz3ok",
+            "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 10,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2200
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2200
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.c2_retry_recovers",
+      "ref": "v1.1.0",
+      "scenarioId": "c2_retry_recovers",
+      "title": "90 prior + 20 pages, five fail then succeed on retry",
+      "application": {
+        "units": 115,
+        "usageRecords": 115,
+        "attempts": 115,
+        "automaticRetries": 5,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c2_retry_recovers.s2.555bddb20360e148",
+          "value": 90,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c2_retry_recovers.s4.4860cd7afe0d07ee",
+          "value": 25,
+          "step": 4,
+          "firstKey": "attempt:att_0091",
+          "lastKey": "attempt:att_0115"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqxGv6RUsqzv",
+        "subscriptionId": "sub_1UiBWlBNNStq9Yfz3LN5IFBw",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c2_retry_recovers.s2.555bddb20360e148",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_ldoTM8i4XbHXpL",
+            "submittedAt": "2026-12-02T11:16:48.105Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c2_retry_recovers.s4.4860cd7afe0d07ee",
+            "value": 25,
+            "outcome": "accepted",
+            "stripeRequestId": "req_XcYiPwdWNDI4ke",
+            "submittedAt": "2026-12-02T11:16:48.384Z"
+          }
+        ],
+        "aggregate": 115,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 41241,
+        "previewStatus": "settled",
+        "meteredQuantity": 115,
+        "meteredAmount": 300,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2300,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9YfzNiCTCutU",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9YfzRWvzGGzp",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          },
+          {
+            "id": "il_tmp_1UtQInBNNStq9YfzLbQ6x44F",
+            "description": "15 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 300,
+            "currency": "usd",
+            "quantity": 15,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 115 > expected 110"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": false,
+          "stripeInvoice": 2300
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 115,
+            "overage": 300,
+            "invoice": 2300
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2300
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.c3_retry_recovers_70",
+      "ref": "v1.1.0",
+      "scenarioId": "c3_retry_recovers_70",
+      "title": "70 prior + the same retry scenario",
+      "application": {
+        "units": 95,
+        "usageRecords": 95,
+        "attempts": 95,
+        "automaticRetries": 5,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c3_retry_recovers_70.s2.81864813598961da",
+          "value": 70,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0070"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c3_retry_recovers_70.s4.30b3938220fb51c4",
+          "value": 25,
+          "step": 4,
+          "firstKey": "attempt:att_0071",
+          "lastKey": "attempt:att_0095"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqrSZgrtZS89",
+        "subscriptionId": "sub_1UiBWlBNNStq9Yfzypl5nTXR",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c3_retry_recovers_70.s2.81864813598961da",
+            "value": 70,
+            "outcome": "accepted",
+            "stripeRequestId": "req_H4CaXzQSEOg7zF",
+            "submittedAt": "2026-12-02T11:16:48.321Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c3_retry_recovers_70.s4.30b3938220fb51c4",
+            "value": 25,
+            "outcome": "accepted",
+            "stripeRequestId": "req_FIwP94Llh4N05c",
+            "submittedAt": "2026-12-02T11:16:48.564Z"
+          }
+        ],
+        "aggregate": 95,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 41167,
+        "previewStatus": "settled",
+        "meteredQuantity": 95,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2000,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9YfzgKeXLjSd",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9YfzRcupbSOs",
+            "description": "95 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 95,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 90,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 95 > expected 90"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 95,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.c4_boundary_99",
+      "ref": "v1.1.0",
+      "scenarioId": "c4_boundary_99",
+      "title": "99 prior + one successful page",
+      "application": {
+        "units": 100,
+        "usageRecords": 100,
+        "attempts": 100,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c4_boundary_99.s2.a219c6063b99f5cd",
+          "value": 99,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0099"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c4_boundary_99.s4.bc137157bfb8cb10",
+          "value": 1,
+          "step": 4,
+          "firstKey": "attempt:att_0100",
+          "lastKey": "attempt:att_0100"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqtMsHrCM1FN",
+        "subscriptionId": "sub_1UiBWlBNNStq9YfzBlqfeSGw",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c4_boundary_99.s2.a219c6063b99f5cd",
+            "value": 99,
+            "outcome": "accepted",
+            "stripeRequestId": "req_ckdOvICJ6DjkHD",
+            "submittedAt": "2026-12-02T11:16:48.503Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c4_boundary_99.s4.bc137157bfb8cb10",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_AJjVMsN4yHlmWu",
+            "submittedAt": "2026-12-02T11:16:48.774Z"
+          }
+        ],
+        "aggregate": 100,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51238,
+        "previewStatus": "settled",
+        "meteredQuantity": 100,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2000,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9YfzRMPEnbU5",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9YfzbHwxd2hS",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 100,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 100,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.c5_boundary_100",
+      "ref": "v1.1.0",
+      "scenarioId": "c5_boundary_100",
+      "title": "100 prior + one successful page",
+      "application": {
+        "units": 101,
+        "usageRecords": 101,
+        "attempts": 101,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c5_boundary_100.s2.8660399a4074d09f",
+          "value": 100,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0100"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c5_boundary_100.s4.bfbbca89b0aaaa9a",
+          "value": 1,
+          "step": 4,
+          "firstKey": "attempt:att_0101",
+          "lastKey": "attempt:att_0101"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqF8zfZEfHFY",
+        "subscriptionId": "sub_1UiBWlBNNStq9YfziNzMJG5e",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c5_boundary_100.s2.8660399a4074d09f",
+            "value": 100,
+            "outcome": "accepted",
+            "stripeRequestId": "req_D6poiO5Vrns2Fp",
+            "submittedAt": "2026-12-02T11:16:48.323Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c5_boundary_100.s4.bfbbca89b0aaaa9a",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_IPoi0jGQGacIVO",
+            "submittedAt": "2026-12-02T11:16:48.575Z"
+          }
+        ],
+        "aggregate": 101,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51398,
+        "previewStatus": "settled",
+        "meteredQuantity": 101,
+        "meteredAmount": 20,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2020,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9Yfz4PbwqqX8",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9YfzhbvLniNK",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          },
+          {
+            "id": "il_tmp_1UtQInBNNStq9YfzJxYlGxz9",
+            "description": "1 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 20,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 101,
+            "overage": 20,
+            "invoice": 2020
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2020
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 101,
+            "overage": 20,
+            "invoice": 2020
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2020
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.c6_unrecovered_failures",
+      "ref": "v1.1.0",
+      "scenarioId": "c6_unrecovered_failures",
+      "title": "90 prior + 15 successes and five unrecovered failures",
+      "application": {
+        "units": 110,
+        "usageRecords": 110,
+        "attempts": 110,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c6_unrecovered_failures.s2.555bddb20360e148",
+          "value": 90,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c6_unrecovered_failures.s4.a9db1badaa7a0b92",
+          "value": 20,
+          "step": 4,
+          "firstKey": "attempt:att_0091",
+          "lastKey": "attempt:att_0110"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeqtyJqbEiEGH",
+        "subscriptionId": "sub_1UiBWlBNNStq9YfzlO3S4oAL",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c6_unrecovered_failures.s2.555bddb20360e148",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_kuHbzhht2oWQys",
+            "submittedAt": "2026-12-02T11:16:48.407Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.c6_unrecovered_failures.s4.a9db1badaa7a0b92",
+            "value": 20,
+            "outcome": "accepted",
+            "stripeRequestId": "req_zceGGPE4dHKyqH",
+            "submittedAt": "2026-12-02T11:16:48.669Z"
+          }
+        ],
+        "aggregate": 110,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51588,
+        "previewStatus": "settled",
+        "meteredQuantity": 110,
+        "meteredAmount": 200,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888607,
+          "end": 1801567007
+        },
+        "previewTotal": 2200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQIlBNNStq9YfzoqTAkQXH",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888607,
+            "periodEnd": 1801567007
+          },
+          {
+            "id": "il_tmp_1UtQImBNNStq9Yfz1zwqEziw",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          },
+          {
+            "id": "il_tmp_1UtQInBNNStq9YfzH2AEv7e9",
+            "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 10,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210160,
+            "periodEnd": 1798888560
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 105,
+            "overage": 100,
+            "invoice": 2100
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 110 > expected 105"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": false,
+          "stripeInvoice": 2200
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2200
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.c2_retry_recovers",
+      "ref": "v1.2.0",
+      "scenarioId": "c2_retry_recovers",
+      "title": "90 prior + 20 pages, five fail then succeed on retry",
+      "application": {
+        "units": 110,
+        "usageRecords": 110,
+        "attempts": 115,
+        "automaticRetries": 5,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c2_retry_recovers.s2.a83ee27e7be8da32",
+          "value": 90,
+          "step": 2,
+          "firstKey": "page:pg_0001",
+          "lastKey": "page:pg_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c2_retry_recovers.s4.79d1cf0e478bc6f5",
+          "value": 20,
+          "step": 4,
+          "firstKey": "page:pg_0091",
+          "lastKey": "page:pg_0110"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjerOUhJkrffjj",
+        "subscriptionId": "sub_1UiBXTBNNStq9YfzFM4JhsUM",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c2_retry_recovers.s2.a83ee27e7be8da32",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_Nsys1Xkjp7FSmW",
+            "submittedAt": "2026-12-02T11:17:31.560Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c2_retry_recovers.s4.79d1cf0e478bc6f5",
+            "value": 20,
+            "outcome": "accepted",
+            "stripeRequestId": "req_WI5enirQHsPuZU",
+            "submittedAt": "2026-12-02T11:17:31.887Z"
+          }
+        ],
+        "aggregate": 110,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 72249,
+        "previewStatus": "settled",
+        "meteredQuantity": 110,
+        "meteredAmount": 200,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888651,
+          "end": 1801567051
+        },
+        "previewTotal": 2200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQJTBNNStq9Yfz0sVhl33y",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888651,
+            "periodEnd": 1801567051
+          },
+          {
+            "id": "il_tmp_1UtQJUBNNStq9YfzELIWxkIR",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          },
+          {
+            "id": "il_tmp_1UtQJVBNNStq9YfzJB0z5hiy",
+            "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 10,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2200
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 115,
+            "overage": 300,
+            "invoice": 2300
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 110 < expected 115"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": false,
+          "stripeInvoice": 2200
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.c3_retry_recovers_70",
+      "ref": "v1.2.0",
+      "scenarioId": "c3_retry_recovers_70",
+      "title": "70 prior + the same retry scenario",
+      "application": {
+        "units": 90,
+        "usageRecords": 90,
+        "attempts": 95,
+        "automaticRetries": 5,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c3_retry_recovers_70.s2.e0df8e96307d5b68",
+          "value": 70,
+          "step": 2,
+          "firstKey": "page:pg_0001",
+          "lastKey": "page:pg_0070"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c3_retry_recovers_70.s4.e328d33a7e76e8d3",
+          "value": 20,
+          "step": 4,
+          "firstKey": "page:pg_0071",
+          "lastKey": "page:pg_0090"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjerZJIn8MHUoF",
+        "subscriptionId": "sub_1UiBXTBNNStq9YfzOTH9Or5P",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c3_retry_recovers_70.s2.e0df8e96307d5b68",
+            "value": 70,
+            "outcome": "accepted",
+            "stripeRequestId": "req_v4eentUiQnQ86n",
+            "submittedAt": "2026-12-02T11:17:31.698Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c3_retry_recovers_70.s4.e328d33a7e76e8d3",
+            "value": 20,
+            "outcome": "accepted",
+            "stripeRequestId": "req_4mrRvr9fCcLwvC",
+            "submittedAt": "2026-12-02T11:17:31.949Z"
+          }
+        ],
+        "aggregate": 90,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 41216,
+        "previewStatus": "settled",
+        "meteredQuantity": 90,
+        "meteredAmount": 0,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888651,
+          "end": 1801567051
+        },
+        "previewTotal": 2000,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQJTBNNStq9YfznDIjlRYK",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888651,
+            "periodEnd": 1801567051
+          },
+          {
+            "id": "il_tmp_1UtQJUBNNStq9YfzVEA1ybkW",
+            "description": "90 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 90,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 90,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 95,
+            "overage": 0,
+            "invoice": 2000
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 90 < expected 95"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": true,
+          "stripeInvoice": 2000
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.c5_boundary_100",
+      "ref": "v1.2.0",
+      "scenarioId": "c5_boundary_100",
+      "title": "100 prior + one successful page",
+      "application": {
+        "units": 101,
+        "usageRecords": 101,
+        "attempts": 101,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c5_boundary_100.s2.5f808f613a1af4ad",
+          "value": 100,
+          "step": 2,
+          "firstKey": "page:pg_0001",
+          "lastKey": "page:pg_0100"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c5_boundary_100.s4.10a51d78356182c2",
+          "value": 1,
+          "step": 4,
+          "firstKey": "page:pg_0101",
+          "lastKey": "page:pg_0101"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_Vjer5Th7489IO1",
+        "subscriptionId": "sub_1UiBXdBNNStq9YfzoQWpxWGZ",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c5_boundary_100.s2.5f808f613a1af4ad",
+            "value": 100,
+            "outcome": "accepted",
+            "stripeRequestId": "req_rkKPgsylKcwRSL",
+            "submittedAt": "2026-12-02T11:17:41.923Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.2.0.c5_boundary_100.s4.10a51d78356182c2",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_jIhPqz2O0atiPz",
+            "submittedAt": "2026-12-02T11:17:42.216Z"
+          }
+        ],
+        "aggregate": 101,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 62622,
+        "previewStatus": "settled",
+        "meteredQuantity": 101,
+        "meteredAmount": 20,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888661,
+          "end": 1801567061
+        },
+        "previewTotal": 2020,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQJdBNNStq9YfzGc5u1blb",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888661,
+            "periodEnd": 1801567061
+          },
+          {
+            "id": "il_tmp_1UtQJeBNNStq9Yfz3r2sJwBK",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          },
+          {
+            "id": "il_tmp_1UtQJfBNNStq9YfzBIX8SJhd",
+            "description": "1 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 20,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 101,
+            "overage": 20,
+            "invoice": 2020
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2020
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 101,
+            "overage": 20,
+            "invoice": 2020
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2020
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.p1_auto_retry_regression",
+      "ref": "v1.0.0",
+      "scenarioId": "p1_auto_retry_regression",
+      "title": "Paired: automatic retries, no manual retry",
+      "application": {
+        "units": 110,
+        "usageRecords": 110,
+        "attempts": 110,
+        "automaticRetries": 0,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.0.0.p1_auto_retry_regression.s2.555bddb20360e148",
+          "value": 90,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.0.0.p1_auto_retry_regression.s4.a9db1badaa7a0b92",
+          "value": 20,
+          "step": 4,
+          "firstKey": "attempt:att_0091",
+          "lastKey": "attempt:att_0110"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_VjeragnkDddYnP",
+        "subscriptionId": "sub_1UiBXdBNNStq9Yfz5sL8TN2T",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.0.0.p1_auto_retry_regression.s2.555bddb20360e148",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_NGYlE1cgteDFip",
+            "submittedAt": "2026-12-02T11:17:41.727Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.0.0.p1_auto_retry_regression.s4.a9db1badaa7a0b92",
+            "value": 20,
+            "outcome": "accepted",
+            "stripeRequestId": "req_buJyoaxrIk3eEp",
+            "submittedAt": "2026-12-02T11:17:41.981Z"
+          }
+        ],
+        "aggregate": 110,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61974,
+        "previewStatus": "settled",
+        "meteredQuantity": 110,
+        "meteredAmount": 200,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888661,
+          "end": 1801567061
+        },
+        "previewTotal": 2200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQJdBNNStq9YfzzIc1wfSG",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888661,
+            "periodEnd": 1801567061
+          },
+          {
+            "id": "il_tmp_1UtQJeBNNStq9Yfz2IKWou6e",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          },
+          {
+            "id": "il_tmp_1UtQJfBNNStq9YfzhA4LXmix",
+            "description": "10 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 10,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 105,
+            "overage": 100,
+            "invoice": 2100
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 110 > expected 105"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": false,
+          "stripeInvoice": 2200
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2200
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.p1_auto_retry_regression",
+      "ref": "v1.1.0",
+      "scenarioId": "p1_auto_retry_regression",
+      "title": "Paired: automatic retries, no manual retry",
+      "application": {
+        "units": 115,
+        "usageRecords": 115,
+        "attempts": 115,
+        "automaticRetries": 5,
+        "manualRetries": 0,
+        "ignoredDuplicates": 0,
+        "periods": [
+          "bpr_0001"
+        ]
+      },
+      "meterEvents": [
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.p1_auto_retry_regression.s2.555bddb20360e148",
+          "value": 90,
+          "step": 2,
+          "firstKey": "attempt:att_0001",
+          "lastKey": "attempt:att_0090"
+        },
+        {
+          "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.p1_auto_retry_regression.s4.4860cd7afe0d07ee",
+          "value": 25,
+          "step": 4,
+          "firstKey": "attempt:att_0091",
+          "lastKey": "attempt:att_0115"
+        }
+      ],
+      "stripe": {
+        "customerId": "cus_Vjeru8LGkq2mdh",
+        "subscriptionId": "sub_1UiBXdBNNStq9Yfz8SKPhdHg",
+        "submissions": [
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.p1_auto_retry_regression.s2.555bddb20360e148",
+            "value": 90,
+            "outcome": "accepted",
+            "stripeRequestId": "req_xnD12Y71txWGFF",
+            "submittedAt": "2026-12-02T11:17:41.946Z"
+          },
+          {
+            "identifier": "cs.cs_mx616h5c_7lsuve.v1.1.0.p1_auto_retry_regression.s4.4860cd7afe0d07ee",
+            "value": 25,
+            "outcome": "accepted",
+            "stripeRequestId": "req_i6Hmoa7SbJWOFj",
+            "submittedAt": "2026-12-02T11:17:42.198Z"
+          }
+        ],
+        "aggregate": 115,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61945,
+        "previewStatus": "settled",
+        "meteredQuantity": 115,
+        "meteredAmount": 300,
+        "fixedAmount": 2000,
+        "fixedPeriod": {
+          "start": 1798888661,
+          "end": 1801567061
+        },
+        "previewTotal": 2300,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtQJdBNNStq9YfzGDu3XbRm",
+            "description": "1 × CreditStack plan: $20/month (at $20.00 / month)",
+            "amount": 2000,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9gCBNNStq9YfzpuCi0qxG",
+            "periodStart": 1798888661,
+            "periodEnd": 1801567061
+          },
+          {
+            "id": "il_tmp_1UtQJeBNNStq9YfzBgWLK3CQ",
+            "description": "100 × CreditStack credits: 100 included, then $0.20 (Tier 1 at $0.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 100,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          },
+          {
+            "id": "il_tmp_1UtQJfBNNStq9YfzktXR2Na8",
+            "description": "15 × CreditStack credits: 100 included, then $0.20 (Tier 2 at $0.20 / month)",
+            "amount": 300,
+            "currency": "usd",
+            "quantity": 15,
+            "priceId": "price_1Ui9gCBNNStq9YfzSbTwye98",
+            "periodStart": 1796210220,
+            "periodEnd": 1798888620
+          }
+        ]
+      },
+      "verdicts": {
+        "successful_pages": {
+          "expected": {
+            "units": 110,
+            "overage": 200,
+            "invoice": 2200
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 115 > expected 110"
+          ],
+          "usageMatches": false,
+          "invoiceMatches": false,
+          "stripeInvoice": 2300
+        },
+        "all_attempts": {
+          "expected": {
+            "units": 115,
+            "overage": 300,
+            "invoice": 2300
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": [],
+          "usageMatches": true,
+          "invoiceMatches": true,
+          "stripeInvoice": 2300
+        }
+      }
+    }
+  ]
+}

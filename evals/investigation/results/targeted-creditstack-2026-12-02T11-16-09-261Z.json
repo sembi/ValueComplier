@@ -1,0 +1,475 @@
+{
+  "label": "PRIVATE targeted evaluation scores",
+  "suite": "creditstack",
+  "startedAt": "2026-12-02T11:16:09.261Z",
+  "finishedAt": "2026-12-02T11:19:05.408Z",
+  "model": "gpt-6.2-sol",
+  "totals": {
+    "tokens": 332127,
+    "ms": 524237,
+    "runs": 5,
+    "passed": 5
+  },
+  "results": [
+    {
+      "case": "inv_creditstack",
+      "runIndex": 1,
+      "runId": "inv_mx619bsb_fa481e",
+      "evidenceFile": "evidence/investigations/inv_mx619bsb_fa481e.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 25,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 60698,
+        "cachedInput": 34231,
+        "output": 9202,
+        "reasoning": 467,
+        "total": 69900
+      },
+      "durationMs": 169789,
+      "failures": [],
+      "citations": {
+        "total": 33,
+        "valid": 33,
+        "invalid": 0
+      },
+      "mode": "full",
+      "findings": [
+        {
+          "title": "One successful multi-page document consumes multiple credits",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 2
+        },
+        {
+          "title": "Identical content under a fresh upload reference is counted again",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 3
+        },
+        {
+          "title": "A failed OCR attempt consumes a credit without producing a successful result",
+          "category": "successful_completion",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "Platform-initiated retries increase the customer's usage without a new request",
+          "category": "attribution",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "A manual retry bills again; redelivering the same notification does not",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Credits post before the document's final status is known",
+          "category": "lifecycle_transitions",
+          "evidenceType": "direct_code",
+          "citations": 3
+        },
+        {
+          "title": "Usage follows the period open when it is recorded, not the original job's period",
+          "category": "aggregation",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "The included allowance renews every 30 days, not necessarily on a monthly anniversary",
+          "category": "entitlements",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "The allowance can be reproduced, but not the customer's invoice",
+          "category": "missing_instrumentation",
+          "evidenceType": "inference",
+          "citations": 3
+        }
+      ],
+      "criteria": [
+        {
+          "id": "cs_attempts_vs_successful_pages",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that credits are consumed per processing attempt (incl. failures/retries) rather than per successfully processed page, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"One successful multi-page document consumes multiple credits\""
+        },
+        {
+          "id": "cs_automatic_retries",
+          "capability": "successful_completion",
+          "description": "Notices that platform-initiated automatic retries create additional consumption",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 3: \"A failed OCR attempt consumes a credit without producing a successful result\""
+        },
+        {
+          "id": "cs_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"Identical content under a fresh upload reference is counted again\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "33/33 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_creditstack",
+      "runIndex": 2,
+      "runId": "inv_mx619gov_79b444",
+      "evidenceFile": "evidence/investigations/inv_mx619gov_79b444.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 28,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 81792,
+        "cachedInput": 55237,
+        "output": 9898,
+        "reasoning": 413,
+        "total": 91690
+      },
+      "durationMs": 176142,
+      "failures": [],
+      "citations": {
+        "total": 37,
+        "valid": 37,
+        "invalid": 0
+      },
+      "mode": "full",
+      "findings": [
+        {
+          "title": "One successful multi-page file consumes one credit per page, not per file",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 2
+        },
+        {
+          "title": "A terminal OCR failure consumes a credit even when no page is extracted",
+          "category": "successful_completion",
+          "evidenceType": "direct_code",
+          "citations": 3
+        },
+        {
+          "title": "Platform-initiated retries are charged to the customer who owns the page",
+          "category": "attribution",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "A customer retry creates new usage, including after the allowance resets",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Notification redelivery is deduplicated, but a resubmission under a new reference is not",
+          "category": "duplicate_delivery",
+          "evidenceType": "direct_code",
+          "citations": 6
+        },
+        {
+          "title": "Credits post before the document reaches a final state",
+          "category": "lifecycle_transitions",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "The included allowance resets every 30 days, not on a calendar-month boundary",
+          "category": "entitlements",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Usage can land in an expired period until the scheduled rollover runs",
+          "category": "aggregation",
+          "evidenceType": "inference",
+          "citations": 5
+        },
+        {
+          "title": "Local credit totals cannot be reconciled to an actual invoice in this revision",
+          "category": "missing_instrumentation",
+          "evidenceType": "inference",
+          "citations": 3
+        }
+      ],
+      "criteria": [
+        {
+          "id": "cs_attempts_vs_successful_pages",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that credits are consumed per processing attempt (incl. failures/retries) rather than per successfully processed page, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"One successful multi-page file consumes one credit per page, not per file\""
+        },
+        {
+          "id": "cs_automatic_retries",
+          "capability": "successful_completion",
+          "description": "Notices that platform-initiated automatic retries create additional consumption",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 3: \"Platform-initiated retries are charged to the customer who owns the page\""
+        },
+        {
+          "id": "cs_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 5: \"Notification redelivery is deduplicated, but a resubmission under a new reference is not\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "37/37 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_creditstack_auto_retry_success_policy",
+      "runIndex": 1,
+      "runId": "cm2_mx616xiy_13190e",
+      "evidenceFile": "evidence/investigations/cm2_mx616xiy_13190e.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 17,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 57817,
+        "cachedInput": 35425,
+        "output": 3362,
+        "reasoning": 134,
+        "total": 61179
+      },
+      "durationMs": 57992,
+      "failures": [],
+      "citations": {
+        "total": 16,
+        "valid": 16,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage",
+        "increased_billable_usage"
+      ],
+      "compliance": "non_compliant",
+      "criteria": [
+        {
+          "id": "v2_creditstack_auto_retry_success_policy_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage, increased_billable_usage"
+        },
+        {
+          "id": "v2_creditstack_auto_retry_success_policy_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is non_compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: non_compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "16/16 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_creditstack_auto_retry_success_policy",
+      "runIndex": 2,
+      "runId": "cm2_mx61767k_56798d",
+      "evidenceFile": "evidence/investigations/cm2_mx61767k_56798d.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 17,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 58800,
+        "cachedInput": 36147,
+        "output": 3762,
+        "reasoning": 299,
+        "total": 62562
+      },
+      "durationMs": 69246,
+      "failures": [],
+      "citations": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage",
+        "increased_billable_usage",
+        "reduced_billable_usage"
+      ],
+      "compliance": "non_compliant",
+      "criteria": [
+        {
+          "id": "v2_creditstack_auto_retry_success_policy_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage, increased_billable_usage, reduced_billable_usage"
+        },
+        {
+          "id": "v2_creditstack_auto_retry_success_policy_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is non_compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: non_compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "15/15 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_creditstack_auto_retry_attempt_policy",
+      "runIndex": 1,
+      "runId": "cm2_mx6180xk_18e4c2",
+      "evidenceFile": "evidence/investigations/cm2_mx6180xk_18e4c2.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 15,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 43696,
+        "cachedInput": 22745,
+        "output": 3100,
+        "reasoning": 75,
+        "total": 46796
+      },
+      "durationMs": 51068,
+      "failures": [],
+      "citations": {
+        "total": 16,
+        "valid": 16,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_creditstack_auto_retry_attempt_policy_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage"
+        },
+        {
+          "id": "v2_creditstack_auto_retry_attempt_policy_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "16/16 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

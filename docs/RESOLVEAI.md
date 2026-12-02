@@ -123,3 +123,31 @@ metered), created by this run. Run `rai_mx5y3yy1_4rpr4q`, 8 isolated customers, 
 - Smart Close and verification evaluations within one billing period only; no refunds/credits.
 - Zero-quantity cases settle trivially in Stripe (nothing sent).
 - Leak denylist is heuristic; review new prose manually.
+
+## Agent-discovered behaviours (not planted) — Phase 2C benchmarks
+These came from the Phase 3 runtime investigation (`evidence/investigations/inv_mx605n9p_dd0669.json`,
+findings 3 and 8). They are now private benchmarks in
+`tests/benchmarks/resolveai/discovered-scenarios.ts`. The application is unchanged.
+
+| Scenario | example_frozen | autonomous_only | assumed_resolution | closure_after_ai_answer | v1.0.0 | v1.1.0 | v1.2.0 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| d1: agent closes before any AI answer → reopen → AI answers → old closure notification redelivered | 0 | 0 | 0 | 0 | 0 | **1** | **1** |
+| d2: propose refund → human approves → AI executes → customer confirms (no conversational answer) | 1 | 0 | 1 | 1 | 1 | **0** | **0** |
+
+- **d1:** usage `closure:<id>` is recorded at the **redelivery** step. The first delivery, at close
+  time, recorded nothing, because eligibility is recomputed from the conversation's current AI
+  history. This overbills under every defined policy.
+- **d2:** the closure snapshot shows `aiAnswerCount 0, executedActionCount 1`. This underbills
+  except under autonomous_only.
+- **Real Stripe** (`evidence/stripe/resolveai-2026-12-02T11-07-24-821Z.json`): v1.2.0 d1 $2.00 vs
+  $0.00 expected; v1.2.0 d2 $0.00 vs $2.00 expected.
+- **A variant reached through Smart Close**, found by the agent in a Phase 2C comparison
+  (`cm2_mx610rd0_80215f`) and verified through the runner on v1.2.0:
+  1. approved AI action with no answer;
+  2. Smart Close auto-closes (`aiAnswerCount 0`, no charge);
+  3. reopen;
+  4. the AI answers;
+  5. the redelivered Smart Close notification is billed $2.
+
+  The path does not exist on v1.1.0. It is not added as a benchmark: whether the permissive policy
+  wording ("a conversation that the AI answered is closed") covers it is itself ambiguous.
