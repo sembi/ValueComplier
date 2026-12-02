@@ -1,6 +1,6 @@
 import { createSimulatedClock } from "./clock";
 import { getRevision } from "./registry";
-import type { ExecutionTrace, SampleAppRevision, StepTrace, TracedUsage } from "./types";
+import type { DomainEventTrace, ExecutionTrace, SampleAppRevision, StepTrace, TracedEvent, TracedUsage } from "./types";
 
 export interface ExecuteOptions {
   simulationStart?: string;
@@ -38,6 +38,7 @@ export function executeOnRevision(
         rejection: { step: i, reason: `unsupported action: ${parsed.error.issues.map((x) => x.message).join("; ")}` },
         steps: [],
         usage: [],
+        events: [],
         finalState: null,
       };
     }
@@ -48,6 +49,13 @@ export function executeOnRevision(
   const app = revision.create({ clock });
   const steps: StepTrace[] = [];
   const usage: TracedUsage[] = [];
+  const events: TracedEvent[] = [];
+  const seenEvents = new Set<string>();
+  const newEvents = (): DomainEventTrace[] => {
+    const fresh = (app.events?.() ?? []).filter((e) => !seenEvents.has(e.id));
+    for (const e of fresh) seenEvents.add(e.id);
+    return fresh;
+  };
 
   for (let i = 0; i < actions.length; i++) {
     clock.advance(stepMs);
@@ -62,6 +70,7 @@ export function executeOnRevision(
     try {
       const facts = app.dispatch(action);
       const stepUsage = app.usage().slice(before.u);
+      const stepEvents = newEvents();
       steps.push({
         index: i,
         action,
@@ -71,8 +80,10 @@ export function executeOnRevision(
         notifications: app.notifications().slice(before.n),
         usage: stepUsage,
         ledger: app.ledger().slice(before.l),
+        events: stepEvents,
       });
       for (const u of stepUsage) usage.push({ ...u, causedByStep: i, causedByAction: type });
+      for (const e of stepEvents) events.push({ ...e, causedByStep: i, causedByAction: type });
     } catch (e) {
       const err = e as { code?: string; message?: string };
       steps.push({
@@ -84,6 +95,7 @@ export function executeOnRevision(
         notifications: app.notifications().slice(before.n),
         usage: app.usage().slice(before.u),
         ledger: app.ledger().slice(before.l),
+        events: newEvents(),
       });
       return {
         ...base,
@@ -91,12 +103,13 @@ export function executeOnRevision(
         rejection: { step: i, reason: `${err.code ?? "error"}: ${err.message ?? String(e)}` },
         steps,
         usage,
+        events,
         finalState: app.snapshot(),
       };
     }
   }
 
-  return { ...base, status: "completed", steps, usage, finalState: app.snapshot() };
+  return { ...base, status: "completed", steps, usage, events, finalState: app.snapshot() };
 }
 
 /** Total quantity emitted by the application, per customer. */

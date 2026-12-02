@@ -22,6 +22,21 @@ export interface StateTransition {
   from: string | null;
   to: string;
   at: string;
+  /** Who caused the transition, when the application records it (e.g. "ai", "agent:maria"). */
+  actor?: string;
+}
+
+/**
+ * A domain fact recorded by the application (e.g. an AI response, an approval, a closure),
+ * with actor attribution and observable attributes. Identified by a stable id.
+ */
+export interface DomainEventTrace {
+  id: string;
+  type: string;
+  actor: string;
+  subject: { type: string; id: string };
+  attributes: Record<string, string | number | boolean>;
+  at: string;
 }
 
 export interface NotificationTrace {
@@ -63,6 +78,8 @@ export interface AppInstance {
   notifications(): readonly NotificationTrace[];
   usage(): readonly AppUsageRecord[];
   ledger(): readonly UsageLedgerTrace[];
+  /** Optional: domain facts with actor attribution (diffed per step by id). */
+  events?(): readonly DomainEventTrace[];
   snapshot(): unknown;
 }
 
@@ -86,9 +103,15 @@ export interface StepTrace {
   notifications: NotificationTrace[];
   usage: AppUsageRecord[];
   ledger: UsageLedgerTrace[];
+  events: DomainEventTrace[];
 }
 
 export interface TracedUsage extends AppUsageRecord {
+  causedByStep: number;
+  causedByAction: string;
+}
+
+export interface TracedEvent extends DomainEventTrace {
   causedByStep: number;
   causedByAction: string;
 }
@@ -101,5 +124,6 @@ export interface ExecutionTrace {
   rejection?: { step: number | null; reason: string };
   steps: StepTrace[];
   usage: TracedUsage[];
+  events: TracedEvent[];
   finalState: unknown;
 }

@@ -6,13 +6,20 @@
 import * as reportflowV100 from "@/demo-repositories/reportflow/revisions/v1.0.0/src/index";
 import * as reportflowV110 from "@/demo-repositories/reportflow/revisions/v1.1.0/src/index";
 import * as reportflowV120 from "@/demo-repositories/reportflow/revisions/v1.2.0/src/index";
+import * as resolveaiV100 from "@/demo-repositories/resolveai/revisions/v1.0.0/src/index";
+import * as resolveaiV110 from "@/demo-repositories/resolveai/revisions/v1.1.0/src/index";
+import * as resolveaiV120 from "@/demo-repositories/resolveai/revisions/v1.2.0/src/index";
 import { reportFlowRevision } from "./adapters/reportflow";
+import { resolveAIRevision } from "./adapters/resolveai";
 import type { SampleAppRevision } from "./types";
 
 const REVISIONS: SampleAppRevision[] = [
   reportFlowRevision("v1.0.0", reportflowV100),
   reportFlowRevision("v1.1.0", reportflowV110),
   reportFlowRevision("v1.2.0", reportflowV120),
+  resolveAIRevision("v1.0.0", resolveaiV100),
+  resolveAIRevision("v1.1.0", resolveaiV110),
+  resolveAIRevision("v1.2.0", resolveaiV120),
 ];
 
 export function listRevisions(repoId?: string): SampleAppRevision[] {

@@ -66,6 +66,19 @@ export async function ensureHybridConfig(stripe: Stripe) {
   return { meter, fixedPrice, overagePrice, meterCreated, fixedCreated, overageCreated };
 }
 
+/** ResolveAI: dedicated sum meter + $2/unit monthly metered price. */
+export async function ensureResolveAIConfig(stripe: Stripe) {
+  const { meter, created: meterCreated } = await ensureSumMeter(stripe, "vc_resolveai_resolution", "ValueCompiler ResolveAI AI resolution");
+  const { price, created: priceCreated } = await ensurePrice(stripe, "vc_resolveai_resolution_usd_200", {
+    currency: "usd",
+    unit_amount: 200,
+    billing_scheme: "per_unit",
+    recurring: { interval: "month", usage_type: "metered", meter: meter.id },
+    product_data: { name: "ResolveAI: $2 per AI resolution" },
+  });
+  return { meter, price, meterCreated, priceCreated };
+}
+
 /**
  * Fresh, isolated customer per scenario/run. Synthetic only.
  * send_invoice requires an email; we use the reserved example.com domain (test mode sends nothing).

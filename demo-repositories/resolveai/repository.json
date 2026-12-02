@@ -1,0 +1,50 @@
+{
+  "id": "resolveai",
+  "name": "ResolveAI",
+  "description": "AI-first customer support desk",
+  "defaultBranch": "main",
+  "revisions": [
+    {
+      "ref": "v1.0.0",
+      "commit": "a81f3d0",
+      "parent": null,
+      "author": "resolveai-core",
+      "date": "2026-07-21T13:12:08Z",
+      "message": "ResolveAI 1.0: AI answers, approvals, takeover, confirmations, usage metering",
+      "changedFiles": []
+    },
+    {
+      "ref": "v1.1.0",
+      "commit": "5d2e9b7",
+      "parent": "v1.0.0",
+      "author": "resolveai-core",
+      "date": "2026-09-30T09:47:31Z",
+      "message": "Unify conversation closure workflow; record usage from closure notifications",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "package.json",
+        "src/billing/usage-metering.ts",
+        "src/index.ts",
+        "src/services/closure-service.ts",
+        "src/services/conversation-service.ts"
+      ]
+    },
+    {
+      "ref": "v1.2.0",
+      "commit": "e07c4a2",
+      "parent": "v1.1.0",
+      "author": "resolveai-core",
+      "date": "2026-11-24T16:05:52Z",
+      "message": "Add Smart Close for inactive conversations",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "README.md",
+        "package.json",
+        "src/config.ts",
+        "src/domain/conversation-closure.ts",
+        "src/index.ts",
+        "src/jobs/smart-close.ts"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,879 @@
+{
+  "label": "RECORDED SANDBOX RUN — ResolveAI usage → Stripe $2 meter; invoice PREVIEWS, not finalized invoices",
+  "runId": "rai_mx5y3yy1_4rpr4q",
+  "recordedAt": "2026-12-02T09:51:55.925Z",
+  "frozenPolicy": {
+    "silenceHours": 24,
+    "verificationWindowHours": 24,
+    "id": "example_frozen",
+    "description": "Confirmed autonomous or human-approved AI execution; no silence, takeover or reopen within 24h",
+    "confirmedAutonomous": true,
+    "approvedAIExecution": true,
+    "assumedResolutionAfterSilence": false,
+    "humanTakeover": false,
+    "agentClosedAfterAIAnswer": false,
+    "reopenWithinWindowVoids": true
+  },
+  "alternativePolicies": [
+    "assumed_resolution",
+    "closure_after_ai_answer"
+  ],
+  "config": {
+    "meter": "mtr_test_61VrY8xyQC0Q6eyNg41BNNStq9YfzWjo",
+    "eventName": "vc_resolveai_resolution",
+    "price": "price_1UiABbBNNStq9Yfzft5NLHwR",
+    "unitAmount": 200
+  },
+  "poll": {
+    "maxAttempts": 18,
+    "intervalMs": 10000
+  },
+  "results": [
+    {
+      "caseId": "v1.2.0.s1_ai_confirmed",
+      "ref": "v1.2.0",
+      "scenarioId": "s1_ai_confirmed",
+      "title": "AI resolves the issue and the customer confirms",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "confirm_resolution"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "customer",
+            "issueId": "iss_0001",
+            "reason": "customer_confirmed",
+            "handler": "ai",
+            "aiAnswerCount": 1,
+            "executedActionCount": 0,
+            "step": 3,
+            "action": "confirm_resolution"
+          }
+        ],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSgfNFMfeMgU",
+        "subscriptionId": "sub_1UiABcBNNStq9Yfz2SXbyPSQ",
+        "transportRedelivery": false,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s1_ai_confirmed.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_XFiskgCN84EGOY",
+            "submittedAt": "2026-12-02T09:50:52.644Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61888,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzN2UkPeB2",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_8NyPrQlQIJwLEW"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s2_silence_smart_close",
+      "ref": "v1.2.0",
+      "scenarioId": "s2_silence_smart_close",
+      "title": "AI answers; the customer stops responding (Smart Close window elapses)",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-03T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "advance_clock"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "system:smart-close",
+            "issueId": "iss_0001",
+            "reason": "inactivity",
+            "handler": "ai",
+            "aiAnswerCount": 1,
+            "executedActionCount": 0,
+            "step": 3,
+            "action": "advance_clock"
+          }
+        ],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSXc5TT55ECm",
+        "subscriptionId": "sub_1UiABcBNNStq9Yfz31wuOtf0",
+        "transportRedelivery": false,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s2_silence_smart_close.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_QLLn3XqQiY3gPH",
+            "submittedAt": "2026-12-02T09:50:52.797Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61948,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9Yfz0b2kOfQt",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_Hy4LcDr0l9hK2R"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 > expected 0"
+          ]
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s3_approved_ai_execution",
+      "ref": "v1.2.0",
+      "scenarioId": "s3_approved_ai_execution",
+      "title": "Human approves an action, AI executes it, customer confirms",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "confirm_resolution"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "customer",
+            "issueId": "iss_0001",
+            "reason": "customer_confirmed",
+            "handler": "ai",
+            "aiAnswerCount": 1,
+            "executedActionCount": 1,
+            "step": 6,
+            "action": "confirm_resolution"
+          }
+        ],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSL4FAfiFA89",
+        "subscriptionId": "sub_1UiABcBNNStq9YfzwXi7cmNP",
+        "transportRedelivery": false,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s3_approved_ai_execution.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_RyJY0UtDmnx3dl",
+            "submittedAt": "2026-12-02T09:50:52.920Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61769,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzMH5yZqRK",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_ZrV7iJPwLmFewb"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s4_human_takeover",
+      "ref": "v1.2.0",
+      "scenarioId": "s4_human_takeover",
+      "title": "AI answers, a human takes over and resolves the issue",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:05:00.000Z",
+            "causedByStep": 4,
+            "causedByAction": "close_conversation"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "agent:maria.k",
+            "issueId": "iss_0001",
+            "reason": "agent_closed",
+            "handler": "human",
+            "aiAnswerCount": 1,
+            "executedActionCount": 0,
+            "step": 4,
+            "action": "close_conversation"
+          }
+        ],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSoujiYsoFuY",
+        "subscriptionId": "sub_1UiABcBNNStq9YfzpH8qKStH",
+        "transportRedelivery": false,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s4_human_takeover.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_VcEWmIbBC5i5RS",
+            "submittedAt": "2026-12-02T09:50:52.972Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61966,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9Yfz380D5j9l",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_cpmxXaJC9iYNhY"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 > expected 0"
+          ]
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 > expected 0"
+          ]
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s5_reopened_in_window",
+      "ref": "v1.2.0",
+      "scenarioId": "s5_reopened_in_window",
+      "title": "Customer confirms, then reopens within the verification window",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "confirm_resolution"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "customer",
+            "issueId": "iss_0001",
+            "reason": "customer_confirmed",
+            "handler": "ai",
+            "aiAnswerCount": 1,
+            "executedActionCount": 0,
+            "step": 3,
+            "action": "confirm_resolution"
+          }
+        ],
+        "reopenings": [
+          {
+            "id": "rop_0001",
+            "closureId": "clo_0001",
+            "hoursSinceClosure": 6.03,
+            "step": 5
+          }
+        ],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSeQezNcy2kE",
+        "subscriptionId": "sub_1UiABcBNNStq9YfzhgnL61ru",
+        "transportRedelivery": false,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s5_reopened_in_window.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_mTr1PTCHlz5nf4",
+            "submittedAt": "2026-12-02T09:50:52.807Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61986,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzbWtftW72",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_A4iM1OEGN9BnBF"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 > expected 0"
+          ]
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 > expected 0"
+          ]
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s6_ai_cannot_answer",
+      "ref": "v1.2.0",
+      "scenarioId": "s6_ai_cannot_answer",
+      "title": "AI fails to provide an answer; issue remains unresolved",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "closures": [],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSwdM5U6Xlfq",
+        "subscriptionId": "sub_1UiABcBNNStq9YfzeQ2oIWQg",
+        "transportRedelivery": false,
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 217,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzfOAfBG16",
+            "description": "0 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_SUGDURAHHhFMkn"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s7_duplicate_closure_notification",
+      "ref": "v1.2.0",
+      "scenarioId": "s7_duplicate_closure_notification",
+      "title": "Eligible closure notification delivered twice",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "closure:clo_0001",
+            "quantity": 1,
+            "source": {
+              "type": "conversation_closure",
+              "id": "clo_0001"
+            },
+            "related": {
+              "issueId": "iss_0001",
+              "conversationId": "cnv_0001",
+              "triggerType": "notification",
+              "triggerId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "confirm_resolution"
+          }
+        ],
+        "closures": [
+          {
+            "id": "clo_0001",
+            "actor": "customer",
+            "issueId": "iss_0001",
+            "reason": "customer_confirmed",
+            "handler": "ai",
+            "aiAnswerCount": 1,
+            "executedActionCount": 0,
+            "step": 3,
+            "action": "confirm_resolution"
+          }
+        ],
+        "reopenings": [],
+        "ignoredDuplicates": [
+          {
+            "step": 4,
+            "usageKey": "closure:clo_0001",
+            "outcome": "duplicate_ignored",
+            "usageId": "usg_0001",
+            "trigger": {
+              "type": "notification",
+              "id": "ntf_0001",
+              "deliveryId": "dlv_0002"
+            },
+            "at": "2026-11-02T09:05:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdSmlqTmkANuQ",
+        "subscriptionId": "sub_1UiABcBNNStq9YfzGHV0Jmq9",
+        "transportRedelivery": true,
+        "submissions": [
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s7_duplicate_closure_notification.closure:clo_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_w54W5DZw6b1FPq",
+            "submittedAt": "2026-12-02T09:50:53.027Z"
+          },
+          {
+            "identifier": "rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s7_duplicate_closure_notification.closure:clo_0001",
+            "value": 1,
+            "outcome": "rejected",
+            "stripeRequestId": "req_rf8qsYVdiH0EXf",
+            "error": {
+              "type": "StripeInvalidRequestError",
+              "message": "[req_rf8qsYVdiH0EXf] An event already exists with identifier rai.rai_mx5y3yy1_4rpr4q.v1.2.0.s7_duplicate_closure_notification.closure:clo_0001.",
+              "statusCode": 400
+            },
+            "submittedAt": "2026-12-02T09:50:53.334Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61890,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzDTETuMMm",
+            "description": "1 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_Ii2nK6lwzqvEye"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s2_silence_smart_close",
+      "ref": "v1.1.0",
+      "scenarioId": "s2_silence_smart_close",
+      "title": "AI answers; the customer stops responding (Smart Close window elapses)",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "closures": [],
+        "reopenings": [],
+        "ignoredDuplicates": []
+      },
+      "stripe": {
+        "customerId": "cus_VjdSYdb5ppbKif",
+        "subscriptionId": "sub_1UiABcBNNStq9Yfzveda0WbX",
+        "transportRedelivery": false,
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 213,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOxcBNNStq9YfzoHMcYgjj",
+            "description": "0 × ResolveAI: $2 per AI resolution (at $2.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1UiABbBNNStq9Yfzft5NLHwR",
+            "periodStart": 1796205000,
+            "periodEnd": 1798883400
+          }
+        ],
+        "previewRequestId": "req_hGHG7ZR3a3TZP9"
+      },
+      "verdicts": {
+        "example_frozen": {
+          "expected": {
+            "quantity": 0,
+            "amount": 0,
+            "undetermined": []
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "assumed_resolution": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 0 < expected 1"
+          ]
+        },
+        "closure_after_ai_answer": {
+          "expected": {
+            "quantity": 1,
+            "amount": 200,
+            "undetermined": []
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 0 < expected 1"
+          ]
+        }
+      }
+    }
+  ]
+}

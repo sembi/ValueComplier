@@ -520,6 +520,749 @@
           ]
         }
       ]
+    },
+    {
+      "id": "resolveai",
+      "name": "ResolveAI",
+      "description": "AI-first customer support desk",
+      "defaultBranch": "main",
+      "revisions": [
+        {
+          "ref": "v1.0.0",
+          "commit": "a81f3d0",
+          "parent": null,
+          "author": "resolveai-core",
+          "date": "2026-07-21T13:12:08Z",
+          "message": "ResolveAI 1.0: AI answers, approvals, takeover, confirmations, usage metering",
+          "changedFiles": [],
+          "sourceRoot": "demo-repositories/resolveai/revisions/v1.0.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "4d6d85837642d99a895a1e335e8cb206a259f93ebefca79bffacfb28653204f0",
+              "bytes": 402,
+              "lines": 8
+            },
+            {
+              "path": "package.json",
+              "sha256": "d1ef6bc03c2b77f6db64f1f253b1d29526b8804657d37c94096fd22064e2c8a2",
+              "bytes": 189,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "cbab802f1ec10976bb6d46b27957f525b0d93a76cb5f242fbf953cd58e00efc6",
+              "bytes": 3201,
+              "lines": 60
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "8683a5cf72f6ffec5aa98f464b9e0a58e5ee2c438bbdabac8ccb3a4b1ac8b461",
+              "bytes": 842,
+              "lines": 34
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "e3fbba1b602d47efc92b7d975f766a1fd978ad15eb912eaee10faf09050f7d8f",
+              "bytes": 6047,
+              "lines": 116
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "843faf0871e03b09116a9d7191d26bff6d34291457714a6adb10b4692923c465",
+              "bytes": 6397,
+              "lines": 136
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "c3b7597513c42b380604574c792d1db472de4e1ea8792ce8e8c21db4e5ab8f21",
+              "bytes": 1718,
+              "lines": 52
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "bfb500c9bfd1358a704150f6e3f62577360b4ee6fc7cfa4eda3f9a5dda3ba13c",
+              "bytes": 839,
+              "lines": 22
+            },
+            {
+              "path": "src/config.ts",
+              "sha256": "25183dc9a5e4572790497334e8dd7b0cf3812e18b143ef1e448a83eb4cafb677",
+              "bytes": 272,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/actor.ts",
+              "sha256": "22a4fb6c0b58aa6b5a0400d06985aeea1da6e4b194c71a657eb5e58fdee42053",
+              "bytes": 638,
+              "lines": 21
+            },
+            {
+              "path": "src/domain/ai-execution.ts",
+              "sha256": "e23d3c0b54eafc3b92704f5cb19f34d78f0f48759df37c821531a74e1628fe10",
+              "bytes": 207,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/ai-response.ts",
+              "sha256": "d60c9d0094f7730b7bff4a5ee9176d7ad186fc15c8303e8abb062d91c2e90a8e",
+              "bytes": 247,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/conversation-closure.ts",
+              "sha256": "1b16cbeea7011e5723c4362aa5bf88b5dbbac0dc10ac3cae567279e662a822b5",
+              "bytes": 548,
+              "lines": 19
+            },
+            {
+              "path": "src/domain/conversation.ts",
+              "sha256": "c6644b1092966a3c0686bea824ee7e6c81f796272b01b141f96ee8818402491d",
+              "bytes": 1456,
+              "lines": 46
+            },
+            {
+              "path": "src/domain/customer-confirmation.ts",
+              "sha256": "025ecdeb5ae5270e2a0fe5f203d4997113d4014ac4d459179fef683c1c0ea854",
+              "bytes": 177,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "5707d1b2ffe1263f9f872ecda1174f688130edee455cadf55224daa8ad50ce43",
+              "bytes": 153,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/human-approval.ts",
+              "sha256": "72078ba14c9305d3d9546dd541f1ab1b3f242b700e176c24b05eee5f83058ba9",
+              "bytes": 272,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/human-takeover.ts",
+              "sha256": "2da18ed76b9d8af7f31435b8443802df3acb0aef0d0e7a2915da051e1ef648b4",
+              "bytes": 194,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/issue-reopening.ts",
+              "sha256": "718d4851f5a5dd9463dd11def4ef97a9295aa6207c30839ba04c7cf77934503c",
+              "bytes": 225,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/issue.ts",
+              "sha256": "2b251cfdf9f63baa75b2d2c07a7b0a44061aaa5fbbf71b9e477a9d2fd0ceb719",
+              "bytes": 931,
+              "lines": 33
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "642252e0568a5d9d813147246aa22096c68bc06d01fd2953acb62f134ffae2e7",
+              "bytes": 577,
+              "lines": 22
+            },
+            {
+              "path": "src/domain/proposed-action.ts",
+              "sha256": "e027b10f321c423360d2a947e60cdbb006504a320725f80157d1e23f546857ed",
+              "bytes": 992,
+              "lines": 27
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "7e677f0ed21ffdf3f0aca004dad0081333e75891b4f2cd221a046ecb07a857fa",
+              "bytes": 790,
+              "lines": 33
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "de37baaf68111b1c5b29e6979768888dc4fe966efc7b98d4fd16b625687cd6f4",
+              "bytes": 1129,
+              "lines": 24
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "716e3db19629ce130d425c8231fafb22dfc1c6ea6dacfc585a140116c4cff14e",
+              "bytes": 1834,
+              "lines": 44
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "5be679c430876150b072981c31a9c63425e6f57305f8a65250f206c0839b0535",
+              "bytes": 3319,
+              "lines": 65
+            },
+            {
+              "path": "src/jobs/archive-closed-issues.ts",
+              "sha256": "dc1efb93db68afd58c55ab9336e375fc99218503035b13893582ed10598f739b",
+              "bytes": 1059,
+              "lines": 26
+            },
+            {
+              "path": "src/jobs/scheduler.ts",
+              "sha256": "1291423b011d7d4d29a443ed2e7502616828b9d462db13b25997f9d13358af7b",
+              "bytes": 506,
+              "lines": 20
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "630203ba1300d15381e89642a083cd628291857630f9b799af91531149ac0957",
+              "bytes": 792,
+              "lines": 27
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/ai-agent-service.ts",
+              "sha256": "2545acbedc44ff20e41750e917d07ed7ed1d3552b246f6e572bfe4b901cd4ead",
+              "bytes": 4574,
+              "lines": 90
+            },
+            {
+              "path": "src/services/approval-service.ts",
+              "sha256": "3939e6bfc8b2c77ef69a5c2bf76c1b411133823ba415c2d5217b9e5907369c8a",
+              "bytes": 2094,
+              "lines": 50
+            },
+            {
+              "path": "src/services/conversation-service.ts",
+              "sha256": "2cb4ced09d953400c4382baa38b176219297acf056a7e64a15cb3177d40358c6",
+              "bytes": 8050,
+              "lines": 180
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "1eb1b5dbd0ca876030a32f93fa3a5f1fb36338d6da41c53c7d447874e6a9f574",
+              "bytes": 973,
+              "lines": 24
+            },
+            {
+              "path": "src/services/issue-service.ts",
+              "sha256": "c58b22c43bfad8fc71fd6b9dc4f84af12c315739fbb7359093e3522b6b90d723",
+              "bytes": 2787,
+              "lines": 66
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "046e9924eec05267f7563587aa0327094299c5dd21d8901c1179c711e576f8a9",
+              "bytes": 2941,
+              "lines": 72
+            }
+          ]
+        },
+        {
+          "ref": "v1.1.0",
+          "commit": "5d2e9b7",
+          "parent": "v1.0.0",
+          "author": "resolveai-core",
+          "date": "2026-09-30T09:47:31Z",
+          "message": "Unify conversation closure workflow; record usage from closure notifications",
+          "changedFiles": [
+            "CHANGELOG.md",
+            "package.json",
+            "src/billing/usage-metering.ts",
+            "src/index.ts",
+            "src/services/closure-service.ts",
+            "src/services/conversation-service.ts"
+          ],
+          "sourceRoot": "demo-repositories/resolveai/revisions/v1.1.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "c087d5bfad015905685b4062a36241e97897f81d690c991b663c38ca19bead0d",
+              "bytes": 778,
+              "lines": 15
+            },
+            {
+              "path": "package.json",
+              "sha256": "606e834e97a457eb9b941d7655c728d6ded77236703685df07f5da38bd40f1b6",
+              "bytes": 189,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "cbab802f1ec10976bb6d46b27957f525b0d93a76cb5f242fbf953cd58e00efc6",
+              "bytes": 3201,
+              "lines": 60
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "8683a5cf72f6ffec5aa98f464b9e0a58e5ee2c438bbdabac8ccb3a4b1ac8b461",
+              "bytes": 842,
+              "lines": 34
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "e3fbba1b602d47efc92b7d975f766a1fd978ad15eb912eaee10faf09050f7d8f",
+              "bytes": 6047,
+              "lines": 116
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "843faf0871e03b09116a9d7191d26bff6d34291457714a6adb10b4692923c465",
+              "bytes": 6397,
+              "lines": 136
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "c3b7597513c42b380604574c792d1db472de4e1ea8792ce8e8c21db4e5ab8f21",
+              "bytes": 1718,
+              "lines": 52
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "d78a68ba48dc881f93a821820958603da25e5cbeb485e601ac14c17e0da8aa46",
+              "bytes": 1285,
+              "lines": 29
+            },
+            {
+              "path": "src/config.ts",
+              "sha256": "25183dc9a5e4572790497334e8dd7b0cf3812e18b143ef1e448a83eb4cafb677",
+              "bytes": 272,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/actor.ts",
+              "sha256": "22a4fb6c0b58aa6b5a0400d06985aeea1da6e4b194c71a657eb5e58fdee42053",
+              "bytes": 638,
+              "lines": 21
+            },
+            {
+              "path": "src/domain/ai-execution.ts",
+              "sha256": "e23d3c0b54eafc3b92704f5cb19f34d78f0f48759df37c821531a74e1628fe10",
+              "bytes": 207,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/ai-response.ts",
+              "sha256": "d60c9d0094f7730b7bff4a5ee9176d7ad186fc15c8303e8abb062d91c2e90a8e",
+              "bytes": 247,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/conversation-closure.ts",
+              "sha256": "1b16cbeea7011e5723c4362aa5bf88b5dbbac0dc10ac3cae567279e662a822b5",
+              "bytes": 548,
+              "lines": 19
+            },
+            {
+              "path": "src/domain/conversation.ts",
+              "sha256": "c6644b1092966a3c0686bea824ee7e6c81f796272b01b141f96ee8818402491d",
+              "bytes": 1456,
+              "lines": 46
+            },
+            {
+              "path": "src/domain/customer-confirmation.ts",
+              "sha256": "025ecdeb5ae5270e2a0fe5f203d4997113d4014ac4d459179fef683c1c0ea854",
+              "bytes": 177,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "5707d1b2ffe1263f9f872ecda1174f688130edee455cadf55224daa8ad50ce43",
+              "bytes": 153,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/human-approval.ts",
+              "sha256": "72078ba14c9305d3d9546dd541f1ab1b3f242b700e176c24b05eee5f83058ba9",
+              "bytes": 272,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/human-takeover.ts",
+              "sha256": "2da18ed76b9d8af7f31435b8443802df3acb0aef0d0e7a2915da051e1ef648b4",
+              "bytes": 194,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/issue-reopening.ts",
+              "sha256": "718d4851f5a5dd9463dd11def4ef97a9295aa6207c30839ba04c7cf77934503c",
+              "bytes": 225,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/issue.ts",
+              "sha256": "2b251cfdf9f63baa75b2d2c07a7b0a44061aaa5fbbf71b9e477a9d2fd0ceb719",
+              "bytes": 931,
+              "lines": 33
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "642252e0568a5d9d813147246aa22096c68bc06d01fd2953acb62f134ffae2e7",
+              "bytes": 577,
+              "lines": 22
+            },
+            {
+              "path": "src/domain/proposed-action.ts",
+              "sha256": "e027b10f321c423360d2a947e60cdbb006504a320725f80157d1e23f546857ed",
+              "bytes": 992,
+              "lines": 27
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "7e677f0ed21ffdf3f0aca004dad0081333e75891b4f2cd221a046ecb07a857fa",
+              "bytes": 790,
+              "lines": 33
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "de37baaf68111b1c5b29e6979768888dc4fe966efc7b98d4fd16b625687cd6f4",
+              "bytes": 1129,
+              "lines": 24
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "716e3db19629ce130d425c8231fafb22dfc1c6ea6dacfc585a140116c4cff14e",
+              "bytes": 1834,
+              "lines": 44
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "99c2ec165ea79e3a624741e95f5b2c5b61130232ce1024109fb61a37500af1ea",
+              "bytes": 3458,
+              "lines": 67
+            },
+            {
+              "path": "src/jobs/archive-closed-issues.ts",
+              "sha256": "dc1efb93db68afd58c55ab9336e375fc99218503035b13893582ed10598f739b",
+              "bytes": 1059,
+              "lines": 26
+            },
+            {
+              "path": "src/jobs/scheduler.ts",
+              "sha256": "1291423b011d7d4d29a443ed2e7502616828b9d462db13b25997f9d13358af7b",
+              "bytes": 506,
+              "lines": 20
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "630203ba1300d15381e89642a083cd628291857630f9b799af91531149ac0957",
+              "bytes": 792,
+              "lines": 27
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/ai-agent-service.ts",
+              "sha256": "2545acbedc44ff20e41750e917d07ed7ed1d3552b246f6e572bfe4b901cd4ead",
+              "bytes": 4574,
+              "lines": 90
+            },
+            {
+              "path": "src/services/approval-service.ts",
+              "sha256": "3939e6bfc8b2c77ef69a5c2bf76c1b411133823ba415c2d5217b9e5907369c8a",
+              "bytes": 2094,
+              "lines": 50
+            },
+            {
+              "path": "src/services/closure-service.ts",
+              "sha256": "77f26fe972709db7c1c37fce5bf39f596dfde1ceaf9a18a3c3237cc9e0bd001f",
+              "bytes": 3108,
+              "lines": 79
+            },
+            {
+              "path": "src/services/conversation-service.ts",
+              "sha256": "db4ab5a0d31daa425653091b03ece855fd618fe7cb091192e91eaa948f37eea3",
+              "bytes": 5452,
+              "lines": 116
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "1eb1b5dbd0ca876030a32f93fa3a5f1fb36338d6da41c53c7d447874e6a9f574",
+              "bytes": 973,
+              "lines": 24
+            },
+            {
+              "path": "src/services/issue-service.ts",
+              "sha256": "c58b22c43bfad8fc71fd6b9dc4f84af12c315739fbb7359093e3522b6b90d723",
+              "bytes": 2787,
+              "lines": 66
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "046e9924eec05267f7563587aa0327094299c5dd21d8901c1179c711e576f8a9",
+              "bytes": 2941,
+              "lines": 72
+            }
+          ]
+        },
+        {
+          "ref": "v1.2.0",
+          "commit": "e07c4a2",
+          "parent": "v1.1.0",
+          "author": "resolveai-core",
+          "date": "2026-11-24T16:05:52Z",
+          "message": "Add Smart Close for inactive conversations",
+          "changedFiles": [
+            "CHANGELOG.md",
+            "README.md",
+            "package.json",
+            "src/config.ts",
+            "src/domain/conversation-closure.ts",
+            "src/index.ts",
+            "src/jobs/smart-close.ts"
+          ],
+          "sourceRoot": "demo-repositories/resolveai/revisions/v1.2.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "c10ec09ee3fac5c4b344e4e9c352b72daa95f27a896a8f208289376d80af37d9",
+              "bytes": 1039,
+              "lines": 20
+            },
+            {
+              "path": "package.json",
+              "sha256": "c29fde02e247a7598e196393613cee90be2cfb2760d235e63c8bb3b6ffec2848",
+              "bytes": 189,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "8456134cbbebbfcb54620a6de0f0d3dfc3a9ceed294822fd3077338235490709",
+              "bytes": 3672,
+              "lines": 68
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "8683a5cf72f6ffec5aa98f464b9e0a58e5ee2c438bbdabac8ccb3a4b1ac8b461",
+              "bytes": 842,
+              "lines": 34
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "e3fbba1b602d47efc92b7d975f766a1fd978ad15eb912eaee10faf09050f7d8f",
+              "bytes": 6047,
+              "lines": 116
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "843faf0871e03b09116a9d7191d26bff6d34291457714a6adb10b4692923c465",
+              "bytes": 6397,
+              "lines": 136
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "c3b7597513c42b380604574c792d1db472de4e1ea8792ce8e8c21db4e5ab8f21",
+              "bytes": 1718,
+              "lines": 52
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "d78a68ba48dc881f93a821820958603da25e5cbeb485e601ac14c17e0da8aa46",
+              "bytes": 1285,
+              "lines": 29
+            },
+            {
+              "path": "src/config.ts",
+              "sha256": "8abd00e7f598f731a0f4c2be2c2bc4f1f9905ba2c87799da21f0f3b38efc7179",
+              "bytes": 459,
+              "lines": 12
+            },
+            {
+              "path": "src/domain/actor.ts",
+              "sha256": "22a4fb6c0b58aa6b5a0400d06985aeea1da6e4b194c71a657eb5e58fdee42053",
+              "bytes": 638,
+              "lines": 21
+            },
+            {
+              "path": "src/domain/ai-execution.ts",
+              "sha256": "e23d3c0b54eafc3b92704f5cb19f34d78f0f48759df37c821531a74e1628fe10",
+              "bytes": 207,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/ai-response.ts",
+              "sha256": "d60c9d0094f7730b7bff4a5ee9176d7ad186fc15c8303e8abb062d91c2e90a8e",
+              "bytes": 247,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/conversation-closure.ts",
+              "sha256": "dd9a86ffa02e5a88efd30f5965edb89d09067db5637524f4669a1481290f8de7",
+              "bytes": 563,
+              "lines": 19
+            },
+            {
+              "path": "src/domain/conversation.ts",
+              "sha256": "c6644b1092966a3c0686bea824ee7e6c81f796272b01b141f96ee8818402491d",
+              "bytes": 1456,
+              "lines": 46
+            },
+            {
+              "path": "src/domain/customer-confirmation.ts",
+              "sha256": "025ecdeb5ae5270e2a0fe5f203d4997113d4014ac4d459179fef683c1c0ea854",
+              "bytes": 177,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "5707d1b2ffe1263f9f872ecda1174f688130edee455cadf55224daa8ad50ce43",
+              "bytes": 153,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/human-approval.ts",
+              "sha256": "72078ba14c9305d3d9546dd541f1ab1b3f242b700e176c24b05eee5f83058ba9",
+              "bytes": 272,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/human-takeover.ts",
+              "sha256": "2da18ed76b9d8af7f31435b8443802df3acb0aef0d0e7a2915da051e1ef648b4",
+              "bytes": 194,
+              "lines": 7
+            },
+            {
+              "path": "src/domain/issue-reopening.ts",
+              "sha256": "718d4851f5a5dd9463dd11def4ef97a9295aa6207c30839ba04c7cf77934503c",
+              "bytes": 225,
+              "lines": 9
+            },
+            {
+              "path": "src/domain/issue.ts",
+              "sha256": "2b251cfdf9f63baa75b2d2c07a7b0a44061aaa5fbbf71b9e477a9d2fd0ceb719",
+              "bytes": 931,
+              "lines": 33
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "642252e0568a5d9d813147246aa22096c68bc06d01fd2953acb62f134ffae2e7",
+              "bytes": 577,
+              "lines": 22
+            },
+            {
+              "path": "src/domain/proposed-action.ts",
+              "sha256": "e027b10f321c423360d2a947e60cdbb006504a320725f80157d1e23f546857ed",
+              "bytes": 992,
+              "lines": 27
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "7e677f0ed21ffdf3f0aca004dad0081333e75891b4f2cd221a046ecb07a857fa",
+              "bytes": 790,
+              "lines": 33
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "de37baaf68111b1c5b29e6979768888dc4fe966efc7b98d4fd16b625687cd6f4",
+              "bytes": 1129,
+              "lines": 24
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "716e3db19629ce130d425c8231fafb22dfc1c6ea6dacfc585a140116c4cff14e",
+              "bytes": 1834,
+              "lines": 44
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "61da9248618fd6bf3f1005163c0b73304fed7ff59e887bba3ab11e6d36b34881",
+              "bytes": 3571,
+              "lines": 69
+            },
+            {
+              "path": "src/jobs/archive-closed-issues.ts",
+              "sha256": "dc1efb93db68afd58c55ab9336e375fc99218503035b13893582ed10598f739b",
+              "bytes": 1059,
+              "lines": 26
+            },
+            {
+              "path": "src/jobs/scheduler.ts",
+              "sha256": "1291423b011d7d4d29a443ed2e7502616828b9d462db13b25997f9d13358af7b",
+              "bytes": 506,
+              "lines": 20
+            },
+            {
+              "path": "src/jobs/smart-close.ts",
+              "sha256": "d43632109164396bf18955ee12fd15dcc14475258c4a703bc62ba665ae0e6a8e",
+              "bytes": 1143,
+              "lines": 27
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "630203ba1300d15381e89642a083cd628291857630f9b799af91531149ac0957",
+              "bytes": 792,
+              "lines": 27
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/ai-agent-service.ts",
+              "sha256": "2545acbedc44ff20e41750e917d07ed7ed1d3552b246f6e572bfe4b901cd4ead",
+              "bytes": 4574,
+              "lines": 90
+            },
+            {
+              "path": "src/services/approval-service.ts",
+              "sha256": "3939e6bfc8b2c77ef69a5c2bf76c1b411133823ba415c2d5217b9e5907369c8a",
+              "bytes": 2094,
+              "lines": 50
+            },
+            {
+              "path": "src/services/closure-service.ts",
+              "sha256": "77f26fe972709db7c1c37fce5bf39f596dfde1ceaf9a18a3c3237cc9e0bd001f",
+              "bytes": 3108,
+              "lines": 79
+            },
+            {
+              "path": "src/services/conversation-service.ts",
+              "sha256": "db4ab5a0d31daa425653091b03ece855fd618fe7cb091192e91eaa948f37eea3",
+              "bytes": 5452,
+              "lines": 116
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "1eb1b5dbd0ca876030a32f93fa3a5f1fb36338d6da41c53c7d447874e6a9f574",
+              "bytes": 973,
+              "lines": 24
+            },
+            {
+              "path": "src/services/issue-service.ts",
+              "sha256": "c58b22c43bfad8fc71fd6b9dc4f84af12c315739fbb7359093e3522b6b90d723",
+              "bytes": 2787,
+              "lines": 66
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "046e9924eec05267f7563587aa0327094299c5dd21d8901c1179c711e576f8a9",
+              "bytes": 2941,
+              "lines": 72
+            }
+          ]
+        }
+      ]
     }
   ]
 }

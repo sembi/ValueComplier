@@ -16,7 +16,8 @@
     "stripe:clock": "tsx scripts/stripe-test-clock.ts",
     "manifest": "tsx scripts/build-source-manifest.ts",
     "sandbox:reportflow": "tsx scripts/sandbox-reportflow.ts",
-    "prebuild": "tsx scripts/build-source-manifest.ts"
+    "prebuild": "tsx scripts/build-source-manifest.ts",
+    "sandbox:resolveai": "tsx scripts/sandbox-resolveai.ts"
   },
   "dependencies": {
     "next": "16.4.6",

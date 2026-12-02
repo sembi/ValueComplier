@@ -53,3 +53,12 @@ Run `rf_mx5xior1_ogeeaw`, 18 isolated customers on the existing $1 meter, concur
 wall time ~3 min 14 s. All 18 cases settled within the 18 × 10 s poll budget (aggregation
 51–72 s). Stripe aggregate == ReportFlow ledger quantity in every case. Preview totals:
 v1.0.0 $7.00, v1.1.0 $5.00, v1.2.0 $6.00. Details: `docs/REPORTFLOW.md`.
+
+## ResolveAI application usage → Stripe (`npm run sandbox:resolveai`)
+New dedicated meter `vc_resolveai_resolution` and $2/unit metered price
+`vc_resolveai_resolution_usd_200`. Run `rai_mx5y3yy1_4rpr4q`: 8 isolated customers
+(all seven scenarios on v1.2.0 + the Smart Close baseline on v1.1.0), concurrency 8, all
+settled in ~62 s. Stripe aggregate == ResolveAI ledger in every case; v1.2.0 preview total
+$12.00 vs $6.00 expected under the frozen policy; v1.1.0 vs v1.2.0 for identical activity:
+$0.00 vs $2.00. A transport-level resend of the same usage identifier was rejected by Stripe
+(HTTP 400), consistent with the smoke test. Details: `docs/RESOLVEAI.md`.

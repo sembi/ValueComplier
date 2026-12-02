@@ -1,0 +1,10 @@
+{
+  "name": "resolveai",
+  "version": "1.2.0",
+  "private": true,
+  "description": "AI-first customer support desk",
+  "main": "src/index.ts",
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}
