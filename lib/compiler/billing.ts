@@ -66,7 +66,10 @@ export async function submitToStripe(runRef: string, result: AppLevelResult): Pr
   const customer = await createIsolatedCustomer(stripe, runRef, tag);
   const sub = await createSubscription(stripe, customer.id, config.fixedPriceId ? [config.fixedPriceId, config.meteredPriceId] : [config.meteredPriceId], runRef, tag);
 
-  const id = (s: string) => `vc.${runRef}.${crypto.createHash("sha256").update(`${result.repository}|${result.revision}|${result.scenarioId}|${s}`).digest("hex").slice(0, 24)}`;
+  // Stable per (isolated customer, policy, usage key): retries of the same usage dedupe at Stripe, but
+  // the same scenario run under another policy or revision can never collide with this case's events.
+  const id = (s: string) =>
+    `vc.${runRef}.${crypto.createHash("sha256").update(`${customer.id}|${result.policy.hash}|${result.repository}|${result.revision}|${result.scenarioId}|${s}`).digest("hex").slice(0, 24)}`;
   // One event per usage record; for high-volume CreditStack scenarios, one event per causing step.
   const events =
     result.repository === "creditstack"
@@ -188,6 +191,8 @@ export function reconcileReceipt(signed: Signed<StripeReceipt>, status: StripeSt
   const metered = status.metered!;
   if (status.aggregate !== r.app.units || metered.quantity !== r.app.units) {
     explanation.push(`Stripe aggregated ${status.aggregate} / invoiced ${metered.quantity} unit(s) but the application emitted ${r.app.units}`);
+    const rejected = r.submissions.filter((s) => s.outcome === "rejected");
+    if (rejected.length) explanation.push(`${rejected.length} meter event(s) were rejected by Stripe: ${rejected.map((s) => s.error ?? "unknown").slice(0, 3).join(" | ")}`);
     return done("billing_provider_discrepancy");
   }
   const appCharges = r.app.charges;

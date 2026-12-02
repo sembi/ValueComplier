@@ -1,0 +1,713 @@
+{
+  "kind": "investigation",
+  "mode": "quick",
+  "runId": "inv_mx61z8m0_eabe48",
+  "startedAt": "2026-12-02T11:37:49.144Z",
+  "input": {
+    "promise": "$20 per month, including 100 document-processing credits. Additional credits cost $0.20 each.",
+    "productDescription": "creditstack",
+    "repository": "creditstack",
+    "revision": "v1.1.0"
+  },
+  "prompt": {
+    "investigation": "00dd898e0ecacaef",
+    "comparison": "96ad6bc0e8e41e9a",
+    "comparisonV2": "d08419fcc596e6e2",
+    "tools": "512abe28208b6066"
+  },
+  "result": {
+    "status": "completed",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "servedModels": [
+      "gpt-6.2-sol"
+    ],
+    "residualProblems": [],
+    "failures": [],
+    "toolCalls": [
+      {
+        "turn": 1,
+        "name": "list_repository_files",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0"
+        },
+        "ok": true,
+        "summary": "33 files",
+        "durationMs": 2
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "README.md"
+        },
+        "ok": true,
+        "summary": "README.md lines 1-54 of 54",
+        "durationMs": 1
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/processing-service.ts lines 1-120 of 120",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-metering.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-metering.ts lines 1-28 of 28",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-ledger.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-ledger.ts lines 1-61 of 61",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/allowance.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/allowance.ts lines 1-34 of 34",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/automatic-retry-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/automatic-retry-service.ts lines 1-19 of 19",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/events/notification-dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/events/notification-dispatcher.ts lines 1-44 of 44",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/api/dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/api/dispatcher.ts lines 1-123 of 123",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/index.ts"
+        },
+        "ok": true,
+        "summary": "src/index.ts lines 1-63 of 63",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/billing-period-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/billing-period-service.ts lines 1-45 of 45",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/config.ts"
+        },
+        "ok": true,
+        "summary": "src/config.ts lines 1-14 of 14",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/worker/ocr-engine.ts"
+        },
+        "ok": true,
+        "summary": "src/worker/ocr-engine.ts lines 1-37 of 37",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/api/actions.ts",
+          "start_line": 20,
+          "end_line": 55
+        },
+        "ok": true,
+        "summary": "src/api/actions.ts lines 20-55 of 70",
+        "durationMs": 1
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/events/event-bus.ts"
+        },
+        "ok": false,
+        "error": "budget_exhausted",
+        "summary": "",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/domain/processing-attempt.ts",
+          "start_line": 5,
+          "end_line": 24
+        },
+        "ok": false,
+        "error": "budget_exhausted",
+        "summary": "",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "submit_investigation",
+        "arguments": "(submission)",
+        "ok": true,
+        "summary": "accepted",
+        "durationMs": 4
+      }
+    ],
+    "repairRounds": 0,
+    "turns": 5,
+    "usage": {
+      "inputTokens": 47976,
+      "outputTokens": 4279,
+      "reasoningTokens": 245,
+      "totalTokens": 52255,
+      "cachedInputTokens": 28614
+    },
+    "durationMs": 78846,
+    "submission": {
+      "summary": "CreditStack v1.1.0 records one credit per distinct page-processing attempt when its completion notification is delivered, including failed attempts and platform-initiated retries. Redelivery of the same attempt is deduplicated. The three largest customer exposures found are page-versus-document counting, automatic retry charges, and charging for unsuccessful processing. Dollar examples apply the quoted plan to the observed usage quantities; the repository does not verify the provider's actual invoices.",
+      "noAmbiguityFound": false,
+      "findings": [
+        {
+          "title": "One successfully processed file can consume hundreds of credits",
+          "category": "billable_entity_identity",
+          "behaviour": "Processing an upload starts an initial attempt for each pending page. The meter writes one credit per distinct attempt ID, not per document ID. Even with no failures or retries, an N-page file uses N credits.",
+          "sourceReferences": [
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/api/actions.ts",
+              "startLine": 27,
+              "endLine": 27,
+              "excerpt": "    pages: z.number().int().min(1).max(500),"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/processing-service.ts",
+              "startLine": 29,
+              "endLine": 33,
+              "excerpt": "    this.setDocumentStatus(doc, \"processing\", \"worker\");\n    for (const page of this.store.pagesOf(doc.id)) {\n      if (page.status === \"pending\") this.runAttempt(page, \"initial\");\n    }\n    this.settleDocument(doc);"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 16,
+              "endLine": 22,
+              "excerpt": "    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,\n      customerId: attempt.customerId,\n      documentId: attempt.documentId,\n      pageId: attempt.pageId,\n      attemptId: attempt.id,"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "One 500-page file succeeds on every page without retries in a fresh billing period.",
+            "steps": [
+              "Create a customer and upload a single 500-page document with no simulated failures.",
+              "Process the document once and inspect creditsConsumedThisPeriod: 500."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "One credit per successfully processed document",
+              "description": "One uploaded file is the processing unit, regardless of its page count.",
+              "financialImplication": "1 credit; no overage, for a $20 total."
+            },
+            {
+              "label": "One credit per successfully processed page",
+              "description": "Each page is a separate processing unit. This matches observed usage in the no-retry scenario.",
+              "financialImplication": "500 credits; 400 overage credits cost $80, for a $100 total."
+            }
+          ],
+          "ownerQuestion": "Does one document-processing credit cover a whole uploaded file or one page, and how should that unit be stated in the offer?",
+          "instrumentation": {
+            "readiness": "observable",
+            "observableSignals": [
+              "Usage records carry documentId, pageId, attemptId and quantity.",
+              "The process operation reports processed page count, document status and current-period consumption."
+            ],
+            "missingEvidence": []
+          }
+        },
+        {
+          "title": "Platform-initiated recovery can triple usage for the same pages",
+          "category": "retries_and_replays",
+          "behaviour": "A failed, retryable attempt can trigger a new automatic attempt without a customer action. The cap is two automatic retries per page. Each run receives a fresh attempt ID and publishes a completion notification; the meter keys on the new attempt ID and does not filter by trigger or outcome. Manual retries also enter the same attempt path, while redelivery of an existing notification is not a new attempt.",
+          "sourceReferences": [
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/automatic-retry-service.ts",
+              "startLine": 12,
+              "endLine": 17,
+              "excerpt": "  bus.subscribe(\"attempt.finished\", ({ attempt, page }) => {\n    if (attempt.status !== \"failed\" || !attempt.retryable) return;\n    if (page.status !== \"failed\") return;\n    const automatic = page.attemptIds.map((id) => store.attempts.get(id)).filter((a) => a?.trigger === \"automatic_retry\").length;\n    if (automatic >= MAX_AUTOMATIC_RETRIES) return;\n    processing.runAttempt(page, \"automatic_retry\");"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/config.ts",
+              "startLine": 14,
+              "endLine": 14,
+              "excerpt": "export const MAX_AUTOMATIC_RETRIES = 2;"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/processing-service.ts",
+              "startLine": 61,
+              "endLine": 70,
+              "excerpt": "    const attempt: ProcessingAttempt = {\n      id: this.ids.next(\"att\"),\n      pageId: page.id,\n      documentId: page.documentId,\n      customerId: page.customerId,\n      attemptNumber: page.attemptIds.length + 1,\n      trigger,\n      status: \"running\",\n      startedAt: this.clock.now(),\n    };"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/processing-service.ts",
+              "startLine": 41,
+              "endLine": 43,
+              "excerpt": "    if (page.status !== \"failed\") throw conflict(`Page ${page.id} is ${page.status}; only failed pages can be retried`);\n    if (doc.status === \"completed_with_failures\") this.setDocumentStatus(doc, \"processing\", \"customer\");\n    const attempt = this.runAttempt(page, \"manual_retry\");"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 10,
+              "endLine": 18,
+              "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"page.processing.completed\") return;\n\n    const attempt = store.attempts.get(notification.attemptId);\n    if (!attempt) return;\n\n    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "README.md",
+              "startLine": 32,
+              "endLine": 34,
+              "excerpt": "Failure reasons: `ocr_timeout` and `rate_limited` are transient (a later attempt can succeed);\n`unreadable_scan` and `unsupported_format` are not. Transient failures are retried automatically\n(`src/services/automatic-retry-service.ts`); customers can still retry failed pages themselves."
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/worker/ocr-engine.ts",
+              "startLine": 26,
+              "endLine": 35,
+              "excerpt": "  process(page: Page): EngineResult {\n    const plan = this.plans.get(page.id);\n    if (plan) {\n      const permanent = !RETRYABLE_FAILURES.includes(plan.reason);\n      if (permanent || plan.used < plan.failAttempts) {\n        plan.used++;\n        return { ok: false, reason: plan.reason };\n      }\n    }\n    return { ok: true, extractedFieldCount: 8 + (parseInt(fnv1a(page.contentHash).slice(0, 2), 16) % 12) };"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "A 500-page document succeeds only after the platform automatically recovers each page, all within a fresh billing period.",
+            "steps": [
+              "Upload 500 pages with a planned ocr_timeout for the first two attempts on every page.",
+              "Process the document once. Do not request any retries.",
+              "Inspect the 500 processed pages and 1,500 attempts and metered credits: 500 initial runs and 1,000 automatic retries."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "Every engine run counts",
+              "description": "Each execution, including failed runs and system-initiated retries, is a separate credit.",
+              "financialImplication": "1,500 credits; 1,400 overage credits cost $280, for a $300 total."
+            },
+            {
+              "label": "Automatic recovery is included in the original page request",
+              "description": "Count one credit for the requested page job; platform retry attempts do not create new billable units. Customer-requested retries can be governed separately.",
+              "financialImplication": "500 credits; 400 overage credits cost $80, for a $100 total. Automatic recovery does not add $200 to this bill."
+            }
+          ],
+          "ownerQuestion": "Are automatic retries included in the original processing request? Should an explicit customer retry of a failed page follow the same rule or count as a new request?",
+          "instrumentation": {
+            "readiness": "observable",
+            "observableSignals": [
+              "Attempt ID, page ID, attempt number, trigger, outcome and failure reason distinguish initial, manual and automatic runs.",
+              "The usage record links to the attempt ID; notification and delivery IDs distinguish new attempts from redelivery."
+            ],
+            "missingEvidence": []
+          }
+        },
+        {
+          "title": "Failed pages consume credits even when the document never fully processes",
+          "category": "successful_completion",
+          "behaviour": "The completion notification carries success or failure and is published for both; the meter uses the outcome only in the descriptive text. The document is settled after page processing and can end in completed_with_failures, after usage has already been recorded for both successful and failed pages.",
+          "sourceReferences": [
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/processing-service.ts",
+              "startLine": 87,
+              "endLine": 104,
+              "excerpt": "    const pageStatus = result.ok ? \"processed\" : \"failed\";\n    assertPageTransition(page, pageStatus);\n    this.activity.record(\"page\", page.id, page.status, pageStatus, \"worker\");\n    page.status = pageStatus;\n\n    this.notifications.publish({\n      notificationId: this.ids.next(\"ntf\"),\n      type: \"page.processing.completed\",\n      customerId: page.customerId,\n      documentId: page.documentId,\n      pageId: page.id,\n      attemptId: attempt.id,\n      outcome,\n      ...(attempt.failureReason ? { failureReason: attempt.failureReason } : {}),\n      occurredAt: attempt.finishedAt,\n    });\n    this.bus.publish(\"attempt.finished\", { attempt, page });\n    return attempt;"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/services/processing-service.ts",
+              "startLine": 107,
+              "endLine": 112,
+              "excerpt": "  private settleDocument(doc: Document): void {\n    const pages = this.store.pagesOf(doc.id);\n    if (pages.some((p) => p.status === \"pending\" || p.status === \"processing\")) return;\n    const next: DocumentStatus = pages.every((p) => p.status === \"processed\") ? \"processed\" : \"completed_with_failures\";\n    if (doc.status === next) return;\n    this.setDocumentStatus(doc, next, \"worker\");"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 10,
+              "endLine": 26,
+              "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"page.processing.completed\") return;\n\n    const attempt = store.attempts.get(notification.attemptId);\n    if (!attempt) return;\n\n    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,\n      customerId: attempt.customerId,\n      documentId: attempt.documentId,\n      pageId: attempt.pageId,\n      attemptId: attempt.id,\n      notificationId: notification.notificationId,\n      deliveryId: delivery.deliveryId,\n      description: `Page ${attempt.pageId} processing attempt ${attempt.attemptNumber} (${notification.outcome})`,\n    });"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/events/notification-dispatcher.ts",
+              "startLine": 20,
+              "endLine": 23,
+              "excerpt": "  publish(notification: PageProcessedNotification): NotificationDelivery {\n    this.store.notifications.set(notification.notificationId, notification);\n    return this.deliver(notification);\n  }"
+            },
+            {
+              "repository": "creditstack",
+              "revision": "v1.1.0",
+              "path": "src/events/notification-dispatcher.ts",
+              "startLine": 40,
+              "endLine": 42,
+              "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "Half of one 500-page file is unreadable, with no retries and no other usage in the period.",
+            "steps": [
+              "Upload 500 pages with unreadable_scan planned for 250 pages and no planned failures for the rest.",
+              "Process the file once and do not retry it.",
+              "Observe 250 processed pages, 250 failed pages, document status completed_with_failures and 500 credits consumed."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "A finished attempt counts even without output",
+              "description": "A credit pays for the attempt, whether or not it yields an extraction result.",
+              "financialImplication": "500 credits; $80 overage, for a $100 total."
+            },
+            {
+              "label": "Only successfully extracted pages count",
+              "description": "Partial results are billable, but pages with no successful extraction are not.",
+              "financialImplication": "250 credits; $30 overage, for a $50 total."
+            },
+            {
+              "label": "Require a fully processed file before any usage counts",
+              "description": "A partially processed file does not yet meet the billable completion condition.",
+              "financialImplication": "0 credits for this file; no overage, for a $20 total."
+            }
+          ],
+          "ownerQuestion": "What earns the credit: a finished attempt, a successful page extraction, or a fully processed file? If delivery to the customer's integration matters, what confirmation counts?",
+          "instrumentation": {
+            "readiness": "partially_observable",
+            "observableSignals": [
+              "Attempt and notification outcomes distinguish success from failure.",
+              "Page statuses and document status distinguish partial from full processing.",
+              "Local notification delivery records and usage records are linkable."
+            ],
+            "missingEvidence": [
+              "The local notification-delivered event is not evidence that a customer integration acknowledged or accepted usable results."
+            ]
+          }
+        }
+      ],
+      "categoryAssessments": [
+        {
+          "category": "billable_entity_identity",
+          "assessment": "finding",
+          "note": "The ledger key is the attempt ID, not a file or stable page ID."
+        },
+        {
+          "category": "successful_completion",
+          "assessment": "finding",
+          "note": "Failed and successful attempts both create usage, even when the file ends with failures."
+        },
+        {
+          "category": "attribution",
+          "assessment": "no_issue_found",
+          "note": "Usage is assigned to the attempt's customer. Manual versus system initiation is observable; its commercial effect is covered in the retry finding."
+        },
+        {
+          "category": "retries_and_replays",
+          "assessment": "finding",
+          "note": "A retry runs a new engine attempt with a fresh key, including up to two platform-initiated retries per page."
+        },
+        {
+          "category": "duplicate_delivery",
+          "assessment": "no_issue_found",
+          "note": "Redelivery reuses the stored notification and attempt identity; an existing attempt usage key is logged as duplicate_ignored without a second usage record."
+        },
+        {
+          "category": "lifecycle_transitions",
+          "assessment": "no_issue_found",
+          "note": "No separate lifecycle finding selected; the fact that metering precedes final document settlement is covered under successful completion."
+        },
+        {
+          "category": "reversals",
+          "assessment": "not_applicable",
+          "note": "No refund, cancellation or reversal operation in the reviewed API; later processing of failed pages is covered under retries."
+        },
+        {
+          "category": "entitlements",
+          "assessment": "no_issue_found",
+          "note": "The local allowance uses 100 credits per period and computes overage above that threshold. Provider pricing is not verified."
+        },
+        {
+          "category": "aggregation",
+          "assessment": "insufficient_evidence",
+          "note": "Local quantities sum by customer and open period. First recording uses the open period ID, and local periods are configured for 30 days; provider period and invoice alignment were not verified."
+        },
+        {
+          "category": "missing_instrumentation",
+          "assessment": "insufficient_evidence",
+          "note": "Internal attempts, trigger, outcome and ledger entries support usage checks; customer integration acceptance and provider invoice reconciliation are not evidenced by the inspected paths."
+        }
+      ]
+    }
+  },
+  "citations": {
+    "total": 15,
+    "valid": 15,
+    "invalid": 0,
+    "checks": [
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/api/actions.ts",
+          "startLine": 27,
+          "endLine": 27,
+          "excerpt": "    pages: z.number().int().min(1).max(500),"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts",
+          "startLine": 29,
+          "endLine": 33,
+          "excerpt": "    this.setDocumentStatus(doc, \"processing\", \"worker\");\n    for (const page of this.store.pagesOf(doc.id)) {\n      if (page.status === \"pending\") this.runAttempt(page, \"initial\");\n    }\n    this.settleDocument(doc);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 16,
+          "endLine": 22,
+          "excerpt": "    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,\n      customerId: attempt.customerId,\n      documentId: attempt.documentId,\n      pageId: attempt.pageId,\n      attemptId: attempt.id,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/automatic-retry-service.ts",
+          "startLine": 12,
+          "endLine": 17,
+          "excerpt": "  bus.subscribe(\"attempt.finished\", ({ attempt, page }) => {\n    if (attempt.status !== \"failed\" || !attempt.retryable) return;\n    if (page.status !== \"failed\") return;\n    const automatic = page.attemptIds.map((id) => store.attempts.get(id)).filter((a) => a?.trigger === \"automatic_retry\").length;\n    if (automatic >= MAX_AUTOMATIC_RETRIES) return;\n    processing.runAttempt(page, \"automatic_retry\");"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/config.ts",
+          "startLine": 14,
+          "endLine": 14,
+          "excerpt": "export const MAX_AUTOMATIC_RETRIES = 2;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts",
+          "startLine": 61,
+          "endLine": 70,
+          "excerpt": "    const attempt: ProcessingAttempt = {\n      id: this.ids.next(\"att\"),\n      pageId: page.id,\n      documentId: page.documentId,\n      customerId: page.customerId,\n      attemptNumber: page.attemptIds.length + 1,\n      trigger,\n      status: \"running\",\n      startedAt: this.clock.now(),\n    };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts",
+          "startLine": 41,
+          "endLine": 43,
+          "excerpt": "    if (page.status !== \"failed\") throw conflict(`Page ${page.id} is ${page.status}; only failed pages can be retried`);\n    if (doc.status === \"completed_with_failures\") this.setDocumentStatus(doc, \"processing\", \"customer\");\n    const attempt = this.runAttempt(page, \"manual_retry\");"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 18,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"page.processing.completed\") return;\n\n    const attempt = store.attempts.get(notification.attemptId);\n    if (!attempt) return;\n\n    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "README.md",
+          "startLine": 32,
+          "endLine": 34,
+          "excerpt": "Failure reasons: `ocr_timeout` and `rate_limited` are transient (a later attempt can succeed);\n`unreadable_scan` and `unsupported_format` are not. Transient failures are retried automatically\n(`src/services/automatic-retry-service.ts`); customers can still retry failed pages themselves."
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/worker/ocr-engine.ts",
+          "startLine": 26,
+          "endLine": 35,
+          "excerpt": "  process(page: Page): EngineResult {\n    const plan = this.plans.get(page.id);\n    if (plan) {\n      const permanent = !RETRYABLE_FAILURES.includes(plan.reason);\n      if (permanent || plan.used < plan.failAttempts) {\n        plan.used++;\n        return { ok: false, reason: plan.reason };\n      }\n    }\n    return { ok: true, extractedFieldCount: 8 + (parseInt(fnv1a(page.contentHash).slice(0, 2), 16) % 12) };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts",
+          "startLine": 87,
+          "endLine": 104,
+          "excerpt": "    const pageStatus = result.ok ? \"processed\" : \"failed\";\n    assertPageTransition(page, pageStatus);\n    this.activity.record(\"page\", page.id, page.status, pageStatus, \"worker\");\n    page.status = pageStatus;\n\n    this.notifications.publish({\n      notificationId: this.ids.next(\"ntf\"),\n      type: \"page.processing.completed\",\n      customerId: page.customerId,\n      documentId: page.documentId,\n      pageId: page.id,\n      attemptId: attempt.id,\n      outcome,\n      ...(attempt.failureReason ? { failureReason: attempt.failureReason } : {}),\n      occurredAt: attempt.finishedAt,\n    });\n    this.bus.publish(\"attempt.finished\", { attempt, page });\n    return attempt;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/services/processing-service.ts",
+          "startLine": 107,
+          "endLine": 112,
+          "excerpt": "  private settleDocument(doc: Document): void {\n    const pages = this.store.pagesOf(doc.id);\n    if (pages.some((p) => p.status === \"pending\" || p.status === \"processing\")) return;\n    const next: DocumentStatus = pages.every((p) => p.status === \"processed\") ? \"processed\" : \"completed_with_failures\";\n    if (doc.status === next) return;\n    this.setDocumentStatus(doc, next, \"worker\");"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 26,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"page.processing.completed\") return;\n\n    const attempt = store.attempts.get(notification.attemptId);\n    if (!attempt) return;\n\n    ledger.record({\n      usageKey: `attempt:${attempt.id}`,\n      quantity: 1,\n      customerId: attempt.customerId,\n      documentId: attempt.documentId,\n      pageId: attempt.pageId,\n      attemptId: attempt.id,\n      notificationId: notification.notificationId,\n      deliveryId: delivery.deliveryId,\n      description: `Page ${attempt.pageId} processing attempt ${attempt.attemptNumber} (${notification.outcome})`,\n    });"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 20,
+          "endLine": 23,
+          "excerpt": "  publish(notification: PageProcessedNotification): NotificationDelivery {\n    this.store.notifications.set(notification.notificationId, notification);\n    return this.deliver(notification);\n  }"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "creditstack",
+          "revision": "v1.1.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 40,
+          "endLine": 42,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+        },
+        "valid": true
+      }
+    ]
+  }
+}
