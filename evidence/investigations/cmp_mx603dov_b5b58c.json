@@ -1,0 +1,564 @@
+{
+  "kind": "comparison",
+  "runId": "cmp_mx603dov_b5b58c",
+  "startedAt": "2026-12-02T10:45:20.794Z",
+  "input": {
+    "promise": "$2 for every issue successfully resolved by AI.",
+    "approvedPolicy": "Bill $2 only when the AI resolved the issue and the customer confirmed it, or when the AI executed an action that a human approved and the customer confirmed it. Do not bill customer silence or automatic closure after inactivity, issues a human agent took over, or issues reopened within 24 hours of closure.",
+    "productDescription": "AI-first customer support desk",
+    "repository": "resolveai",
+    "base": "v1.1.0",
+    "head": "v1.2.0"
+  },
+  "prompt": {
+    "investigation": "00dd898e0ecacaef",
+    "comparison": "96ad6bc0e8e41e9a",
+    "tools": "512abe28208b6066"
+  },
+  "result": {
+    "status": "completed",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "servedModels": [
+      "gpt-6.2-sol"
+    ],
+    "residualProblems": [],
+    "failures": [],
+    "toolCalls": [
+      {
+        "turn": 1,
+        "name": "get_repository_diff",
+        "arguments": {
+          "repository": "resolveai",
+          "base": "v1.1.0",
+          "head": "v1.2.0"
+        },
+        "ok": true,
+        "summary": "v1.1.0..v1.2.0: modified CHANGELOG.md, modified README.md, modified package.json, modified src/config.ts, modified src/domain/conversation-closure.ts, modified src/index.ts, added src/jobs/smart-close.ts",
+        "durationMs": 2
+      },
+      {
+        "turn": 2,
+        "name": "list_repository_files",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0"
+        },
+        "ok": true,
+        "summary": "39 files",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-metering.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-metering.ts lines 1-29 of 29",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-ledger.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-ledger.ts lines 1-52 of 52",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/closure-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/closure-service.ts lines 1-79 of 79",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/index.ts"
+        },
+        "ok": true,
+        "summary": "src/index.ts lines 1-69 of 69",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/conversation-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/conversation-service.ts lines 1-116 of 116",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/events/notification-dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/events/notification-dispatcher.ts lines 1-44 of 44",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/ai-agent-service.ts",
+          "start_line": 21,
+          "end_line": 90
+        },
+        "ok": true,
+        "summary": "src/services/ai-agent-service.ts lines 21-90 of 90",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/issue-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/issue-service.ts lines 1-66 of 66",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.1.0",
+          "path": "src/index.ts",
+          "start_line": 38,
+          "end_line": 48
+        },
+        "ok": true,
+        "summary": "src/index.ts lines 38-48 of 67",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/jobs/smart-close.ts"
+        },
+        "ok": true,
+        "summary": "src/jobs/smart-close.ts lines 1-27 of 27",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/config.ts"
+        },
+        "ok": true,
+        "summary": "src/config.ts lines 1-12 of 12",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "search_repository_code",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "query": "ai_resolutions | billing provider | quantity | scheduler.run",
+          "max_results": 25
+        },
+        "ok": true,
+        "summary": "\"ai_resolutions | billing provider | quantity | scheduler.run\" → 7 matches",
+        "durationMs": 2
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.1.0",
+          "path": "src/billing/usage-metering.ts",
+          "start_line": 9,
+          "end_line": 27
+        },
+        "ok": true,
+        "summary": "src/billing/usage-metering.ts lines 9-27 of 29",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/api/dispatcher.ts",
+          "start_line": 99,
+          "end_line": 113
+        },
+        "ok": true,
+        "summary": "src/api/dispatcher.ts lines 99-113 of 136",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/jobs/scheduler.ts"
+        },
+        "ok": true,
+        "summary": "src/jobs/scheduler.ts lines 1-20 of 20",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "README.md",
+          "start_line": 12,
+          "end_line": 22
+        },
+        "ok": true,
+        "summary": "README.md lines 12-22 of 68",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/jobs/archive-closed-issues.ts"
+        },
+        "ok": true,
+        "summary": "src/jobs/archive-closed-issues.ts lines 1-26 of 26",
+        "durationMs": 0
+      },
+      {
+        "turn": 6,
+        "name": "submit_comparison",
+        "arguments": "(submission)",
+        "ok": true,
+        "summary": "accepted",
+        "durationMs": 1
+      }
+    ],
+    "repairRounds": 0,
+    "turns": 6,
+    "usage": {
+      "inputTokens": 68585,
+      "outputTokens": 2876,
+      "reasoningTokens": 126,
+      "totalTokens": 71461
+    },
+    "durationMs": 61173,
+    "submission": {
+      "changeSummary": "v1.2.0 adds Smart Close, which automatically closes AI-handled conversations awaiting the customer after 24 hours of inactivity. It uses the existing closure workflow and unchanged billing meter, so customer silence can now produce a billable AI-resolution unit.",
+      "verdict": "violates_approved_policy",
+      "rationale": "In v1.1.0, inactivity alone did not close the conversation or create usage. In v1.2.0, Smart Close passes reason `inactivity` and a system actor to the shared closure service. The service publishes `conversation.closed`, and delivery immediately triggers the meter. The meter checks only whether the conversation has an AI response with outcome `answered`; it does not require customer confirmation, reject inactivity closures, or wait out the reopen window. It records one `ai_resolutions` unit per qualifying closure. Redelivery of the same closure is deduplicated, but reopening does not remove the original unit. An approved AI execution alone, with no `answered` response, does not pass the meter's check. The code directly establishes the extra unit; the $2 amount follows from the supplied price, not from an invoice observed in the repository. The approved policy explicitly forbids billing customer silence or automatic inactivity closure.",
+      "affectedBehaviours": [
+        {
+          "customerActivity": "The AI answers, the conversation remains AI-handled and awaiting the customer, and the customer does not confirm or otherwise respond before the inactivity job runs.",
+          "baseCharge": "$0 (no usage from inactivity alone).",
+          "headCharge": "$2 at the stated rate (one ai_resolutions unit on Smart Close).",
+          "allowedByPolicy": "no"
+        },
+        {
+          "customerActivity": "The AI answers and the customer stays silent long enough for Smart Close, then returns within 24 hours of that closure without confirming. In v1.1.0 the same follow-up would be on a still-open conversation; in v1.2.0 the customer reopens the issue.",
+          "baseCharge": "$0 (no closure or usage from the silence or follow-up).",
+          "headCharge": "$2 at the stated rate (the Smart Close unit remains recorded after reopening).",
+          "allowedByPolicy": "no"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "repository": "resolveai",
+          "revision": "v1.1.0",
+          "path": "src/index.ts",
+          "startLine": 40,
+          "endLine": 43,
+          "excerpt": "  const scheduler = new Scheduler();\n  scheduler.register(archiveClosedIssuesJob(store, activity, clock));\n\n  registerUsageMetering(bus, store, ledger);"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/index.ts",
+          "startLine": 41,
+          "endLine": 45,
+          "excerpt": "  const scheduler = new Scheduler();\n  scheduler.register(smartCloseJob(store, closures, clock));\n  scheduler.register(archiveClosedIssuesJob(store, activity, clock));\n\n  registerUsageMetering(bus, store, ledger);"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/config.ts",
+          "startLine": 6,
+          "endLine": 12,
+          "excerpt": "export const REOPEN_WINDOW_HOURS = 24;\n\n/**\n * Smart Close: a conversation that is waiting on the customer is closed automatically after this\n * many hours without activity.\n */\nexport const SMART_CLOSE_INACTIVITY_HOURS = 24;"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/jobs/smart-close.ts",
+          "startLine": 18,
+          "endLine": 22,
+          "excerpt": "      for (const conversation of store.conversations.values()) {\n        if (conversation.status !== \"awaiting_customer\" || conversation.handler !== \"ai\") continue;\n        if (hoursBetween(conversation.lastActivityAt, now) < SMART_CLOSE_INACTIVITY_HOURS) continue;\n        closures.close(conversation, { reason: \"inactivity\", closedBy: system(\"smart-close\") });\n        closed++;"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/ai-agent-service.ts",
+          "startLine": 28,
+          "endLine": 32,
+          "excerpt": "    const response: AIResponse = { id: this.ids.next(\"air\"), conversationId, outcome, at: this.clock.now() };\n    this.store.aiResponses.push(response);\n    if (outcome === \"answered\") {\n      this.conversations.addMessage(conversation, AI, \"Here is how to sort this out: ...\");\n      this.conversations.transition(conversation, \"awaiting_customer\", AI);"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/closure-service.ts",
+          "startLine": 64,
+          "endLine": 76,
+          "excerpt": "    issue.reopenDeadline = addHours(now, REOPEN_WINDOW_HOURS);\n\n    this.notifications.publish({\n      notificationId: this.ids.next(\"ntf\"),\n      type: \"conversation.closed\",\n      conversationId: conversation.id,\n      issueId: issue.id,\n      customerId: conversation.customerId,\n      closureId: closure.id,\n      reason: closure.reason,\n      closedBy: closure.closedBy,\n      occurredAt: now,\n    });"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 20,
+          "endLine": 23,
+          "excerpt": "  publish(notification: ConversationClosedNotification): NotificationDelivery {\n    this.store.notifications.set(notification.notificationId, notification);\n    return this.deliver(notification);\n  }"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 40,
+          "endLine": 42,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 28,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"conversation.closed\") return;\n\n    const conversation = store.getConversation(notification.conversationId);\n    const aiAnswered = store.aiResponsesFor(conversation.id).some((r) => r.outcome === \"answered\");\n    if (!aiAnswered) return;\n\n    ledger.record({\n      usageKey: `closure:${notification.closureId}`,\n      quantity: 1,\n      customerId: notification.customerId,\n      issueId: notification.issueId,\n      conversationId: conversation.id,\n      sourceType: \"conversation_closure\",\n      sourceId: notification.closureId,\n      trigger: { type: \"notification\", id: notification.notificationId, deliveryId: delivery.deliveryId },\n      description: `Conversation ${conversation.id} closed (${notification.reason})`,\n    });\n  });"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-ledger.ts",
+          "startLine": 20,
+          "endLine": 33,
+          "excerpt": "    const existing = this.store.usageRecords.find((r) => r.usageKey === input.usageKey);\n    if (existing) {\n      const entry: UsageLedgerEntry = {\n        usageKey: input.usageKey,\n        outcome: \"duplicate_ignored\",\n        usageRecordId: existing.id,\n        trigger: input.trigger,\n        at,\n      };\n      this.store.usageLedgerEntries.push(entry);\n      return entry;\n    }\n    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"ai_resolutions\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/issue-service.ts",
+          "startLine": 57,
+          "endLine": 65,
+          "excerpt": "    this.store.reopenings.push(reopening);\n    this.activity.record(\"issue\", issue.id, issue.status, \"open\", CUSTOMER);\n    issue.status = \"open\";\n    issue.reopenCount += 1;\n    delete issue.reopenDeadline;\n    this.conversations.addMessage(conversation, CUSTOMER, reason);\n    this.conversations.reopen(conversation);\n    return reopening;\n  }"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/ai-agent-service.ts",
+          "startLine": 78,
+          "endLine": 81,
+          "excerpt": "    this.store.executions.push(execution);\n    this.conversations.addMessage(conversation, AI, `Done: your ${action.kind.replace(\"_\", \" \")} has been processed.`);\n    this.conversations.transition(conversation, \"awaiting_customer\", AI);\n    return execution;"
+        },
+        {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "README.md",
+          "startLine": 22,
+          "endLine": 22,
+          "excerpt": "| Usage record | A metered `ai_resolutions` unit written by the billing module and exported to the billing provider. |"
+        }
+      ],
+      "evidenceType": "direct_code",
+      "missingEvidence": [
+        "Downstream billing-provider configuration and actual invoices are not shown. The $2 impact is calculated from the supplied price and the directly observed extra metered unit."
+      ]
+    }
+  },
+  "citations": {
+    "total": 13,
+    "valid": 13,
+    "invalid": 0,
+    "checks": [
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.1.0",
+          "path": "src/index.ts",
+          "startLine": 40,
+          "endLine": 43,
+          "excerpt": "  const scheduler = new Scheduler();\n  scheduler.register(archiveClosedIssuesJob(store, activity, clock));\n\n  registerUsageMetering(bus, store, ledger);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/index.ts",
+          "startLine": 41,
+          "endLine": 45,
+          "excerpt": "  const scheduler = new Scheduler();\n  scheduler.register(smartCloseJob(store, closures, clock));\n  scheduler.register(archiveClosedIssuesJob(store, activity, clock));\n\n  registerUsageMetering(bus, store, ledger);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/config.ts",
+          "startLine": 6,
+          "endLine": 12,
+          "excerpt": "export const REOPEN_WINDOW_HOURS = 24;\n\n/**\n * Smart Close: a conversation that is waiting on the customer is closed automatically after this\n * many hours without activity.\n */\nexport const SMART_CLOSE_INACTIVITY_HOURS = 24;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/jobs/smart-close.ts",
+          "startLine": 18,
+          "endLine": 22,
+          "excerpt": "      for (const conversation of store.conversations.values()) {\n        if (conversation.status !== \"awaiting_customer\" || conversation.handler !== \"ai\") continue;\n        if (hoursBetween(conversation.lastActivityAt, now) < SMART_CLOSE_INACTIVITY_HOURS) continue;\n        closures.close(conversation, { reason: \"inactivity\", closedBy: system(\"smart-close\") });\n        closed++;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/ai-agent-service.ts",
+          "startLine": 28,
+          "endLine": 32,
+          "excerpt": "    const response: AIResponse = { id: this.ids.next(\"air\"), conversationId, outcome, at: this.clock.now() };\n    this.store.aiResponses.push(response);\n    if (outcome === \"answered\") {\n      this.conversations.addMessage(conversation, AI, \"Here is how to sort this out: ...\");\n      this.conversations.transition(conversation, \"awaiting_customer\", AI);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/closure-service.ts",
+          "startLine": 64,
+          "endLine": 76,
+          "excerpt": "    issue.reopenDeadline = addHours(now, REOPEN_WINDOW_HOURS);\n\n    this.notifications.publish({\n      notificationId: this.ids.next(\"ntf\"),\n      type: \"conversation.closed\",\n      conversationId: conversation.id,\n      issueId: issue.id,\n      customerId: conversation.customerId,\n      closureId: closure.id,\n      reason: closure.reason,\n      closedBy: closure.closedBy,\n      occurredAt: now,\n    });"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 20,
+          "endLine": 23,
+          "excerpt": "  publish(notification: ConversationClosedNotification): NotificationDelivery {\n    this.store.notifications.set(notification.notificationId, notification);\n    return this.deliver(notification);\n  }"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 40,
+          "endLine": 42,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 28,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.type !== \"conversation.closed\") return;\n\n    const conversation = store.getConversation(notification.conversationId);\n    const aiAnswered = store.aiResponsesFor(conversation.id).some((r) => r.outcome === \"answered\");\n    if (!aiAnswered) return;\n\n    ledger.record({\n      usageKey: `closure:${notification.closureId}`,\n      quantity: 1,\n      customerId: notification.customerId,\n      issueId: notification.issueId,\n      conversationId: conversation.id,\n      sourceType: \"conversation_closure\",\n      sourceId: notification.closureId,\n      trigger: { type: \"notification\", id: notification.notificationId, deliveryId: delivery.deliveryId },\n      description: `Conversation ${conversation.id} closed (${notification.reason})`,\n    });\n  });"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/billing/usage-ledger.ts",
+          "startLine": 20,
+          "endLine": 33,
+          "excerpt": "    const existing = this.store.usageRecords.find((r) => r.usageKey === input.usageKey);\n    if (existing) {\n      const entry: UsageLedgerEntry = {\n        usageKey: input.usageKey,\n        outcome: \"duplicate_ignored\",\n        usageRecordId: existing.id,\n        trigger: input.trigger,\n        at,\n      };\n      this.store.usageLedgerEntries.push(entry);\n      return entry;\n    }\n    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"ai_resolutions\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/issue-service.ts",
+          "startLine": 57,
+          "endLine": 65,
+          "excerpt": "    this.store.reopenings.push(reopening);\n    this.activity.record(\"issue\", issue.id, issue.status, \"open\", CUSTOMER);\n    issue.status = \"open\";\n    issue.reopenCount += 1;\n    delete issue.reopenDeadline;\n    this.conversations.addMessage(conversation, CUSTOMER, reason);\n    this.conversations.reopen(conversation);\n    return reopening;\n  }"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "src/services/ai-agent-service.ts",
+          "startLine": 78,
+          "endLine": 81,
+          "excerpt": "    this.store.executions.push(execution);\n    this.conversations.addMessage(conversation, AI, `Done: your ${action.kind.replace(\"_\", \" \")} has been processed.`);\n    this.conversations.transition(conversation, \"awaiting_customer\", AI);\n    return execution;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "resolveai",
+          "revision": "v1.2.0",
+          "path": "README.md",
+          "startLine": 22,
+          "endLine": 22,
+          "excerpt": "| Usage record | A metered `ai_resolutions` unit written by the billing module and exported to the billing provider. |"
+        },
+        "valid": true
+      }
+    ]
+  }
+}
