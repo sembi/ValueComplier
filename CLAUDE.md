@@ -43,6 +43,17 @@ npm run analyze:investigations          # efficiency review from existing eviden
 ```
 Use `--quick` on `vc investigate` for bounded demo runs (same validation; never cached).
 
+## Commercial compiler (Phase 5) — see `docs/COMMERCIAL_COMPILER.md`
+- Policy dimensions need provenance (`promise` only for prices; `decision:<n>`; else `undecided`). Never default, guess or substitute unsupported semantics.
+- Only approved, signed policies execute. The runner never receives the policy or expectations. The evaluator never reads usage records, Stripe or LLM amounts.
+- Client-held state (policies, Stripe receipts) is HMAC-signed with `RUN_SIGNING_SECRET` and verified server-side. Meter-event ids include the isolated customer and policy hash.
+- Recorded/replayed LLM outputs must be labelled (`recorded`, `replay_of_recorded_llm_outputs`, `authored_without_llm`).
+```
+npm run e2e -- --app reportflow|resolveai|creditstack      # live: investigate → compile → approve → tests → app → Stripe → reconcile → regress
+npm run e2e -- --app <app> --replay evidence/e2e/<run>.json # reuse recorded LLM outputs (labelled), fresh app + Stripe
+npm run e2e:authored -- --app creditstack                   # owner-authored policy + user-authored scenarios (no LLM)
+```
+
 ## Phase checklist
 - [x] P0 Scaffold (Next 16, TS 5, Vitest, Zod, Stripe SDK 23)
 - [x] P1 Stripe smoke: $1 meter, distinct/duplicate/zero, preview → `evidence/stripe/smoke-*`
@@ -63,8 +74,11 @@ Use `--quick` on `vc investigate` for bounded demo runs (same validation; never 
 - [x] P2C Efficiency review + quick mode (54% faster, 34% fewer tokens; principal ambiguity kept)
 - [x] P2C CreditStack v1.0.0/v1.1.0 (auto retries, billing unchanged)/v1.2.0, benchmarks, Stripe (11 cases) → `docs/CREDITSTACK.md`
 - [x] P2C Same agent on CreditStack: 2/2 investigations + 3/3 comparisons
-- [ ] P4 Commercial compiler: human decisions, scenario compile, independent evaluator for AI-proposed scenarios
-- [ ] P4 End-to-end user workflow (no polished frontend yet)
+- [x] P5 Commercial compiler: policy language + provenance, LLM compile, signed approval, independent evaluator (== all benchmarks)
+- [x] P5 AI-generated acceptance tests, app-level verdicts, Stripe receipts/polling, 3-layer reconciliation, regression, API routes
+- [x] P5 E2E: ReportFlow complete (live + labelled replay); ResolveAI live (inconclusive: vocabulary, since clarified); CreditStack deterministic stages via authored run
+- [ ] P5 BLOCKED (OpenAI credits): CreditStack LLM compile + AI-generated tests; ResolveAI re-compile with clarified vocabulary
+- [ ] P6 Judge-facing frontend + Vercel deployment (ask first)
 - [ ] P3 Runner → Stripe adapter → status → reconciliation; API routes; signed run receipts
 - [ ] P4 Workspace UI (5 stages), Vercel deploy (ask first), challenge mode / held-out revision
 - [ ] P5 Rehearsal, recorded backup evidence, limitations doc

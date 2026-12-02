@@ -11,6 +11,10 @@
  * English and saved, and approval is recorded as "harness".
  *
  * Usage: npm run e2e -- --app reportflow|resolveai|creditstack [--no-stripe]
+ *        npm run e2e -- --app <app> --replay evidence/e2e/<earlier run>.json
+ *   Replay reuses the REAL recorded LLM outputs of an earlier run (investigation, compiled policy
+ *   drafts, AI-generated suite) without calling the LLM, re-approves the recorded drafts, and runs the
+ *   application, Stripe and reconciliation fresh. Evidence is labelled "replay_of_recorded_llm_outputs".
  */
 import crypto from "node:crypto";
 import fs from "node:fs";
@@ -102,14 +106,37 @@ async function stripeStage(runRef: string, cases: StripeCase[]) {
 async function main() {
   if (!["reportflow", "resolveai", "creditstack"].includes(APP)) throw new Error("--app reportflow|resolveai|creditstack");
   const cfg = JSON.parse(fs.readFileSync(path.join("scripts/e2e/decisions", `${APP}.json`), "utf8")) as DecisionFile;
+  const REPLAY = arg("replay");
   const runRef = `e2e_${APP}_${Date.now().toString(36)}_${crypto.randomBytes(2).toString("hex")}`;
   const started = Date.now();
   const record: Record<string, unknown> = { label: "END-TO-END RUN (real OpenAI + real Stripe sandbox; invoice PREVIEWS)", runRef, app: APP, startedAt: new Date().toISOString(), decisionFile: cfg };
   const usage: Array<{ stage: string; tokens: number; ms: number; status: string }> = [];
 
+  let source: InvestigationSource;
+  const policies: Record<string, { signed: Signed<CommercialPolicy>; policy: CommercialPolicy }> = {};
+  let suite: AcceptanceScenario[];
+  if (REPLAY) {
+    const prev = JSON.parse(fs.readFileSync(REPLAY, "utf8"));
+    if (prev.app !== APP) throw new Error(`replay file is for ${prev.app}`);
+    const invEv = JSON.parse(fs.readFileSync(path.join("evidence", "investigations", `${prev.investigation.runId}.json`), "utf8"));
+    source = { runId: invEv.runId, recorded: true, mode: invEv.mode ?? "full", repository: invEv.input.repository, revision: invEv.input.revision, findings: invEv.result.submission.findings };
+    for (const c of prev.compilation as Array<{ name: string; draft?: CommercialPolicy }>) {
+      if (!c.draft) continue;
+      const signed = approvePolicy(c.draft);
+      policies[c.name] = { signed, policy: verifyApprovedPolicy(signed) };
+    }
+    suite = prev.suite;
+    record.mode = "replay_of_recorded_llm_outputs";
+    record.replayOf = { file: REPLAY, runRef: prev.runRef, startedAt: prev.startedAt };
+    record.investigation = prev.investigation;
+    record.compilation = prev.compilation;
+    record.policies = Object.fromEntries(Object.entries(policies).map(([k, v]) => [k, v.signed]));
+    record.suite = suite;
+    log(`\n[REPLAY] recorded LLM outputs from ${prev.runRef}: investigation ${source.runId} (recorded), ${Object.keys(policies).length} re-approved recorded policy draft(s), ${suite.length} recorded AI-generated scenario(s). No LLM calls.`);
+    for (const { policy } of Object.values(policies)) describePolicy(policy).forEach((l) => log(`  ${l}`));
+  } else {
   // 1. Investigation (fresh or recorded — labelled).
   log(`\n[1] Investigation (${cfg.investigation.kind})`);
-  let source: InvestigationSource;
   if (cfg.investigation.kind === "fresh") {
     const inv = await investigate({ promise: cfg.promise, productDescription: APP, repository: APP, revision: cfg.investigation.revision }, { mode: cfg.investigation.mode, onEvent });
     writeInvestigationEvidence(inv);
@@ -126,7 +153,6 @@ async function main() {
   record.investigation = { runId: source.runId, recorded: source.recorded, mode: source.mode, revision: source.revision, findings: source.findings.map((f) => ({ title: f.title, category: f.category, evidenceType: f.evidenceType })) };
 
   // 2. Compile + approve each policy.
-  const policies: Record<string, { signed: Signed<CommercialPolicy>; policy: CommercialPolicy }> = {};
   const compileRecords: unknown[] = [];
   for (const p of cfg.policies) {
     log(`\n[2] Compile policy "${p.name}" from ${p.decisions.length} decision(s)`);
@@ -152,11 +178,12 @@ async function main() {
   const gen = await generateAcceptanceTests({ policy: first.policy, findings: source.findings, revision: cfg.testRevision, requests: cfg.requests }, { onEvent });
   usage.push({ stage: "test_generation", tokens: gen.result.usage.totalTokens, ms: gen.result.durationMs, status: gen.result.status });
   record.testGeneration = { status: gen.result.status, repairRounds: gen.result.repairRounds, failures: gen.result.failures, residualProblems: gen.result.residualProblems };
-  const suite: AcceptanceScenario[] = gen.scenarios;
+  suite = gen.scenarios;
   record.suite = suite;
   if (suite.length === 0) throw new Error(`test generation failed: ${gen.result.status} ${gen.result.residualProblems.join("; ")}`);
   suite.forEach((s, i) => log(`  ${i + 1}. [${s.purpose}] ${s.id}: ${s.plainEnglish}`));
   log(`  ✓ ${suite.length} AI-generated scenarios approved by harness`);
+  }
 
   // 4. Application-level execution per policy.
   log(`\n[4] Execute on ${APP}@${cfg.testRevision}`);

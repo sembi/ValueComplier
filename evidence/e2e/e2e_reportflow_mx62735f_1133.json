@@ -1,0 +1,5588 @@
+{
+  "label": "END-TO-END RUN (real OpenAI + real Stripe sandbox; invoice PREVIEWS)",
+  "runRef": "e2e_reportflow_mx62735f_1133",
+  "app": "reportflow",
+  "startedAt": "2026-12-02T11:45:14.163Z",
+  "decisionFile": {
+    "note": "Commercial owner's decisions for the end-to-end harness, written as plain text. They are mapped onto the investigation's findings by the policy compiler (LLM) and validated mechanically.",
+    "promise": "$1 per successfully generated report.",
+    "investigation": {
+      "kind": "fresh",
+      "mode": "quick",
+      "revision": "v1.0.0"
+    },
+    "testRevision": "v1.0.0",
+    "policies": [
+      {
+        "name": "once_per_request",
+        "decisions": [
+          "Charge $1 once per original customer report request that has at least one successful execution. A successful replay or re-run of the same request is not charged again.",
+          "A redelivered completion notification is never charged again.",
+          "Independent requests are separate reports and are each charged, even if their inputs are identical."
+        ]
+      },
+      {
+        "name": "per_successful_execution",
+        "decisions": [
+          "Charge $1 for every distinct successful execution, including each successful replay of a request.",
+          "A redelivered completion notification is never charged again."
+        ]
+      }
+    ],
+    "requests": [
+      "A report succeeds and the customer then replays it, and the replay also succeeds.",
+      "A report fails and a replay of it then succeeds.",
+      "The completion notification of a successful report is delivered twice."
+    ],
+    "stripePolicies": [
+      "once_per_request",
+      "per_successful_execution"
+    ],
+    "regression": {
+      "base": "v1.0.0",
+      "head": "v1.2.0",
+      "policies": [
+        "once_per_request"
+      ],
+      "stripe": false
+    }
+  },
+  "mode": "replay_of_recorded_llm_outputs",
+  "replayOf": {
+    "file": "evidence/e2e/e2e_reportflow_mx61wrbm_7352.json",
+    "runRef": "e2e_reportflow_mx61wrbm_7352",
+    "startedAt": "2026-12-02T11:37:12.275Z"
+  },
+  "investigation": {
+    "runId": "inv_mx61yi0k_e47bd8",
+    "recorded": false,
+    "mode": "quick",
+    "revision": "v1.0.0",
+    "findings": [
+      {
+        "title": "A successful replay adds another unit to an already fulfilled request",
+        "category": "retries_and_replays",
+        "evidenceType": "direct_code"
+      },
+      {
+        "title": "Identical submissions with fresh references count separately",
+        "category": "billable_entity_identity",
+        "evidenceType": "direct_code"
+      },
+      {
+        "title": "The success meter does not verify that a usable PDF exists",
+        "category": "successful_completion",
+        "evidenceType": "direct_code"
+      }
+    ]
+  },
+  "compilation": [
+    {
+      "name": "once_per_request",
+      "status": "completed",
+      "repairRounds": 0,
+      "problems": [],
+      "failures": [],
+      "draft": {
+        "schemaVersion": 1,
+        "policyId": "pol_1fbc6ebad5",
+        "version": 1,
+        "status": "draft",
+        "promise": "$1 per successfully generated report.",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "investigation": {
+          "runId": "inv_mx61yi0k_e47bd8",
+          "recorded": false,
+          "mode": "quick"
+        },
+        "decisions": [
+          {
+            "index": 1,
+            "answer": "Charge $1 once per original customer report request that has at least one successful execution. A successful replay or re-run of the same request is not charged again.",
+            "status": "approved"
+          },
+          {
+            "index": 2,
+            "answer": "A redelivered completion notification is never charged again.",
+            "status": "approved"
+          },
+          {
+            "index": 3,
+            "answer": "Independent requests are separate reports and are each charged, even if their inputs are identical.",
+            "status": "approved"
+          }
+        ],
+        "decisionsApplied": [
+          {
+            "decision": 1,
+            "dimensions": [
+              "unitPriceCents",
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              1
+            ],
+            "note": "Charge $1 at most once per original request, after at least one successful execution; a replay or rerun of that request cannot add another charge."
+          },
+          {
+            "decision": 2,
+            "dimensions": [
+              "duplicateNotifications"
+            ],
+            "supported": true,
+            "resolvesFindings": [],
+            "note": "Redelivery of a completion notification cannot add a charge. This is distinct from the execution replay in finding 1."
+          },
+          {
+            "decision": 3,
+            "dimensions": [
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              2
+            ],
+            "note": "Independent requests remain separate billable units even when their inputs are identical."
+          }
+        ],
+        "billableEntity": "One billable unit is an original customer report request that has at least one successful execution, regardless of replays or duplicate completion notifications; independent requests count separately even if their inputs are identical.",
+        "rules": {
+          "kind": "reportflow",
+          "unitPriceCents": {
+            "value": 100,
+            "provenance": "decision:1"
+          },
+          "billableUnit": {
+            "value": "original_successful_request",
+            "provenance": "decision:1"
+          },
+          "duplicateNotifications": {
+            "value": "not_billable",
+            "provenance": "decision:2"
+          }
+        },
+        "evidence": [
+          {
+            "finding": 1,
+            "title": "A successful replay adds another unit to an already fulfilled request",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 76,
+                "endLine": 87,
+                "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 29,
+                "endLine": 37,
+                "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\","
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 97,
+                "endLine": 103,
+                "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 10,
+                "endLine": 22,
+                "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          },
+          {
+            "finding": 2,
+            "title": "Identical submissions with fresh references count separately",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/api/dispatcher.ts",
+                "startLine": 47,
+                "endLine": 57,
+                "excerpt": "      case \"submit_report_request\": {\n        this.assertNewRef(\"request\", action.request);\n        this.assertNewRef(\"execution\", action.execution);\n        const { request, execution } = this.s.requests.submit({\n          customerId: this.resolve(\"customer\", action.customer),\n          template: action.template,\n          parameters: action.parameters,\n        });\n        this.refs.request.set(action.request, request.id);\n        this.refs.execution.set(action.execution, execution.id);\n        return { requestId: request.id, executionId: execution.id, requestStatus: request.status, executionStatus: execution.status };"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/api/dispatcher.ts",
+                "startLine": 107,
+                "endLine": 109,
+                "excerpt": "  private assertNewRef(kind: RefKind, ref: string): void {\n    if (this.refs[kind].has(ref)) throw conflict(`${kind} reference \"${ref}\" is already in use`);\n  }"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/report-request-service.ts",
+                "startLine": 29,
+                "endLine": 41,
+                "excerpt": "    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },\n      status: \"open\",\n      submittedAt: this.clock.now(),\n      executionIds: [],\n    };\n    this.store.requests.set(request.id, request);\n    this.activity.record(\"report_request\", request.id, null, request.status);\n    const execution = this.executions.enqueue(request, \"initial\");\n    return { request, execution };"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/report-renderer.ts",
+                "startLine": 63,
+                "endLine": 75,
+                "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 15,
+                "endLine": 22,
+                "excerpt": "    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          }
+        ],
+        "unresolved": [
+          {
+            "question": "Is internal execution success enough to bill, or must the PDF be verified as persisted and accessible to the customer?",
+            "reason": "not_addressed",
+            "detail": "Finding 3: The owner requires a successful execution but does not specify whether artifact metadata is sufficient or whether billing must wait for verification of PDF persistence and accessibility."
+          }
+        ],
+        "verifiability": {
+          "status": "verifiable",
+          "missingInstrumentation": []
+        },
+        "createdAt": "2026-12-02T11:38:40.296Z"
+      }
+    },
+    {
+      "name": "per_successful_execution",
+      "status": "completed",
+      "repairRounds": 0,
+      "problems": [],
+      "failures": [],
+      "draft": {
+        "schemaVersion": 1,
+        "policyId": "pol_b859a04182",
+        "version": 1,
+        "status": "draft",
+        "promise": "$1 per successfully generated report.",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "investigation": {
+          "runId": "inv_mx61yi0k_e47bd8",
+          "recorded": false,
+          "mode": "quick"
+        },
+        "decisions": [
+          {
+            "index": 1,
+            "answer": "Charge $1 for every distinct successful execution, including each successful replay of a request.",
+            "status": "approved"
+          },
+          {
+            "index": 2,
+            "answer": "A redelivered completion notification is never charged again.",
+            "status": "approved"
+          }
+        ],
+        "decisionsApplied": [
+          {
+            "decision": 1,
+            "dimensions": [
+              "unitPriceCents",
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              1
+            ],
+            "note": "Charge $1 for each distinct successful execution, including each successful replay."
+          },
+          {
+            "decision": 2,
+            "dimensions": [
+              "duplicateNotifications"
+            ],
+            "supported": true,
+            "resolvesFindings": [],
+            "note": "Redelivery of a completion notification is not billable; it is distinct from the execution replay in finding 1."
+          }
+        ],
+        "billableEntity": "One billable unit is a distinct successful report execution, including a successful replay, but redelivery of its completion notification does not create another unit.",
+        "rules": {
+          "kind": "reportflow",
+          "unitPriceCents": {
+            "value": 100,
+            "provenance": "decision:1"
+          },
+          "billableUnit": {
+            "value": "successful_execution",
+            "provenance": "decision:1"
+          },
+          "duplicateNotifications": {
+            "value": "not_billable",
+            "provenance": "decision:2"
+          }
+        },
+        "evidence": [
+          {
+            "finding": 1,
+            "title": "A successful replay adds another unit to an already fulfilled request",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 76,
+                "endLine": 87,
+                "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 29,
+                "endLine": 37,
+                "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\","
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 97,
+                "endLine": 103,
+                "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 10,
+                "endLine": 22,
+                "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          }
+        ],
+        "unresolved": [
+          {
+            "question": "Should identical submissions with fresh references be treated as separate orders, or should retries honor a stable customer order identifier?",
+            "reason": "not_addressed",
+            "detail": "Finding 2: The decisions specify how distinct successful executions are billed, but do not define how submissions are grouped into customer orders."
+          },
+          {
+            "question": "Is internal completion sufficient for billing, or must the report be verified as persisted and accessible to the customer?",
+            "reason": "not_addressed",
+            "detail": "Finding 3: The decisions do not specify what evidence is required to classify an execution as successful."
+          }
+        ],
+        "verifiability": {
+          "status": "verifiable",
+          "missingInstrumentation": []
+        },
+        "createdAt": "2026-12-02T11:38:46.340Z"
+      }
+    }
+  ],
+  "policies": {
+    "once_per_request": {
+      "payload": {
+        "schemaVersion": 1,
+        "policyId": "pol_1fbc6ebad5",
+        "version": 1,
+        "status": "approved",
+        "promise": "$1 per successfully generated report.",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "investigation": {
+          "runId": "inv_mx61yi0k_e47bd8",
+          "recorded": false,
+          "mode": "quick"
+        },
+        "decisions": [
+          {
+            "index": 1,
+            "answer": "Charge $1 once per original customer report request that has at least one successful execution. A successful replay or re-run of the same request is not charged again.",
+            "status": "approved"
+          },
+          {
+            "index": 2,
+            "answer": "A redelivered completion notification is never charged again.",
+            "status": "approved"
+          },
+          {
+            "index": 3,
+            "answer": "Independent requests are separate reports and are each charged, even if their inputs are identical.",
+            "status": "approved"
+          }
+        ],
+        "decisionsApplied": [
+          {
+            "decision": 1,
+            "dimensions": [
+              "unitPriceCents",
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              1
+            ],
+            "note": "Charge $1 at most once per original request, after at least one successful execution; a replay or rerun of that request cannot add another charge."
+          },
+          {
+            "decision": 2,
+            "dimensions": [
+              "duplicateNotifications"
+            ],
+            "supported": true,
+            "resolvesFindings": [],
+            "note": "Redelivery of a completion notification cannot add a charge. This is distinct from the execution replay in finding 1."
+          },
+          {
+            "decision": 3,
+            "dimensions": [
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              2
+            ],
+            "note": "Independent requests remain separate billable units even when their inputs are identical."
+          }
+        ],
+        "billableEntity": "One billable unit is an original customer report request that has at least one successful execution, regardless of replays or duplicate completion notifications; independent requests count separately even if their inputs are identical.",
+        "rules": {
+          "kind": "reportflow",
+          "unitPriceCents": {
+            "value": 100,
+            "provenance": "decision:1"
+          },
+          "billableUnit": {
+            "value": "original_successful_request",
+            "provenance": "decision:1"
+          },
+          "duplicateNotifications": {
+            "value": "not_billable",
+            "provenance": "decision:2"
+          }
+        },
+        "evidence": [
+          {
+            "finding": 1,
+            "title": "A successful replay adds another unit to an already fulfilled request",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 76,
+                "endLine": 87,
+                "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 29,
+                "endLine": 37,
+                "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\","
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 97,
+                "endLine": 103,
+                "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 10,
+                "endLine": 22,
+                "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          },
+          {
+            "finding": 2,
+            "title": "Identical submissions with fresh references count separately",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/api/dispatcher.ts",
+                "startLine": 47,
+                "endLine": 57,
+                "excerpt": "      case \"submit_report_request\": {\n        this.assertNewRef(\"request\", action.request);\n        this.assertNewRef(\"execution\", action.execution);\n        const { request, execution } = this.s.requests.submit({\n          customerId: this.resolve(\"customer\", action.customer),\n          template: action.template,\n          parameters: action.parameters,\n        });\n        this.refs.request.set(action.request, request.id);\n        this.refs.execution.set(action.execution, execution.id);\n        return { requestId: request.id, executionId: execution.id, requestStatus: request.status, executionStatus: execution.status };"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/api/dispatcher.ts",
+                "startLine": 107,
+                "endLine": 109,
+                "excerpt": "  private assertNewRef(kind: RefKind, ref: string): void {\n    if (this.refs[kind].has(ref)) throw conflict(`${kind} reference \"${ref}\" is already in use`);\n  }"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/report-request-service.ts",
+                "startLine": 29,
+                "endLine": 41,
+                "excerpt": "    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },\n      status: \"open\",\n      submittedAt: this.clock.now(),\n      executionIds: [],\n    };\n    this.store.requests.set(request.id, request);\n    this.activity.record(\"report_request\", request.id, null, request.status);\n    const execution = this.executions.enqueue(request, \"initial\");\n    return { request, execution };"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/report-renderer.ts",
+                "startLine": 63,
+                "endLine": 75,
+                "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 15,
+                "endLine": 22,
+                "excerpt": "    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          }
+        ],
+        "unresolved": [
+          {
+            "question": "Is internal execution success enough to bill, or must the PDF be verified as persisted and accessible to the customer?",
+            "reason": "not_addressed",
+            "detail": "Finding 3: The owner requires a successful execution but does not specify whether artifact metadata is sufficient or whether billing must wait for verification of PDF persistence and accessibility."
+          }
+        ],
+        "verifiability": {
+          "status": "verifiable",
+          "missingInstrumentation": []
+        },
+        "createdAt": "2026-12-02T11:38:40.296Z",
+        "approvedAt": "2026-12-02T11:45:14.170Z",
+        "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+      },
+      "signature": "9e8f7cd9f694ecc2aff868ec4d3236f1d45c6940b9ff1a3d2a16c022bab6ed2f"
+    },
+    "per_successful_execution": {
+      "payload": {
+        "schemaVersion": 1,
+        "policyId": "pol_b859a04182",
+        "version": 1,
+        "status": "approved",
+        "promise": "$1 per successfully generated report.",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "investigation": {
+          "runId": "inv_mx61yi0k_e47bd8",
+          "recorded": false,
+          "mode": "quick"
+        },
+        "decisions": [
+          {
+            "index": 1,
+            "answer": "Charge $1 for every distinct successful execution, including each successful replay of a request.",
+            "status": "approved"
+          },
+          {
+            "index": 2,
+            "answer": "A redelivered completion notification is never charged again.",
+            "status": "approved"
+          }
+        ],
+        "decisionsApplied": [
+          {
+            "decision": 1,
+            "dimensions": [
+              "unitPriceCents",
+              "billableUnit"
+            ],
+            "supported": true,
+            "resolvesFindings": [
+              1
+            ],
+            "note": "Charge $1 for each distinct successful execution, including each successful replay."
+          },
+          {
+            "decision": 2,
+            "dimensions": [
+              "duplicateNotifications"
+            ],
+            "supported": true,
+            "resolvesFindings": [],
+            "note": "Redelivery of a completion notification is not billable; it is distinct from the execution replay in finding 1."
+          }
+        ],
+        "billableEntity": "One billable unit is a distinct successful report execution, including a successful replay, but redelivery of its completion notification does not create another unit.",
+        "rules": {
+          "kind": "reportflow",
+          "unitPriceCents": {
+            "value": 100,
+            "provenance": "decision:1"
+          },
+          "billableUnit": {
+            "value": "successful_execution",
+            "provenance": "decision:1"
+          },
+          "duplicateNotifications": {
+            "value": "not_billable",
+            "provenance": "decision:2"
+          }
+        },
+        "evidence": [
+          {
+            "finding": 1,
+            "title": "A successful replay adds another unit to an already fulfilled request",
+            "sourceReferences": [
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 76,
+                "endLine": 87,
+                "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 29,
+                "endLine": 37,
+                "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\","
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/services/execution-service.ts",
+                "startLine": 97,
+                "endLine": 103,
+                "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;"
+              },
+              {
+                "repository": "reportflow",
+                "revision": "v1.0.0",
+                "path": "src/billing/usage-metering.ts",
+                "startLine": 10,
+                "endLine": 22,
+                "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+              }
+            ]
+          }
+        ],
+        "unresolved": [
+          {
+            "question": "Should identical submissions with fresh references be treated as separate orders, or should retries honor a stable customer order identifier?",
+            "reason": "not_addressed",
+            "detail": "Finding 2: The decisions specify how distinct successful executions are billed, but do not define how submissions are grouped into customer orders."
+          },
+          {
+            "question": "Is internal completion sufficient for billing, or must the report be verified as persisted and accessible to the customer?",
+            "reason": "not_addressed",
+            "detail": "Finding 3: The decisions do not specify what evidence is required to classify an execution as successful."
+          }
+        ],
+        "verifiability": {
+          "status": "verifiable",
+          "missingInstrumentation": []
+        },
+        "createdAt": "2026-12-02T11:38:46.340Z",
+        "approvedAt": "2026-12-02T11:45:14.171Z",
+        "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+      },
+      "signature": "c8ea418d8b7f27cabc81551c29903878da4cdb50b9399532d7c5c8f69b30e957"
+    }
+  },
+  "suite": [
+    {
+      "id": "ordinary_success",
+      "title": "A report succeeds on its first attempt",
+      "plainEnglish": "A customer submits a revenue summary request, and the worker completes it successfully on the first attempt.",
+      "purpose": "normal",
+      "origin": "ai_generated",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "success_then_replay",
+      "title": "A successful report is replayed successfully",
+      "plainEnglish": "After the original execution succeeds, the customer replays the same report request and the replay also succeeds.",
+      "purpose": "distinguishing",
+      "origin": "ai_generated",
+      "relatedFinding": 1,
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "replay_execution",
+          "source": "first",
+          "execution": "replay"
+        },
+        {
+          "type": "start_execution",
+          "execution": "replay"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "replay",
+          "outcome": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "failure_then_success",
+      "title": "A failed report succeeds on replay",
+      "plainEnglish": "The first execution fails with a transient worker error. A replay of the same report request succeeds.",
+      "purpose": "failure_recovery",
+      "origin": "ai_generated",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "failed",
+          "failureReason": "Transient worker error"
+        },
+        {
+          "type": "replay_execution",
+          "source": "first",
+          "execution": "retry"
+        },
+        {
+          "type": "start_execution",
+          "execution": "retry"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "retry",
+          "outcome": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "success_notice_twice",
+      "title": "A successful completion notification is delivered twice",
+      "plainEnglish": "The worker completes the report successfully, delivering its completion notification. The same notification is then delivered again without running the report again.",
+      "purpose": "duplicate_delivery",
+      "origin": "ai_generated",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "redeliver_notification",
+          "execution": "first"
+        }
+      ]
+    },
+    {
+      "id": "lost_response_resubmit",
+      "title": "A lost response prompts resubmission under a fresh reference",
+      "plainEnglish": "The customer intends to place one order. When the first submission response is lost, they submit identical inputs under a fresh request reference. Both executions succeed.",
+      "purpose": "ambiguous",
+      "origin": "ai_generated",
+      "relatedFinding": 2,
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "original",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "resubmitted",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "second"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "start_execution",
+          "execution": "second"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "second",
+          "outcome": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "independent_identical",
+      "title": "Independent orders use identical report inputs",
+      "plainEnglish": "After the customer's first report succeeds, they deliberately place a separate order using the same template and inputs. The second report also succeeds.",
+      "purpose": "distinguishing",
+      "origin": "ai_generated",
+      "relatedFinding": 2,
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "first_order",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "second_order",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "second"
+        },
+        {
+          "type": "start_execution",
+          "execution": "second"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "second",
+          "outcome": "succeeded"
+        }
+      ]
+    },
+    {
+      "id": "running_not_finished",
+      "title": "A report has started but has not finished",
+      "plainEnglish": "A customer submits a report and a worker starts it. The execution is still running when the scenario ends.",
+      "purpose": "boundary",
+      "origin": "ai_generated",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        }
+      ]
+    },
+    {
+      "id": "failure_notice_twice",
+      "title": "A failed completion notification is delivered again",
+      "plainEnglish": "The worker reports that the execution failed. Its failure notification is delivered again, and the report is not retried.",
+      "purpose": "boundary",
+      "origin": "ai_generated",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "acme",
+          "name": "Acme"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "report",
+          "customer": "acme",
+          "template": "revenue-summary",
+          "parameters": {
+            "period": "2025-01"
+          },
+          "execution": "first"
+        },
+        {
+          "type": "start_execution",
+          "execution": "first"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "first",
+          "outcome": "failed",
+          "failureReason": "Report generation failed"
+        },
+        {
+          "type": "redeliver_notification",
+          "execution": "first"
+        }
+      ]
+    }
+  ],
+  "appLevel": {
+    "once_per_request": [
+      {
+        "scenarioId": "ordinary_success",
+        "scenarioTitle": "A report succeeds on its first attempt",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "3": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 3: +1 — first successful execution (first) of request report"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "3": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 4,
+          "events": 0,
+          "notificationDeliveries": 1,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "success_then_replay",
+        "scenarioTitle": "A successful report is replayed successfully",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [
+          {
+            "step": 6,
+            "action": "complete_execution",
+            "expectedUnits": 0,
+            "appUnits": 1
+          }
+        ],
+        "verdict": "application_overbilling",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "3": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 3: +1 — first successful execution (first) of request report",
+            "step 6: +0 — execution replay succeeded but request report was already billed"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "failure_then_success",
+        "scenarioTitle": "A failed report succeeds on replay",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 6: +1 — first successful execution (retry) of request report"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "success_notice_twice",
+        "scenarioTitle": "A successful completion notification is delivered twice",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "3": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 3: +1 — first successful execution (first) of request report",
+            "step 4: +0 — notification redelivery (duplicates not billable)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "3": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 5,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "lost_response_resubmit",
+        "scenarioTitle": "A lost response prompts resubmission under a fresh reference",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 2,
+          "unitsByStep": {
+            "4": 1,
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "explanation": [
+            "step 4: +1 — first successful execution (first) of request original",
+            "step 6: +1 — first successful execution (second) of request resubmitted"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "4": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 4,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "independent_identical",
+        "scenarioTitle": "Independent orders use identical report inputs",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 2,
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "explanation": [
+            "step 3: +1 — first successful execution (first) of request first_order",
+            "step 6: +1 — first successful execution (second) of request second_order"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "running_not_finished",
+        "scenarioTitle": "A report has started but has not finished",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 0,
+          "unitsByStep": {},
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "explanation": [],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 0,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "unitsByStep": {},
+          "usage": []
+        },
+        "trace": {
+          "steps": 3,
+          "events": 0,
+          "notificationDeliveries": 0,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "failure_notice_twice",
+        "scenarioTitle": "A failed completion notification is delivered again",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_1fbc6ebad5",
+          "version": 1,
+          "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 0,
+          "unitsByStep": {},
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "explanation": [
+            "step 4: +0 — notification redelivery (duplicates not billable)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 0,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "unitsByStep": {},
+          "usage": []
+        },
+        "trace": {
+          "steps": 5,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      }
+    ],
+    "per_successful_execution": [
+      {
+        "scenarioId": "ordinary_success",
+        "scenarioTitle": "A report succeeds on its first attempt",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "3": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 3: +1 — execution first succeeded (per successful execution)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "3": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 4,
+          "events": 0,
+          "notificationDeliveries": 1,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "success_then_replay",
+        "scenarioTitle": "A successful report is replayed successfully",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 2,
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "explanation": [
+            "step 3: +1 — execution first succeeded (per successful execution)",
+            "step 6: +1 — execution replay succeeded (per successful execution)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "failure_then_success",
+        "scenarioTitle": "A failed report succeeds on replay",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 6: +1 — execution retry succeeded (per successful execution)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "success_notice_twice",
+        "scenarioTitle": "A successful completion notification is delivered twice",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 1,
+          "unitsByStep": {
+            "3": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "explanation": [
+            "step 3: +1 — execution first succeeded (per successful execution)",
+            "step 4: +0 — notification redelivery (duplicates not billable)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 1,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 1,
+            "usageCents": 100,
+            "totalCents": 100
+          },
+          "unitsByStep": {
+            "3": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 5,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "lost_response_resubmit",
+        "scenarioTitle": "A lost response prompts resubmission under a fresh reference",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 2,
+          "unitsByStep": {
+            "4": 1,
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "explanation": [
+            "step 4: +1 — execution first succeeded (per successful execution)",
+            "step 6: +1 — execution second succeeded (per successful execution)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "4": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 4,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "independent_identical",
+        "scenarioTitle": "Independent orders use identical report inputs",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 2,
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "explanation": [
+            "step 3: +1 — execution first succeeded (per successful execution)",
+            "step 6: +1 — execution second succeeded (per successful execution)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 2,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 2,
+            "usageCents": 200,
+            "totalCents": 200
+          },
+          "unitsByStep": {
+            "3": 1,
+            "6": 1
+          },
+          "usage": [
+            {
+              "usageKey": "execution:exe_0001",
+              "quantity": 1,
+              "causedByStep": 3,
+              "causedByAction": "complete_execution"
+            },
+            {
+              "usageKey": "execution:exe_0002",
+              "quantity": 1,
+              "causedByStep": 6,
+              "causedByAction": "complete_execution"
+            }
+          ]
+        },
+        "trace": {
+          "steps": 7,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "running_not_finished",
+        "scenarioTitle": "A report has started but has not finished",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 0,
+          "unitsByStep": {},
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "explanation": [],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 0,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "unitsByStep": {},
+          "usage": []
+        },
+        "trace": {
+          "steps": 3,
+          "events": 0,
+          "notificationDeliveries": 0,
+          "status": "completed"
+        }
+      },
+      {
+        "scenarioId": "failure_notice_twice",
+        "scenarioTitle": "A failed completion notification is delivered again",
+        "origin": "ai_generated",
+        "repository": "reportflow",
+        "revision": "v1.0.0",
+        "policy": {
+          "policyId": "pol_b859a04182",
+          "version": 1,
+          "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+        },
+        "discrepancies": [],
+        "verdict": "passed",
+        "expected": {
+          "determinate": true,
+          "units": 0,
+          "unitsByStep": {},
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "explanation": [
+            "step 4: +0 — notification redelivery (duplicates not billable)"
+          ],
+          "dependsOn": [],
+          "variantsEvaluated": 1
+        },
+        "app": {
+          "units": 0,
+          "charges": {
+            "currency": "usd",
+            "fixedFeeCents": 0,
+            "includedUnits": 0,
+            "overageUnits": 0,
+            "usageCents": 0,
+            "totalCents": 0
+          },
+          "unitsByStep": {},
+          "usage": []
+        },
+        "trace": {
+          "steps": 5,
+          "events": 0,
+          "notificationDeliveries": 2,
+          "status": "completed"
+        }
+      }
+    ]
+  },
+  "regression": {
+    "once_per_request": {
+      "policy": {
+        "policyId": "pol_1fbc6ebad5",
+        "version": 1,
+        "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+      },
+      "baseRef": "v1.0.0",
+      "headRef": "v1.2.0",
+      "rows": [
+        {
+          "scenarioId": "ordinary_success",
+          "title": "A report succeeds on its first attempt",
+          "base": {
+            "scenarioId": "ordinary_success",
+            "scenarioTitle": "A report succeeds on its first attempt",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "3": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 4,
+              "events": 0,
+              "notificationDeliveries": 1,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "ordinary_success",
+            "scenarioTitle": "A report succeeds on its first attempt",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "3": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 4,
+              "events": 0,
+              "notificationDeliveries": 1,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "success_then_replay",
+          "title": "A successful report is replayed successfully",
+          "base": {
+            "scenarioId": "success_then_replay",
+            "scenarioTitle": "A successful report is replayed successfully",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [
+              {
+                "step": 6,
+                "action": "complete_execution",
+                "expectedUnits": 0,
+                "appUnits": 1
+              }
+            ],
+            "verdict": "application_overbilling",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report",
+                "step 6: +0 — execution replay succeeded but request report was already billed"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 2,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "unitsByStep": {
+                "3": 1,
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                },
+                {
+                  "usageKey": "execution:exe_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "success_then_replay",
+            "scenarioTitle": "A successful report is replayed successfully",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report",
+                "step 6: +0 — execution replay succeeded but request report was already billed"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "3": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "resolved",
+          "note": "application_overbilling on v1.0.0, passes on v1.2.0"
+        },
+        {
+          "scenarioId": "failure_then_success",
+          "title": "A failed report succeeds on replay",
+          "base": {
+            "scenarioId": "failure_then_success",
+            "scenarioTitle": "A failed report succeeds on replay",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 6: +1 — first successful execution (retry) of request report"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "failure_then_success",
+            "scenarioTitle": "A failed report succeeds on replay",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 6: +1 — first successful execution (retry) of request report"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "success_notice_twice",
+          "title": "A successful completion notification is delivered twice",
+          "base": {
+            "scenarioId": "success_notice_twice",
+            "scenarioTitle": "A successful completion notification is delivered twice",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report",
+                "step 4: +0 — notification redelivery (duplicates not billable)"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "3": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 5,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "success_notice_twice",
+            "scenarioTitle": "A successful completion notification is delivered twice",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 1,
+              "unitsByStep": {
+                "3": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request report",
+                "step 4: +0 — notification redelivery (duplicates not billable)"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 1,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 1,
+                "usageCents": 100,
+                "totalCents": 100
+              },
+              "unitsByStep": {
+                "3": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 5,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "lost_response_resubmit",
+          "title": "A lost response prompts resubmission under a fresh reference",
+          "base": {
+            "scenarioId": "lost_response_resubmit",
+            "scenarioTitle": "A lost response prompts resubmission under a fresh reference",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 2,
+              "unitsByStep": {
+                "4": 1,
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "explanation": [
+                "step 4: +1 — first successful execution (first) of request original",
+                "step 6: +1 — first successful execution (second) of request resubmitted"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 2,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "unitsByStep": {
+                "4": 1,
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0001",
+                  "quantity": 1,
+                  "causedByStep": 4,
+                  "causedByAction": "complete_execution"
+                },
+                {
+                  "usageKey": "execution:exe_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "lost_response_resubmit",
+            "scenarioTitle": "A lost response prompts resubmission under a fresh reference",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 2,
+              "unitsByStep": {
+                "4": 1,
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "explanation": [
+                "step 4: +1 — first successful execution (first) of request original",
+                "step 6: +1 — first successful execution (second) of request resubmitted"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 2,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "unitsByStep": {
+                "4": 1,
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 4,
+                  "causedByAction": "complete_execution"
+                },
+                {
+                  "usageKey": "request:req_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "independent_identical",
+          "title": "Independent orders use identical report inputs",
+          "base": {
+            "scenarioId": "independent_identical",
+            "scenarioTitle": "Independent orders use identical report inputs",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 2,
+              "unitsByStep": {
+                "3": 1,
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request first_order",
+                "step 6: +1 — first successful execution (second) of request second_order"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 2,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "unitsByStep": {
+                "3": 1,
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "execution:exe_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                },
+                {
+                  "usageKey": "execution:exe_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "independent_identical",
+            "scenarioTitle": "Independent orders use identical report inputs",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 2,
+              "unitsByStep": {
+                "3": 1,
+                "6": 1
+              },
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "explanation": [
+                "step 3: +1 — first successful execution (first) of request first_order",
+                "step 6: +1 — first successful execution (second) of request second_order"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 2,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 2,
+                "usageCents": 200,
+                "totalCents": 200
+              },
+              "unitsByStep": {
+                "3": 1,
+                "6": 1
+              },
+              "usage": [
+                {
+                  "usageKey": "request:req_0001",
+                  "quantity": 1,
+                  "causedByStep": 3,
+                  "causedByAction": "complete_execution"
+                },
+                {
+                  "usageKey": "request:req_0002",
+                  "quantity": 1,
+                  "causedByStep": 6,
+                  "causedByAction": "complete_execution"
+                }
+              ]
+            },
+            "trace": {
+              "steps": 7,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "running_not_finished",
+          "title": "A report has started but has not finished",
+          "base": {
+            "scenarioId": "running_not_finished",
+            "scenarioTitle": "A report has started but has not finished",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 0,
+              "unitsByStep": {},
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "explanation": [],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 0,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "unitsByStep": {},
+              "usage": []
+            },
+            "trace": {
+              "steps": 3,
+              "events": 0,
+              "notificationDeliveries": 0,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "running_not_finished",
+            "scenarioTitle": "A report has started but has not finished",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 0,
+              "unitsByStep": {},
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "explanation": [],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 0,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "unitsByStep": {},
+              "usage": []
+            },
+            "trace": {
+              "steps": 3,
+              "events": 0,
+              "notificationDeliveries": 0,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        },
+        {
+          "scenarioId": "failure_notice_twice",
+          "title": "A failed completion notification is delivered again",
+          "base": {
+            "scenarioId": "failure_notice_twice",
+            "scenarioTitle": "A failed completion notification is delivered again",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.0.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 0,
+              "unitsByStep": {},
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "explanation": [
+                "step 4: +0 — notification redelivery (duplicates not billable)"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 0,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "unitsByStep": {},
+              "usage": []
+            },
+            "trace": {
+              "steps": 5,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "head": {
+            "scenarioId": "failure_notice_twice",
+            "scenarioTitle": "A failed completion notification is delivered again",
+            "origin": "ai_generated",
+            "repository": "reportflow",
+            "revision": "v1.2.0",
+            "policy": {
+              "policyId": "pol_1fbc6ebad5",
+              "version": 1,
+              "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+            },
+            "discrepancies": [],
+            "verdict": "passed",
+            "expected": {
+              "determinate": true,
+              "units": 0,
+              "unitsByStep": {},
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "explanation": [
+                "step 4: +0 — notification redelivery (duplicates not billable)"
+              ],
+              "dependsOn": [],
+              "variantsEvaluated": 1
+            },
+            "app": {
+              "units": 0,
+              "charges": {
+                "currency": "usd",
+                "fixedFeeCents": 0,
+                "includedUnits": 0,
+                "overageUnits": 0,
+                "usageCents": 0,
+                "totalCents": 0
+              },
+              "unitsByStep": {},
+              "usage": []
+            },
+            "trace": {
+              "steps": 5,
+              "events": 0,
+              "notificationDeliveries": 2,
+              "status": "completed"
+            }
+          },
+          "change": "unchanged_pass",
+          "note": ""
+        }
+      ],
+      "sourceChanges": [
+        {
+          "path": "CHANGELOG.md",
+          "status": "modified"
+        },
+        {
+          "path": "package.json",
+          "status": "modified"
+        },
+        {
+          "path": "src/billing/usage-metering.ts",
+          "status": "modified"
+        }
+      ]
+    }
+  },
+  "stripe": [
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "ordinary_success",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.030Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.247Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.837Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.448Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.077Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "ordinary_success",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIaEv0ZbfxHb",
+            "subscriptionId": "sub_1UiByJBNNStq9Yfzphp10nEw"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.4a08bc9186f2b9822d1bdab0",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.735Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "2acb9029e882572d2c189d44d64cf0ad03bf6a5ff47631c20f5b2e65d8ac21dc"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9YfzBCqHShrX",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.077Z"
+      },
+      "reconciliation": {
+        "scenarioId": "ordinary_success",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "success_then_replay",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.247Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.448Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.077Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "success_then_replay",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIqM5aqA4crD",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzEQAHdjYe"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.4f7510a3fb4fc447e8e736b2",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.339ce12f756e41873e921861",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.699Z",
+          "appVerdict": "application_overbilling",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "05fd0d94b3c5edf22d1c674010d44d766e17e317f25d13fc162c532c9d5848b6"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9YfzJPIXq8dU",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.077Z"
+      },
+      "reconciliation": {
+        "scenarioId": "success_then_replay",
+        "outcome": "application_overbilling",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "application_overbilling"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "failure_then_success",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.247Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.449Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "failure_then_success",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI7Q9Z2tgWL6",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzKTVn5mr8"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.c69ecf10f3637b2b3f6c7e53",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.494Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "a6e380bbd3bd849b269bad6bc75fb8e5feb9b912d82a5e544d017160a38c2424"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9Yfzc6ZNGeUP",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "failure_then_success",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "success_notice_twice",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.247Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.449Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "success_notice_twice",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfII5jxqSFI0k",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzTlRpdZD6"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.e76f2f3c1db46e9c97e6bdcf",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.383Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "01c33730ed9eefda1fb273466e5c6155ca112866271ff0bdc71ae4e1d23aac2b"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9YfzomZ9yln0",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "success_notice_twice",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "lost_response_resubmit",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.247Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.449Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "lost_response_resubmit",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIbU90WXuR8Z",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzWN8O7oVb"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.ed4f3a254ff892069d6da9f3",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.50dfb6ad5509710ec85231ad",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.890Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "457c096c62a092bbc574a0ecef6a5858d6b823b98ba713a8c1685fd11f7b4874"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9Yfz0yLdx7bP",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "lost_response_resubmit",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 2 unit(s) / 200 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "independent_identical",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.248Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.449Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "independent_identical",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI5bRxgiM7yF",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzD5pBIfOy"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.89695b2794cd9addacfee52a",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.e1c90e31c28bd5a6ab8c9127",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.851Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "b5a7d9dcb9fca61f546387d0ead954f94a245b37899039f2aa3b39bbc399a39d"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9YfzUpFtcJcr",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "independent_identical",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 2 unit(s) / 200 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "running_not_finished",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "settled",
+          "aggregate": 0
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "running_not_finished",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfICBm9NE4poF",
+            "subscriptionId": "sub_1UiByJBNNStq9Yfzbjcsvwew"
+          },
+          "submissions": [],
+          "acceptedTotal": 0,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.120Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          }
+        },
+        "signature": "1070a2a417cfa80ea95192571c0f1bf5cc6c76382be8d28cfad9e5c82366283d"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": true,
+        "aggregate": 0,
+        "metered": {
+          "quantity": 0,
+          "amount": 0
+        },
+        "previewTotal": 0,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9Yfz5i7pJriB",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:45:19.031Z"
+      },
+      "reconciliation": {
+        "scenarioId": "running_not_finished",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": true,
+            "aggregate": 0,
+            "metered": {
+              "quantity": 0,
+              "amount": 0
+            },
+            "previewTotal": 0,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 0 unit(s) / 0 cents; application 0 unit(s); Stripe 0 unit(s), metered 0 cents (zero confirmed by preview)"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "once_per_request",
+      "revision": "v1.0.0",
+      "scenarioId": "failure_notice_twice",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.031Z",
+          "status": "settled",
+          "aggregate": 0
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "failure_notice_twice",
+          "policy": {
+            "policyId": "pol_1fbc6ebad5",
+            "version": 1,
+            "hash": "32fed02da30007b1e44cd9ac345eda60d1da0e7adf03761beb90810982a3154f"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI6U6Qt86MGe",
+            "subscriptionId": "sub_1UiByJBNNStq9YfzvMcq7Dn9"
+          },
+          "submissions": [],
+          "acceptedTotal": 0,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:16.421Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          }
+        },
+        "signature": "db483060662eb1132a3176443fcfd576eb079be091871e9d72a82e0767ff76ce"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": true,
+        "aggregate": 0,
+        "metered": {
+          "quantity": 0,
+          "amount": 0
+        },
+        "previewTotal": 0,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkJBNNStq9YfzIjEerPDi",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:45:19.031Z"
+      },
+      "reconciliation": {
+        "scenarioId": "failure_notice_twice",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": true,
+            "aggregate": 0,
+            "metered": {
+              "quantity": 0,
+              "amount": 0
+            },
+            "previewTotal": 0,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 0 unit(s) / 0 cents; application 0 unit(s); Stripe 0 unit(s), metered 0 cents (zero confirmed by preview)"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "ordinary_success",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.226Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.248Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.449Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "ordinary_success",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI5JXAstEXgb",
+            "subscriptionId": "sub_1UiByLBNNStq9Yfzz4Km8bwk"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.121ce44781b6736445b0384c",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:17.948Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "a6eef5050d98fb3068f7fda82fa7437e9d8e9728348635a5a80878c58b345164"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzmcCcElRJ",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "ordinary_success",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "success_then_replay",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.250Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.248Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:40.838Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.450Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.078Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "success_then_replay",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI6Uz9C3u6Jq",
+            "subscriptionId": "sub_1UiByLBNNStq9YfzRuTBATeq"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.e9344bbd071573a58a830683",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.8a8042e52b1bc9238c22bda4",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.487Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "69e45d274cbf1450cde9ef07d78b21b89927d7fcd8a05d253ab3ab2465fa15a8"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzAqQTsjDO",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.078Z"
+      },
+      "reconciliation": {
+        "scenarioId": "success_then_replay",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 2 unit(s) / 200 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "failure_then_success",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.275Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.460Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:41.046Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.675Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.753Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "failure_then_success",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIXuQrOTV6py",
+            "subscriptionId": "sub_1UiByLBNNStq9YfzoScSiFmz"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.c3259526490751e11347745f",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.553Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "5e7a86d3146b1453dba59a7772fdfaa32901906eb180a50c973cd120b1e69ace"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzdvbQBNdX",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.753Z"
+      },
+      "reconciliation": {
+        "scenarioId": "failure_then_success",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "success_notice_twice",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.283Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.476Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:41.050Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.741Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.756Z",
+          "status": "settled",
+          "aggregate": 1
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "success_notice_twice",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIHr93W4isx4",
+            "subscriptionId": "sub_1UiByLBNNStq9YfzP5rtG8C1"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.78b699e102b2c2e71701ecbd",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 1,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.276Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          }
+        },
+        "signature": "801ed58a03a1ba386a848cd20412f0a27adb1b3563e8b25038f915bb85f58984"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 1,
+        "metered": {
+          "quantity": 1,
+          "amount": 100
+        },
+        "previewTotal": 100,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzaJrME3BY",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.756Z"
+      },
+      "reconciliation": {
+        "scenarioId": "success_notice_twice",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 1,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 1,
+              "usageCents": 100,
+              "totalCents": 100
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 1,
+            "metered": {
+              "quantity": 1,
+              "amount": 100
+            },
+            "previewTotal": 100,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 1 unit(s) / 100 cents; application 1 unit(s); Stripe 1 unit(s), metered 100 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "lost_response_resubmit",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.432Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.482Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:41.054Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.754Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.796Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "lost_response_resubmit",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfINTE5vsKoCR",
+            "subscriptionId": "sub_1UiByLBNNStq9Yfz4BgIsGNG"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.191e719990701bd2eb11c73e",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.b7408903962d3ffef53b6ba4",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.732Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "e1ec5784f9ef9ce538bd923f4a7b8501f78481c34d61f4598e76d83316a78731"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzRv0h7hmB",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:02.796Z"
+      },
+      "reconciliation": {
+        "scenarioId": "lost_response_resubmit",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 2 unit(s) / 200 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "independent_identical",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.461Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:30.509Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:41.061Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:45:51.760Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:02.851Z",
+          "status": "pending",
+          "aggregate": 0
+        },
+        {
+          "at": "2026-12-02T11:46:13.522Z",
+          "status": "settled",
+          "aggregate": 2
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "independent_identical",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI7Y5rywkgwq",
+            "subscriptionId": "sub_1UiByMBNNStq9YfzwqJlyvFi"
+          },
+          "submissions": [
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.bc1dcfb5e8b579f56ac1f230",
+              "value": 1,
+              "outcome": "accepted"
+            },
+            {
+              "identifier": "vc.e2e_reportflow_mx62735f_1133.c31b33d2464bc897c91478c3",
+              "value": 1,
+              "outcome": "accepted"
+            }
+          ],
+          "acceptedTotal": 2,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:19.030Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          }
+        },
+        "signature": "4914496cc93b6e5b71d02f0caeac6046c27cfa75f15aebdae0a5d2f005eba381"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": false,
+        "aggregate": 2,
+        "metered": {
+          "quantity": 2,
+          "amount": 200
+        },
+        "previewTotal": 200,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkLBNNStq9YfzdJuFokiL",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:46:13.522Z"
+      },
+      "reconciliation": {
+        "scenarioId": "independent_identical",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 2,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 2,
+              "usageCents": 200,
+              "totalCents": 200
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": false,
+            "aggregate": 2,
+            "metered": {
+              "quantity": 2,
+              "amount": 200
+            },
+            "previewTotal": 200,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 2 unit(s) / 200 cents; application 2 unit(s); Stripe 2 unit(s), metered 200 cents"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "running_not_finished",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.508Z",
+          "status": "settled",
+          "aggregate": 0
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "running_not_finished",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfI83AyXG90Td",
+            "subscriptionId": "sub_1UiByMBNNStq9YfzlbKsEGhS"
+          },
+          "submissions": [],
+          "acceptedTotal": 0,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.730Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          }
+        },
+        "signature": "b5308a0195ffb0f04ea326a667cb0356fc0f70debd497cffb65ac96e7c30543a"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": true,
+        "aggregate": 0,
+        "metered": {
+          "quantity": 0,
+          "amount": 0
+        },
+        "previewTotal": 0,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkMBNNStq9YfzWcUW084V",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:45:19.508Z"
+      },
+      "reconciliation": {
+        "scenarioId": "running_not_finished",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": true,
+            "aggregate": 0,
+            "metered": {
+              "quantity": 0,
+              "amount": 0
+            },
+            "previewTotal": 0,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 0 unit(s) / 0 cents; application 0 unit(s); Stripe 0 unit(s), metered 0 cents (zero confirmed by preview)"
+        ]
+      },
+      "appVerdict": "passed"
+    },
+    {
+      "label": "main",
+      "policy": "per_successful_execution",
+      "revision": "v1.0.0",
+      "scenarioId": "failure_notice_twice",
+      "statusHistory": [
+        {
+          "at": "2026-12-02T11:45:19.537Z",
+          "status": "settled",
+          "aggregate": 0
+        }
+      ],
+      "receipt": {
+        "payload": {
+          "kind": "stripe_receipt",
+          "runRef": "e2e_reportflow_mx62735f_1133",
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "scenarioId": "failure_notice_twice",
+          "policy": {
+            "policyId": "pol_b859a04182",
+            "version": 1,
+            "hash": "5b4c80bdb3e16d89a810e33f481853ecb8ccb20058445448593e7330284567a8"
+          },
+          "stripe": {
+            "eventName": "vc_smoke_unit",
+            "meterId": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+            "meteredPriceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "customerId": "cus_VjfIXGQ2db6gdV",
+            "subscriptionId": "sub_1UiByMBNNStq9YfzwB6ywmYH"
+          },
+          "submissions": [],
+          "acceptedTotal": 0,
+          "windowStart": 1796211780,
+          "submittedAt": "2026-12-02T11:45:18.649Z",
+          "appVerdict": "passed",
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "app": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          }
+        },
+        "signature": "f307d2c3005c4a45a52bc5e6a0a3012ca60ab9a83d8b4bf6128dcc34cffb1c6f"
+      },
+      "status": {
+        "status": "settled",
+        "confirmedZero": true,
+        "aggregate": 0,
+        "metered": {
+          "quantity": 0,
+          "amount": 0
+        },
+        "previewTotal": 0,
+        "previewKind": "invoice_preview",
+        "lines": [
+          {
+            "id": "il_tmp_1UtQkMBNNStq9Yfz2MmFGBS4",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796211900,
+            "periodEnd": 1798890300
+          }
+        ],
+        "checkedAt": "2026-12-02T11:45:19.537Z"
+      },
+      "reconciliation": {
+        "scenarioId": "failure_notice_twice",
+        "outcome": "passed",
+        "layers": {
+          "expected": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            },
+            "determinate": true
+          },
+          "application": {
+            "units": 0,
+            "charges": {
+              "currency": "usd",
+              "fixedFeeCents": 0,
+              "includedUnits": 0,
+              "overageUnits": 0,
+              "usageCents": 0,
+              "totalCents": 0
+            }
+          },
+          "stripe": {
+            "status": "settled",
+            "confirmedZero": true,
+            "aggregate": 0,
+            "metered": {
+              "quantity": 0,
+              "amount": 0
+            },
+            "previewTotal": 0,
+            "previewKind": "invoice_preview"
+          }
+        },
+        "explanation": [
+          "expected 0 unit(s) / 0 cents; application 0 unit(s); Stripe 0 unit(s), metered 0 cents (zero confirmed by preview)"
+        ]
+      },
+      "appVerdict": "passed"
+    }
+  ],
+  "summary": {
+    "usage": [],
+    "totalTokens": 0,
+    "durationMs": 60088,
+    "stripeOutcomes": {
+      "passed": 15,
+      "application_overbilling": 1
+    }
+  }
+}

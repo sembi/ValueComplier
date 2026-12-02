@@ -1,0 +1,130 @@
+{
+  "note": "OWNER-AUTHORED structured policies and USER-AUTHORED scenarios (no LLM compilation, no AI test generation). Used to verify the deterministic workflow stages while the runtime LLM is unavailable. Clearly labelled; not a substitute for the AI-generated run.",
+  "promise": "$20 per month, including 100 document-processing credits. Additional credits cost $0.20 each.",
+  "repository": "creditstack",
+  "revision": "v1.1.0",
+  "policies": [
+    {
+      "name": "successful_pages",
+      "decisions": [
+        "A credit is consumed once for each distinct page that is successfully processed, however many attempts it took.",
+        "Failed attempts and retries, whether started by the customer or automatically by the platform, do not consume credits.",
+        "The plan is $20 per month including 100 credits; each additional credit costs $0.20."
+      ],
+      "billableEntity": "One credit per distinct successfully processed page.",
+      "rules": {
+        "kind": "creditstack",
+        "creditUnit": { "value": "successful_page", "provenance": "decision:1" },
+        "failedAttemptsConsume": { "value": false, "provenance": "decision:2" },
+        "automaticRetriesConsume": { "value": false, "provenance": "decision:2" },
+        "fixedFeeCents": { "value": 2000, "provenance": "decision:3" },
+        "includedUnitsPerPeriod": { "value": 100, "provenance": "decision:3" },
+        "overageUnitCents": { "value": 20, "provenance": "decision:3" }
+      },
+      "decisionsApplied": [
+        { "decision": 1, "dimensions": ["creditUnit"], "supported": true, "resolvesFindings": [], "note": "owner-authored" },
+        { "decision": 2, "dimensions": ["failedAttemptsConsume", "automaticRetriesConsume"], "supported": true, "resolvesFindings": [], "note": "owner-authored" },
+        { "decision": 3, "dimensions": ["fixedFeeCents", "includedUnitsPerPeriod", "overageUnitCents"], "supported": true, "resolvesFindings": [], "note": "owner-authored" }
+      ]
+    },
+    {
+      "name": "processing_attempts",
+      "decisions": [
+        "Every processing attempt consumes one credit, including failed attempts and automatic retries started by the platform.",
+        "The plan is $20 per month including 100 credits; each additional credit costs $0.20."
+      ],
+      "billableEntity": "One credit per processing attempt, including failures and automatic retries.",
+      "rules": {
+        "kind": "creditstack",
+        "creditUnit": { "value": "processing_attempt", "provenance": "decision:1" },
+        "failedAttemptsConsume": { "value": true, "provenance": "decision:1" },
+        "automaticRetriesConsume": { "value": true, "provenance": "decision:1" },
+        "fixedFeeCents": { "value": 2000, "provenance": "decision:2" },
+        "includedUnitsPerPeriod": { "value": 100, "provenance": "decision:2" },
+        "overageUnitCents": { "value": 20, "provenance": "decision:2" }
+      },
+      "decisionsApplied": [
+        { "decision": 1, "dimensions": ["creditUnit", "failedAttemptsConsume", "automaticRetriesConsume"], "supported": true, "resolvesFindings": [], "note": "owner-authored" },
+        { "decision": 2, "dimensions": ["fixedFeeCents", "includedUnitsPerPeriod", "overageUnitCents"], "supported": true, "resolvesFindings": [], "note": "owner-authored" }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "same_invoice_wrong_credits",
+      "title": "70 earlier pages, then 20 pages with 5 transient failures",
+      "plainEnglish": "70 pages were processed earlier this month. A 20-page document is processed; 5 pages time out once and succeed when retried.",
+      "purpose": "distinguishing",
+      "origin": "user_authored",
+      "actions": [
+        { "type": "create_customer", "customer": "northwind", "name": "Northwind Finance" },
+        { "type": "upload_document", "document": "earlier", "customer": "northwind", "name": "october-statements.pdf", "pages": 70 },
+        { "type": "process_document", "document": "earlier" },
+        { "type": "upload_document", "document": "batch", "customer": "northwind", "name": "receipts.pdf", "pages": 20, "simulatedFailures": [
+          { "page": 3, "reason": "ocr_timeout" }, { "page": 6, "reason": "ocr_timeout" }, { "page": 9, "reason": "rate_limited" }, { "page": 12, "reason": "ocr_timeout" }, { "page": 15, "reason": "rate_limited" } ] },
+        { "type": "process_document", "document": "batch" },
+        { "type": "retry_failed_pages", "document": "batch" }
+      ]
+    },
+    {
+      "id": "overage_with_retries",
+      "title": "90 earlier pages, then 20 pages with 5 transient failures (overage)",
+      "plainEnglish": "90 pages were processed earlier this month. A 20-page document is processed; 5 pages time out once and succeed when retried.",
+      "purpose": "boundary",
+      "origin": "user_authored",
+      "actions": [
+        { "type": "create_customer", "customer": "northwind", "name": "Northwind Finance" },
+        { "type": "upload_document", "document": "earlier", "customer": "northwind", "name": "october-statements.pdf", "pages": 90 },
+        { "type": "process_document", "document": "earlier" },
+        { "type": "upload_document", "document": "batch", "customer": "northwind", "name": "receipts.pdf", "pages": 20, "simulatedFailures": [
+          { "page": 2, "reason": "ocr_timeout" }, { "page": 4, "reason": "ocr_timeout" }, { "page": 8, "reason": "ocr_timeout" }, { "page": 16, "reason": "rate_limited" }, { "page": 18, "reason": "ocr_timeout" } ] },
+        { "type": "process_document", "document": "batch" },
+        { "type": "retry_failed_pages", "document": "batch" }
+      ]
+    },
+    {
+      "id": "allowance_boundary",
+      "title": "99 earlier pages, then a 2-page document",
+      "plainEnglish": "99 pages were processed earlier this month; a 2-page document is then processed successfully, crossing the included allowance by one credit.",
+      "purpose": "boundary",
+      "origin": "user_authored",
+      "actions": [
+        { "type": "create_customer", "customer": "northwind", "name": "Northwind Finance" },
+        { "type": "upload_document", "document": "earlier", "customer": "northwind", "name": "october-statements.pdf", "pages": 99 },
+        { "type": "process_document", "document": "earlier" },
+        { "type": "upload_document", "document": "letter", "customer": "northwind", "name": "letter.pdf", "pages": 2 },
+        { "type": "process_document", "document": "letter" }
+      ]
+    },
+    {
+      "id": "unreadable_pages",
+      "title": "90 earlier pages, then 20 pages of which 5 are unreadable",
+      "plainEnglish": "90 pages earlier this month; a 20-page document where 5 scanned pages are unreadable and never succeed.",
+      "purpose": "failure_recovery",
+      "origin": "user_authored",
+      "actions": [
+        { "type": "create_customer", "customer": "northwind", "name": "Northwind Finance" },
+        { "type": "upload_document", "document": "earlier", "customer": "northwind", "name": "october-statements.pdf", "pages": 90 },
+        { "type": "process_document", "document": "earlier" },
+        { "type": "upload_document", "document": "scans", "customer": "northwind", "name": "faxes.pdf", "pages": 20, "simulatedFailures": [
+          { "page": 1, "reason": "unreadable_scan" }, { "page": 2, "reason": "unreadable_scan" }, { "page": 3, "reason": "unreadable_scan" }, { "page": 4, "reason": "unreadable_scan" }, { "page": 5, "reason": "unreadable_scan" } ] },
+        { "type": "process_document", "document": "scans" }
+      ]
+    },
+    {
+      "id": "duplicate_notification",
+      "title": "A page notification delivered twice",
+      "plainEnglish": "A 3-page document is processed and the completion notification for page 2 is delivered a second time.",
+      "purpose": "duplicate_delivery",
+      "origin": "user_authored",
+      "actions": [
+        { "type": "create_customer", "customer": "northwind", "name": "Northwind Finance" },
+        { "type": "upload_document", "document": "small", "customer": "northwind", "name": "memo.pdf", "pages": 3 },
+        { "type": "process_document", "document": "small" },
+        { "type": "redeliver_notification", "document": "small", "page": 2 }
+      ]
+    }
+  ],
+  "stripePolicies": ["successful_pages", "processing_attempts"],
+  "regression": { "base": "v1.0.0", "head": "v1.1.0", "policies": ["successful_pages"] }
+}

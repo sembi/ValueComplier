@@ -24,7 +24,8 @@
     "analyze:investigations": "tsx scripts/analyze-investigation-evidence.ts",
     "eval:targeted": "tsx scripts/eval-targeted.ts",
     "sandbox:creditstack": "tsx scripts/sandbox-creditstack.ts",
-    "e2e": "tsx scripts/e2e.ts"
+    "e2e": "tsx scripts/e2e.ts",
+    "e2e:authored": "tsx scripts/e2e-authored.ts"
   },
   "dependencies": {
     "next": "16.4.6",

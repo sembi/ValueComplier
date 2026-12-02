@@ -28,13 +28,38 @@ export const VOCABULARY: Record<string, Record<string, DimensionSpec>> = {
   resolveai: {
     unitPriceCents: { description: "Price per billable unit in cents", values: "integer cents", needs: "actions" },
     billableUnit: { description: "Unit counted", values: '"issue" (at most once per issue) | "resolution_episode" (each qualifying resolution of an issue, e.g. after reopening)', needs: "actions" },
-    confirmedAutonomous: { description: "AI answered with no human involvement and the end customer confirmed", values: "true | false", needs: "actions" },
-    approvedAIExecution: { description: "AI executed an action that a human approved (human did not do the work)", values: "true | false", needs: "actions" },
-    assumedResolutionAfterSilence: { description: "AI answered/acted and the customer stayed silent for silenceHours (no confirmation)", values: "true | false", needs: "actions" },
+    confirmedAutonomous: {
+      description: "Qualifies a resolution the end customer CONFIRMED after the AI answered, with no human approval or takeover involved",
+      values: "true | false",
+      needs: "actions",
+    },
+    approvedAIExecution: {
+      description:
+        "Qualifies a resolution where the AI EXECUTED an action that a human approved (the human approved but did not do the work). It applies to whichever resolution path occurs next: with customer confirmation it qualifies a confirmed resolution; combined with assumedResolutionAfterSilence it also qualifies silence after the execution. It never qualifies a resolution after a human takeover",
+      values: "true | false",
+      needs: "actions",
+    },
+    assumedResolutionAfterSilence: {
+      description: "Qualifies an assumed resolution: after the AI answered (or executed an approved action, if approvedAIExecution) the customer stayed silent for silenceHours without confirming. Automatic closure for inactivity is this case",
+      values: "true | false",
+      needs: "actions",
+    },
     silenceHours: { description: "Silence duration for assumed resolution", values: "integer hours", needs: "actions" },
-    humanTakeover: { description: "Issue resolved after a human agent took the conversation over from the AI", values: "true | false", needs: "actions" },
-    agentClosedAfterAIAnswer: { description: "An agent closed the conversation (without takeover) after an AI answer, without customer confirmation", values: "true | false", needs: "actions" },
-    reopenWithinWindowVoids: { description: "A reopening within verificationWindowHours of a resolution voids it", values: "true | false", needs: "actions" },
+    humanTakeover: {
+      description: "Qualifies a resolution (customer confirmation or agent closure) that happens after a human agent took the conversation over, provided the AI had answered or executed an approved action before the takeover",
+      values: "true | false",
+      needs: "actions",
+    },
+    agentClosedAfterAIAnswer: {
+      description: "Qualifies an agent closing the conversation without a takeover and without customer confirmation, after the AI answered or executed an approved action",
+      values: "true | false",
+      needs: "actions",
+    },
+    reopenWithinWindowVoids: {
+      description: "A reopening within verificationWindowHours of a resolution voids that resolution (only end customers can reopen issues in this application)",
+      values: "true | false",
+      needs: "actions",
+    },
     verificationWindowHours: { description: "Post-resolution verification window", values: "integer hours", needs: "actions" },
     eligibilityTime: {
       description: "When eligibility is judged",
@@ -53,6 +78,15 @@ export const VOCABULARY: Record<string, Record<string, DimensionSpec>> = {
   },
 };
 
+/** Shared semantics notes appended to the vocabulary. */
+export const VOCABULARY_NOTES: Record<string, string[]> = {
+  resolveai: [
+    "Each resolution (confirmation, agent closure, or assumed resolution after silence) qualifies if ANY enabled eligibility flag matches how it happened; set every flag the decisions allow to true and every flag they exclude to false.",
+    "A resolution with no prior AI answer and no AI-executed approved action never qualifies.",
+  ],
+  creditstack: ["With creditUnit = successful_page, failedAttemptsConsume and automaticRetriesConsume have no effect; set them from the decisions anyway or leave them undecided."],
+};
+
 export const UNSUPPORTED_EXAMPLES = [
   "outcome quality judged subjectively (e.g. customer satisfaction, 'usable' output) without an observable fact",
   "per-document or per-file credits, content-based de-duplication, or price tiers other than one included allowance plus a flat overage",
@@ -63,9 +97,10 @@ export const UNSUPPORTED_EXAMPLES = [
 export function vocabularyText(repository: string): string {
   const v = VOCABULARY[repository];
   if (!v) throw new Error(`no policy vocabulary for repository ${repository}`);
-  return Object.entries(v)
-    .map(([k, s]) => `- ${k}: ${s.description}. Values: ${s.values}.`)
-    .join("\n");
+  return [
+    ...Object.entries(v).map(([k, s]) => `- ${k}: ${s.description}. Values: ${s.values}.`),
+    ...(VOCABULARY_NOTES[repository] ?? []).map((n) => `Note: ${n}`),
+  ].join("\n");
 }
 
 /**

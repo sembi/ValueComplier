@@ -159,3 +159,126 @@ submitted. Missing data is never treated as zero.
 - Signed state is verified before use, so forged receipts or edited policies get a 400 and a client
   cannot inject Stripe customer ids or expectations.
 - Nothing depends on function memory or a writable filesystem; credentials stay server-side.
+
+## End-to-end evidence (actual runs, 2026-12-02)
+
+> **Blocker:** the OpenAI account ran out of credits during this phase (`429 You have no credits
+> remaining`). Runs that needed the model after that point failed explicitly; nothing was
+> substituted. Outstanding items are listed below.
+
+### ReportFlow: complete (live LLM, then a labelled replay after a harness fix)
+1. **Live run `e2e_reportflow_mx61wrbm_7352`** (`evidence/e2e/e2e_reportflow_mx61wrbm_7352.json`):
+   - **Fresh quick investigation** `inv_mx61yi0k_e47bd8`: 3 findings (replay adds a unit; identical
+     submissions; unverified PDF), 14/14 citations valid, 48,850 tokens, 81 s.
+   - **Compiled policies** (real LLM): `once_per_request` (billableUnit = original_successful_request
+     [decision:1]) and `per_successful_execution`, about 2.6k tokens and 6–7 s each. The compiler
+     listed findings the owner did not address as `not_addressed` rather than deciding them.
+   - **AI-generated suite**: 8 scenarios (8,244 tokens, 31 s; one repair round after the app
+     rejected missing template parameters). It covers normal, replay, failure → replay, duplicate
+     notification, lost-response resubmission, independent identical requests, a still-running
+     execution, and a failure notice redelivered.
+   - **Application level:** under once-per-request, `success_then_replay` was **overbilling** (step 6
+     `complete_execution`: expected 0, app 1); everything else passed. Under per-execution, all 8
+     passed. Regression v1.0.0 → v1.2.0: the replay case **resolved**; the diff shows only
+     `src/billing/usage-metering.ts` (+ changelog and version) changed.
+   - **Stripe:** the once-per-request cases reconciled (7 passed, 1 overbilling at $2.00 vs $1.00).
+     **All 6 billable per-execution cases came back `billing_provider_discrepancy`** with Stripe at 0
+     units. Cause: a harness bug. Meter-event identifiers did not include the policy, so the same
+     scenario under the second policy reused the first policy's identifiers and Stripe rejected them
+     as duplicates. Reconciliation correctly refused to pass these.
+2. **Fix:** identifiers now include the isolated customer and the policy hash. Reconciliation now
+   reports rejected meter events in its explanation.
+3. **Replay `e2e_reportflow_mx62735f_1133`**, labelled `replay_of_recorded_llm_outputs`: the same
+   recorded investigation, compiled drafts (re-approved) and AI-generated suite, with no LLM calls.
+   The application, Stripe and reconciliation stages ran fresh.
+
+   | Policy | Outcome | Notes |
+   |---|---|---|
+   | per-execution | 8/8 passed | including the replay at 2 units / $2.00 |
+   | once-per-request | 7 passed + 1 `application_overbilling` | replay: expected $1.00; app and Stripe both 2 units / $2.00 |
+
+   Stripe equalled the application in all 16 cases, and all zero-unit cases were confirmed zero by
+   the preview. Total 60 s.
+4. A second live attempt `inv_mx623lu5_d015d7` (fresh quick investigation, 16/16 citations, 51,189
+   tokens) completed, but compilation then failed on the exhausted credits. No e2e evidence file was
+   written for it.
+
+### ResolveAI: live run, all outcomes honestly inconclusive (`e2e_resolveai_mx621q98_8e8b`)
+- **Investigation:** recorded run `inv_mx605n9p_dd0669` (labelled recorded, 9 findings).
+- **Compiled policies** (real LLM; restrictive 4,430 tokens / 22 s, permissive 4,308 tokens /
+  22 s). The compiler **refused to encode several decisions** and marked them `unsupported_semantics`:
+  - restrictive: "approved execution AND customer confirmed", and "reopen by the customer";
+  - permissive: the AI-work prerequisite across takeover and agent closure.
+
+  It left those dimensions `undecided` instead of guessing.
+- **AI-generated suite:** 10 scenarios (5,842 tokens, 41 s). They include Smart Close silence
+  (`silence_after_answer`) and the agent-discovered behaviour (`replay_before_new_closure`: agent
+  closes before any AI answer → reopen → AI answers → old notification redelivered).
+- **Results:**
+  - The evaluator is **inconclusive for every scenario**, because the outcome depends on undecided
+    dimensions.
+  - The regression v1.1.0 → v1.2.0 is therefore inconclusive too. The source diff is reported:
+    Smart Close added, billing unchanged.
+  - Stripe: 30 cases, all settled, and **Stripe equalled the application in every case** (for
+    example 1/1 $2.00, 2/2 $4.00, 0/0 confirmed zero). Final outcome `inconclusive`, not passed.
+- **Root cause:** the vocabulary wording, not the model. `approvedAIExecution` did not say it
+  applies to confirmed resolutions, and the reopen flag did not say only customers can reopen.
+- **Fixed after the run** (deterministic code only):
+  - every ResolveAI dimension now states exactly which resolution paths it qualifies;
+  - a "no prior AI work never qualifies" rule was added to the vocabulary, and the runtime evaluator
+    was aligned (takeover only qualifies after AI work).
+
+  The evaluator still reproduces every benchmark table. **Re-compiling needs the LLM and is
+  outstanding.**
+
+### CreditStack: deterministic stages verified; LLM stages outstanding
+- **Fresh quick investigation** `inv_mx623nhs_149983` completed: 3 findings (a successful document
+  can consume hundreds of credits; permanent failures consume credits; automatic retries add
+  credits without a new request), 17/17 citations valid, 54,130 tokens, 90 s. **Policy compilation
+  then failed: the OpenAI credits were exhausted.**
+- **Authored run** `e2ea_creditstack_mx629llv_e82f`, labelled `authored_without_llm`: owner-authored
+  structured policies and user-authored scenarios. It runs approval → the real application → the
+  independent evaluator → real Stripe → reconciliation → regression.
+
+| Scenario | successful_pages: expected / app / Stripe | Outcome | processing_attempts |
+|---|---|---|---|
+| 70 earlier + 20 pages, 5 retried | 90 ($20.00) / 95 ($20.00) / 95, $0 metered + $20 fixed | **incorrect_consumption_no_monetary_discrepancy** | passed |
+| 90 earlier + 20 pages, 5 retried (overage) | 110 ($22.00) / 115 ($23.00) / 115, $3.00 + $20.00 | **application_overbilling** | passed |
+| 99 earlier + 2 pages (boundary) | 101 ($20.20) / 101 / 101, $0.20 + $20.00 | passed | passed |
+| 90 earlier + 20 pages, 5 unreadable | 105 ($21.00) / 110 ($22.00) / 110 | application_overbilling | passed |
+| Duplicate page notification | 3 / 3 / 3 | passed | passed |
+
+The regression v1.0.0 → v1.1.0 (successful_pages) gives `unchanged_fail` for the retry cases. These
+scenarios include a manual retry, so both revisions make the same attempts. The paired
+no-manual-retry consequence (110 → 115) is covered by the private benchmarks and Phase 2C Stripe
+evidence.
+
+## Outstanding (blocked on OpenAI credits)
+1. **CreditStack:** LLM policy compilation and AI-generated acceptance tests (the required "real
+   AI-generated scenarios" run for this app).
+2. **ResolveAI:** re-compile both policies with the clarified vocabulary, then re-run the suite and
+   Smart Close regression to obtain determinate verdicts.
+3. **ReportFlow:** optionally, a fully live re-run with the identifier fix. It is currently proven
+   by the live run plus a labelled replay.
+
+To resume, add OpenAI credits, then run:
+```
+NODE_USE_ENV_PROXY=1 OPENAI_API_KEY=proxy-injected STRIPE_SECRET_KEY=sk_test_proxy_injected RUN_SIGNING_SECRET=<random> npm run e2e -- --app creditstack
+npm run e2e -- --app resolveai
+```
+
+## Limitations
+- The policy vocabulary is intentionally small; anything else is reported as `unsupported_semantics`.
+- **One billing period per scenario.** CreditStack scenarios that roll over are inconclusive, and
+  there are no refunds or credits.
+- **Evaluator inputs:**
+  - ResolveAI silence is measured on the evaluator's own clock (`advance_clock` only), so
+    exact-boundary timing can differ from the app's hourly job grid.
+  - CreditStack expectations rely on the app's processing facts (attempt events), not on its
+    metering.
+- **Stripe granularity:** CreditStack meter events are grouped per runner step; ReportFlow and
+  ResolveAI send one event per usage record.
+- **Harness approvals:** the harness approves policies and suites on the owner's behalf, as recorded
+  in the evidence. A real UI must show the plain-English policy and suite and require a human.
+- **Previews only:** Stripe results are invoice previews; finalized invoices were proven once in
+  Phase 1 (test clock).

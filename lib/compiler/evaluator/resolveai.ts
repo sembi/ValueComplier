@@ -40,7 +40,9 @@ export function evaluateResolveAI(r: ConcreteRules, actions: readonly A[]): Unit
   const issues = new Map<string, IssueModel>();
   const issueOfAction = new Map<string, string>();
   const get = (ref: unknown) => issues.get(String(ref));
-  const attribution = (m: IssueModel): Attribution => (m.takenOver ? "human" : m.approvedExecution ? "ai_with_approval" : m.aiAnswered ? "ai" : "none");
+  // No prior AI answer and no AI-executed approved action → never AI-attributable (even after a takeover).
+  const attribution = (m: IssueModel): Attribution =>
+    !m.aiAnswered && !m.approvedExecution ? "none" : m.takenOver ? "human" : m.approvedExecution ? "ai_with_approval" : "ai";
   const resolve = (m: IssueModel, kind: Resolution["kind"], at: number, step: number) => {
     m.resolutions.push({ kind, at, step, attribution: attribution(m), voided: false, deliveries: [] });
     m.awaitingCustomerSince = null;
