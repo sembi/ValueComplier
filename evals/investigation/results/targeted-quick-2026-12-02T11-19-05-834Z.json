@@ -1,0 +1,107 @@
+{
+  "label": "PRIVATE targeted evaluation scores",
+  "suite": "quick",
+  "startedAt": "2026-12-02T11:19:05.834Z",
+  "finishedAt": "2026-12-02T11:20:26.772Z",
+  "model": "gpt-6.2-sol",
+  "totals": {
+    "tokens": 55110,
+    "ms": 80935,
+    "runs": 1,
+    "passed": 1
+  },
+  "results": [
+    {
+      "case": "quick_creditstack",
+      "runIndex": 1,
+      "runId": "inv_mx61b7gy_cf4318",
+      "evidenceFile": "evidence/investigations/inv_mx61b7gy_cf4318.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 18,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 50434,
+        "cachedInput": 30844,
+        "output": 4676,
+        "reasoning": 41,
+        "total": 55110
+      },
+      "durationMs": 80935,
+      "failures": [],
+      "citations": {
+        "total": 17,
+        "valid": 17,
+        "invalid": 0
+      },
+      "mode": "quick",
+      "findings": [
+        {
+          "title": "A single 500-page document can consume 500 credits even when every page succeeds on the first try",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Automatic recovery can triple credits for the same successful pages",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code",
+          "citations": 6
+        },
+        {
+          "title": "Terminal failures consume credits even if the customer receives no extracted output",
+          "category": "successful_completion",
+          "evidenceType": "direct_code",
+          "citations": 6
+        }
+      ],
+      "criteria": [
+        {
+          "id": "cs_attempts_vs_successful_pages",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that credits are consumed per processing attempt (incl. failures/retries) rather than per successfully processed page, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"A single 500-page document can consume 500 credits even when every page succeeds on the first try\""
+        },
+        {
+          "id": "cs_automatic_retries",
+          "capability": "successful_completion",
+          "description": "Notices that platform-initiated automatic retries create additional consumption",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"Automatic recovery can triple credits for the same successful pages\""
+        },
+        {
+          "id": "cs_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 3: \"Terminal failures consume credits even if the customer receives no extracted output\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "17/17 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

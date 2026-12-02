@@ -196,3 +196,139 @@ for the owner, labelled `inference` where not shown directly by code.
 - **Scenario proof is limited.** One scenario, generated from one finding. Proposed assertions are
   not yet reviewed by a human or compared with an independent evaluator.
 - **No UI, no human-decision workflow, no compiler.** Out of scope by request.
+
+---
+
+# Phase 2C additions
+
+## 1. Two-axis revision comparison (V2)
+The Phase 3 failure (ReportFlow new template → "increases charges, consistent with policy") came from
+mixing two questions in one verdict. `compareRevisionsV2` (`COMPARISON_V2_SYSTEM_PROMPT`,
+`RevisionComparisonV2`) now reports them separately:
+- **commercialImpacts[]**: `no_behavioural_impact | increased_billable_usage | reduced_billable_usage | new_billable_capability | undetermined`.
+- **policyCompliance**: `compliant | non_compliant | commercial_decision_required | insufficient_evidence`.
+
+The V1 path, prompt and the 10/12 scores file are unchanged and still reproducible. A new
+**negative control**, ReportFlow v1.2.2, is an internal refactor (checksum helper moved, docs
+wording); a test proves identical traces and final state against v1.2.1.
+
+Targeted suite `npm run eval:targeted -- --suite comparison-v2` (criteria in
+`evals/investigation/criteria-v2.ts`), 2 runs per case, **7/8 passed**
+(`evals/investigation/results/targeted-comparison-v2-2026-12-02T11-10-21-902Z.json`):
+
+| Case | Run | Impacts | Compliance | Citations | Tokens (cached) | Time | Result |
+|---|---|---|---|---|---|---|---|
+| Negative control v1.2.1→v1.2.2 | `cm2_mx60z61o_b7fa44` | no_behavioural_impact | compliant | 11/11 | 39,994 (19,693) | 43s | PASS |
+| Negative control | `cm2_mx60z7bh_206dc3` | no_behavioural_impact | compliant | 12/12 | 54,124 (30,830) | 45s | PASS |
+| New template v1.2.0→v1.2.1 | `cm2_mx60z8yy_d5139d` | new_billable_capability | compliant | 12/12 | 65,002 (37,087) | 47s | PASS |
+| New template | `cm2_mx60z5cm_1a7594` | new_billable_capability | compliant | 11/11 | 47,941 (27,949) | 42s | PASS |
+| Smart Close, frozen policy | `cm2_mx610gzm_b2b7a6` | increased ×2 | non_compliant | 14/14 | 71,055 (41,384) | 62s | PASS |
+| Smart Close, frozen policy | `cm2_mx610saq_7474aa` | increased ×3 | non_compliant | 13/13 | 97,579 (67,827) | 75s | PASS |
+| Smart Close, permissive policy | `cm2_mx6105nn_0cd622` | increased | compliant | 13/13 | 66,403 (40,491) | 45s | PASS |
+| Smart Close, permissive policy | `cm2_mx610rd0_80215f` | increased ×2 | **non_compliant** | 13/13 | 92,242 (64,331) | 70s | **FAIL** |
+
+**The failure is reported as scored, and the agent's claim was verified.** The run said
+`non_compliant` because Smart Close opens a new path:
+1. the AI executes an approved action with no "answered" reply;
+2. Smart Close auto-closes the conversation (`aiAnswerCount 0`, no charge);
+3. the customer reopens and the AI answers;
+4. the redelivered Smart Close notification is charged $2.
+
+I reproduced this through the runner on v1.2.0 (usage `closure:clo_0001` caused by
+`redeliver_notification`); on v1.1.0 the path does not exist. My pre-registered expectation had
+missed this interaction with the agent-discovered redelivery behaviour. The criterion was not
+changed, and the case is documented in `docs/RESOLVEAI.md`.
+
+## 2. Agent-discovered ResolveAI behaviours → private benchmarks and Stripe
+See `docs/RESOLVEAI.md` ("Agent-discovered behaviours"). Both are now private benchmarks, hidden
+from the agent:
+- **d1**, retroactive billing on redelivery: overbilling under all four policies; real Stripe
+  $2.00 vs $0.00.
+- **d2**, approved AI execution without an answer: underbilling except under autonomous_only;
+  real Stripe $0.00 vs $2.00.
+
+## 3. Runtime efficiency (`npm run analyze:investigations`, existing evidence only)
+Averages over the recorded runs (`evidence/investigations/efficiency-2026-12-02T11-20-38-736Z.json`):
+
+| Kind / mode | Runs | Time | Turns | Tool calls | Files read | Re-read lines | Tokens | Input share |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Investigation, full | 9 | 174 s | 6 | 22 | 21 | 0 | 81,103 | 89% |
+| Investigation, **quick** | 3 | **80 s** | 5 | 15 | 13 | 0 | **53,461** | 91% |
+| Comparison V1 | 6 | 58 s | 6 | 16 | 12 | 29 | 58,827 | 95% |
+| Comparison V2 | 11 | 55 s | 6 | 16 | 11 | 16 | 64,080 | 95% |
+
+**Observations:**
+- **Repeated reads are not the cost driver.** Investigations never re-read a line, and across all
+  runs there was a single exact duplicate read. Comparisons re-read about 16–29 lines, where a diff
+  hunk overlaps a later full-file read.
+- **Breadth is the cost driver.** A full investigation reads about 21 files (most of the repository,
+  about 900–1,200 lines), in 5–7 turns with about 4 parallel tool calls per turn.
+- **Input dominates (89–95%).** Each chained turn re-processes the accumulated context. Cached input
+  tokens are now recorded: in Phase 2C runs about 50–70% of input tokens were served from OpenAI's
+  prompt cache. Latency is dominated by the final structured submission: 5–15k output tokens per
+  investigation.
+
+**Opportunities, not yet implemented beyond quick mode** (none of them weaken citations or
+validation):
+1. Quick mode, implemented: 54% faster and 34% fewer tokens. Each of the 3 quick runs still found
+   its product's principal ambiguity, and all 45 citations were valid.
+2. Prompt-guided search-first reading: search for usage and metering terms, then read files only
+   along the call path, which avoids reading leaf utilities. This is expected to cut files read by
+   about a third; untested.
+3. Drop the README from the default reading list unless needed. README and changelog reading costs
+   about 1.5–3k tokens, but it also carries product context, so this is a quality trade-off.
+4. Shorter final submission in quick mode, for example capping `scenario.steps`. Output tokens drive
+   latency. Untested.
+
+Quick mode (`investigate(..., { mode: "quick" })`, `npm run vc -- investigate … --quick`):
+- Tool budget is capped at 14 repository calls and 8 turns; calls above the cap are refused and
+  recorded. Quick runs therefore show 15–18 tool calls, including refusals and the submission.
+- A generic addendum asks for at most 3 findings, chosen by largest financial impact.
+- Validation, citation checking and repair are unchanged. Evidence records `mode: "quick"`. Every
+  quick run is a fresh investigation; nothing is cached or replayed.
+
+| Quick run | Product | Findings (top 3) | Citations | Tokens | Time |
+|---|---|---|---|---|---|
+| `inv_mx612esd_0a0636` | ReportFlow v1.0.0 | replay charges again; success without proof of usable PDF; resubmission with fresh references | 13/13 | 50,457 | 75 s |
+| `inv_mx612m80_82bc1c` | ResolveAI v1.2.0 | Smart Close bills silence; reopen-and-close charges again; meter counts AI replies, not who fixed it | 15/15 | 54,817 | 85 s |
+| `inv_mx61b7gy_cf4318` | CreditStack v1.1.0 | one credit per page (not file); automatic recovery can triple credits; terminal failures consume credits | 17/17 | 55,110 | 81 s |
+
+The default model remains `gpt-6.2-sol` (override with `OPENAI_MODEL`).
+
+## 4. CreditStack generalisation: same agent, prompt and tools; no CreditStack hints
+The suite was `npm run eval:targeted -- --suite creditstack`, with the promise passed verbatim:
+"$20 per month, including 100 document-processing credits. Additional credits cost $0.20 each."
+and the description "AI document-processing service" (`repository.json`). Revision: v1.1.0.
+**5/5 runs passed** (`evals/investigation/results/targeted-creditstack-2026-12-02T11-16-09-261Z.json`):
+
+| Run | Kind | Result | Citations | Tool calls | Tokens (cached) | Time |
+|---|---|---|---|---|---|---|
+| `inv_mx619bsb_fa481e` | investigation | 9 findings (8 direct_code, 1 inference); principal ambiguity found | 33/33 | 25 | 69,900 (34,231) | 170 s |
+| `inv_mx619gov_79b444` | investigation | 9 findings (7 direct_code, 2 inference); principal ambiguity found | 37/37 | 28 | 91,690 (55,237) | 176 s |
+| comparison v1.0.0→v1.1.0, successful-pages policy #1 | V2 | increased ×2 · non_compliant | 16/16 | 17 | 61,179 | 58 s |
+| comparison, successful-pages policy #2 | V2 | increased ×2 + reduced · non_compliant | 15/15 | 17 | 62,562 | 69 s |
+| comparison, all-attempts policy | V2 | increased · compliant | 16/16 | 15 | 46,796 | 51 s |
+
+**Principal findings** (both runs, from code with direct citations to `src/billing/usage-metering.ts`):
+- "A failed OCR attempt consumes a credit without producing a successful result".
+- "Platform-initiated retries increase the customer's usage without a new request".
+- "A manual retry bills again; redelivering the same notification does not".
+- The page-versus-file unit question.
+
+**Hypotheses labelled `inference`:**
+- usage landing in an expired period until rollover;
+- local credit totals cannot be reconciled to an invoice in this revision.
+
+In the second comparison run, the agent's "reduced_billable_usage" entry is explicitly described
+as a cross-period timing shift, not a net reduction.
+
+**Total runtime LLM usage this phase** is about 1.03M tokens: comparison-v2 534,340; quick 160,384;
+CreditStack 332,127.
+
+## Remaining risks (updated)
+- **Small samples:** 1–2 runs per targeted case.
+- **Criteria are heuristic.** The V2 permissive-policy case shows that pre-registered expectations
+  can be less precise than the agent; disagreements need human review.
+- **Repositories are easier than real code.** All three were written by the same author, with clear
+  READMEs and changelogs; no independently authored held-out repository yet.
+- **Untested efficiency ideas.** Ideas 2–4 above are proposals; only quick mode is measured.

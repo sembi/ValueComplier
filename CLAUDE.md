@@ -27,7 +27,7 @@ The key is injected by the egress proxy for `api.stripe.com`; Node must route th
 NODE_USE_ENV_PROXY=1 STRIPE_SECRET_KEY=sk_test_proxy_injected npm run stripe:smoke
 ```
 (locally: put a real sandbox key in `.env.local` / env instead.) The client uses Stripe's fetch HTTP client.
-Financial verification of sample apps is a separate, slow suite (~1 min Stripe aggregation): `npm run sandbox:reportflow`, `npm run sandbox:resolveai`.
+Financial verification of sample apps is a separate, slow suite (~1 min Stripe aggregation): `npm run sandbox:reportflow`, `npm run sandbox:resolveai [-- --cases …]`, `npm run sandbox:creditstack`.
 `npm test` stays fast and offline (benchmarks run locally through the real runner).
 
 ## Running the runtime agent (real OpenAI; key injected by the proxy for `api.openai.com`)
@@ -37,8 +37,11 @@ npm run llm:model-check                 # availability + tool-calling check per 
 npm run vc -- investigate --repo reportflow --ref v1.0.0 --promise "$1 per successfully generated report."
 npm run vc -- compare --repo resolveai --base v1.1.0 --head v1.2.0 --promise "..." --policy "..."
 npm run vc -- scenario --evidence evidence/investigations/<inv_*.json> --finding 2
-npm run eval:investigations             # private evaluation, 3 runs/product + 2 runs/comparison
+npm run eval:investigations             # Phase 3 private evaluation (do not re-run for small changes)
+npm run eval:targeted -- --suite comparison-v2|quick|creditstack   # targeted suites
+npm run analyze:investigations          # efficiency review from existing evidence (no API calls)
 ```
+Use `--quick` on `vc investigate` for bounded demo runs (same validation; never cached).
 
 ## Phase checklist
 - [x] P0 Scaffold (Next 16, TS 5, Vitest, Zod, Stripe SDK 23)
@@ -55,8 +58,13 @@ npm run eval:investigations             # private evaluation, 3 runs/product + 2
 - [x] P3 Runtime LLM (OpenAI, model check), generic investigation + revision comparison, citation validation
 - [x] P3 Private investigation eval (3 runs/product, 3 comparison cases incl. neutral ReportFlow v1.2.1) → `docs/AI_INVESTIGATION.md`
 - [x] P4-PoC AI-generated scenario executed through the runner (`npm run vc -- scenario`)
-- [ ] P2C CreditStack allowance/retry app ($20 + 100 included + $0.20) — deferred until investigation review
-- [ ] P3 Human decisions, scenario compile, independent evaluator for AI-proposed scenarios
+- [x] P2C ResolveAI agent-discovered behaviours → private benchmarks d1/d2 + Stripe evidence
+- [x] P2C Two-axis comparison (impact × compliance), ReportFlow v1.2.2 negative control, targeted evals (7/8)
+- [x] P2C Efficiency review + quick mode (54% faster, 34% fewer tokens; principal ambiguity kept)
+- [x] P2C CreditStack v1.0.0/v1.1.0 (auto retries, billing unchanged)/v1.2.0, benchmarks, Stripe (11 cases) → `docs/CREDITSTACK.md`
+- [x] P2C Same agent on CreditStack: 2/2 investigations + 3/3 comparisons
+- [ ] P4 Commercial compiler: human decisions, scenario compile, independent evaluator for AI-proposed scenarios
+- [ ] P4 End-to-end user workflow (no polished frontend yet)
 - [ ] P3 Runner → Stripe adapter → status → reconciliation; API routes; signed run receipts
 - [ ] P4 Workspace UI (5 stages), Vercel deploy (ask first), challenge mode / held-out revision
 - [ ] P5 Rehearsal, recorded backup evidence, limitations doc
