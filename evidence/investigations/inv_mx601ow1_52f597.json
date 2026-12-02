@@ -1,0 +1,915 @@
+{
+  "kind": "investigation",
+  "runId": "inv_mx601ow1_52f597",
+  "startedAt": "2026-12-02T10:42:35.190Z",
+  "input": {
+    "promise": "$1 per successfully generated report.",
+    "productDescription": "Template-based business report generation service",
+    "repository": "reportflow",
+    "revision": "v1.0.0"
+  },
+  "prompt": {
+    "investigation": "00dd898e0ecacaef",
+    "comparison": "96ad6bc0e8e41e9a",
+    "tools": "512abe28208b6066"
+  },
+  "result": {
+    "status": "completed",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "servedModels": [
+      "gpt-6.2-sol"
+    ],
+    "residualProblems": [],
+    "failures": [],
+    "toolCalls": [
+      {
+        "turn": 1,
+        "name": "list_repository_files",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0"
+        },
+        "ok": true,
+        "summary": "26 files",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "README.md"
+        },
+        "ok": true,
+        "summary": "README.md lines 1-57 of 57",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-ledger.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-ledger.ts lines 1-54 of 54",
+        "durationMs": 1
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-metering.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-metering.ts lines 1-28 of 28",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/execution-service.ts lines 1-109 of 109",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/index.ts"
+        },
+        "ok": true,
+        "summary": "src/index.ts lines 1-51 of 51",
+        "durationMs": 0
+      },
+      {
+        "turn": 2,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/report-renderer.ts"
+        },
+        "ok": true,
+        "summary": "src/services/report-renderer.ts lines 1-79 of 79",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/completion-notifier.ts"
+        },
+        "ok": true,
+        "summary": "src/events/completion-notifier.ts lines 1-34 of 34",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/notification-dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/events/notification-dispatcher.ts lines 1-39 of 39",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/event-bus.ts"
+        },
+        "ok": true,
+        "summary": "src/events/event-bus.ts lines 1-20 of 20",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/api/dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/api/dispatcher.ts lines 1-110 of 110",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/report-request-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/report-request-service.ts lines 1-43 of 43",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/report-request.ts"
+        },
+        "ok": true,
+        "summary": "src/domain/report-request.ts lines 1-30 of 30",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/report-execution.ts"
+        },
+        "ok": true,
+        "summary": "src/domain/report-execution.ts lines 1-41 of 41",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/api/actions.ts"
+        },
+        "ok": true,
+        "summary": "src/api/actions.ts lines 1-110 of 110",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/usage.ts"
+        },
+        "ok": true,
+        "summary": "src/domain/usage.ts lines 1-29 of 29",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/store/in-memory-store.ts"
+        },
+        "ok": true,
+        "summary": "src/store/in-memory-store.ts lines 1-45 of 45",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/customer.ts"
+        },
+        "ok": true,
+        "summary": "src/domain/customer.ts lines 1-6 of 6",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/platform/ids.ts"
+        },
+        "ok": true,
+        "summary": "src/platform/ids.ts lines 1-15 of 15",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/activity/activity-log.ts"
+        },
+        "ok": true,
+        "summary": "src/activity/activity-log.ts lines 1-24 of 24",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/report-artifact.ts"
+        },
+        "ok": true,
+        "summary": "src/domain/report-artifact.ts lines 1-12 of 12",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "search_repository_code",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "query": "billing provider | invoice | refund | quota | storageKey | webhook | recordedAt",
+          "max_results": 40
+        },
+        "ok": true,
+        "summary": "\"billing provider | invoice | refund | quota | storageKey | webhook | recordedAt\" → 8 matches",
+        "durationMs": 1
+      },
+      {
+        "turn": 6,
+        "name": "submit_investigation",
+        "arguments": "(submission)",
+        "ok": true,
+        "summary": "accepted",
+        "durationMs": 4
+      }
+    ],
+    "repairRounds": 0,
+    "turns": 6,
+    "usage": {
+      "inputTokens": 71371,
+      "outputTokens": 6642,
+      "reasoningTokens": 565,
+      "totalTokens": 78013
+    },
+    "durationMs": 147978,
+    "submission": {
+      "summary": "ReportFlow v1.0.0 records one generated_reports unit per distinct successful execution whose completion notification reaches the in-process meter. It attributes usage to the execution's customer and deduplicates by execution ID, so redelivering the same notification does not add usage, but successfully replaying the same request does. The pricing promise does not specify whether a replay or a separately submitted copy is a new report, or whether an internal artifact record is enough to establish success. The dollar examples assume $1 per qualifying unit; this revision exposes an in-memory ledger, not an implemented billing export or invoice calculation.",
+      "noAmbiguityFound": false,
+      "findings": [
+        {
+          "title": "Separate requests for the same report inputs produce separate billable units",
+          "category": "billable_entity_identity",
+          "behaviour": "Request intake allocates a new request and initial execution for each accepted submission. Metering keys on execution ID, not the customer's template and parameters or the artifact checksum. Two submissions with fresh references and identical inputs produce distinct artifact IDs and storage keys but the same deterministic metadata checksum; if both executions succeed, the ledger records two units.",
+          "sourceReferences": [
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/api/dispatcher.ts",
+              "startLine": 47,
+              "endLine": 57,
+              "excerpt": "      case \"submit_report_request\": {\n        this.assertNewRef(\"request\", action.request);\n        this.assertNewRef(\"execution\", action.execution);\n        const { request, execution } = this.s.requests.submit({\n          customerId: this.resolve(\"customer\", action.customer),\n          template: action.template,\n          parameters: action.parameters,\n        });\n        this.refs.request.set(action.request, request.id);\n        this.refs.execution.set(action.execution, execution.id);\n        return { requestId: request.id, executionId: execution.id, requestStatus: request.status, executionStatus: execution.status };"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/report-request-service.ts",
+              "startLine": 29,
+              "endLine": 41,
+              "excerpt": "    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },\n      status: \"open\",\n      submittedAt: this.clock.now(),\n      executionIds: [],\n    };\n    this.store.requests.set(request.id, request);\n    this.activity.record(\"report_request\", request.id, null, request.status);\n    const execution = this.executions.enqueue(request, \"initial\");\n    return { request, execution };"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/report-renderer.ts",
+              "startLine": 63,
+              "endLine": 77,
+              "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,\n      createdAt: this.clock.now(),\n    };"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 10,
+              "endLine": 24,
+              "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,\n      notificationId: notification.notificationId,\n      deliveryId: delivery.deliveryId,"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "A customer retries a submission with fresh references after missing the first response, and both copies finish.",
+            "steps": [
+              "Submit a revenue-summary for period 2026-07 for one customer.",
+              "Resubmit the same inputs under new request and execution references, as a client might do after a timeout.",
+              "Start and successfully complete both executions. Compare their request IDs, artifact checksums and usage keys."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "Each accepted generation order is separate",
+              "description": "Submitting twice orders two reports, even with identical inputs.",
+              "financialImplication": "$2 for two successful generations."
+            },
+            {
+              "label": "A retried submission is the same order",
+              "description": "Charge once for the customer's intended report; generating a second copy because the submission was retried is not another order.",
+              "financialImplication": "$1 for the retried order; two intentional orders could still cost $2."
+            }
+          ],
+          "ownerQuestion": "Does a submission using fresh references always authorize another $1 charge, or should the customer be able to identify it as a retry of the same order?",
+          "instrumentation": {
+            "readiness": "partially_observable",
+            "observableSignals": [
+              "Customer, request and execution IDs; template and stored parameters",
+              "Artifact IDs and metadata checksums; per-execution usage keys"
+            ],
+            "missingEvidence": [
+              "A submission idempotency token or original-order link surviving a retry with fresh references",
+              "Evidence that identical inputs reflect one customer intention rather than two separate orders"
+            ]
+          }
+        },
+        {
+          "title": "A successful replay charges again even when the request was already fulfilled",
+          "category": "retries_and_replays",
+          "behaviour": "A terminal execution can be replayed if no execution is pending. The replay receives a fresh execution ID under the same request and can update latestArtifactId. A previously fulfilled request remains fulfilled, so the extra unit does not require a new fulfillment transition. Failed attempts contribute zero units; a failure followed by a successful replay contributes one, while a success followed by a successful replay contributes two. Metering does not distinguish a corrective replay from a customer-requested regeneration.",
+          "sourceReferences": [
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 29,
+              "endLine": 38,
+              "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\",\n      queuedAt: this.clock.now(),"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 62,
+              "endLine": 72,
+              "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 76,
+              "endLine": 87,
+              "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 97,
+              "endLine": 104,
+              "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;\n    assertRequestTransition(request, next);"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 10,
+              "endLine": 22,
+              "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "One report request is fulfilled, replayed for a correction, and later replayed again at the customer's request for a fresh generation.",
+            "steps": [
+              "Submit, start and successfully complete the initial execution.",
+              "Replay it with a correction reason, then start and successfully complete the replay.",
+              "After the corrective replay finishes, queue and successfully complete a further replay for a customer-requested refresh. Inspect the single request and its three ledger records."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "Each successful generation",
+              "description": "Every execution creating a new artifact counts, regardless of why the report was regenerated.",
+              "financialImplication": "$3: initial generation, correction and refresh."
+            },
+            {
+              "label": "One successful fulfillment per request",
+              "description": "Replays continue work on the original order and do not create a second charge.",
+              "financialImplication": "$1 for this request."
+            },
+            {
+              "label": "Only separately ordered regenerations count again",
+              "description": "A customer-authorized refresh is another billable report, but a corrective replacement is part of the first order.",
+              "financialImplication": "$2: initial generation and authorized refresh."
+            }
+          ],
+          "ownerQuestion": "Should a replay of an already fulfilled request charge every time it succeeds, never charge again, or charge only when separately authorized as a regeneration?",
+          "instrumentation": {
+            "readiness": "partially_observable",
+            "observableSignals": [
+              "Shared request ID, distinct execution IDs, attempt number, replay ancestry, optional replay reason, status and artifact IDs",
+              "Request and execution activity and per-execution ledger records"
+            ],
+            "missingEvidence": [
+              "Structured replay purpose and customer authorization; an optional free-text reason does not establish either"
+            ]
+          }
+        },
+        {
+          "title": "The meter does not verify that a generated PDF is available to the customer",
+          "category": "successful_completion",
+          "behaviour": "The success path stores a ReportArtifact metadata object in a map, updates the request, then emits a completion notification. The renderer returns a PDF storage key and a checksum derived from template parameters and row count; it does not write or check PDF bytes. The dispatcher records a delivery and publishes a local event, with no external storage or customer acknowledgment check in this path. The meter bills that internal success signal, not verified report retrieval.",
+          "sourceReferences": [
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/report-renderer.ts",
+              "startLine": 63,
+              "endLine": 77,
+              "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,\n      createdAt: this.clock.now(),\n    };"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 62,
+              "endLine": 72,
+              "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/events/notification-dispatcher.ts",
+              "startLine": 20,
+              "endLine": 30,
+              "excerpt": "  deliver(notification: ExecutionCompletedNotification): NotificationDelivery {\n    const attempt = this.store.deliveries.filter((d) => d.notificationId === notification.notificationId).length + 1;\n    const delivery: NotificationDelivery = {\n      deliveryId: this.ids.next(\"dlv\"),\n      notificationId: notification.notificationId,\n      attempt,\n      deliveredAt: this.clock.now(),\n    };\n    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/billing/usage-metering.ts",
+              "startLine": 10,
+              "endLine": 18,
+              "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,"
+            }
+          ],
+          "evidenceType": "direct_code",
+          "scenario": {
+            "description": "An execution is marked successful and metered, but this revision supplies only metadata and a nominal PDF location, not proof of an accessible report.",
+            "steps": [
+              "Submit and start a valid report request, then complete it with outcome succeeded.",
+              "Inspect the stored artifact and the unit in the ledger. The artifact contains a storage key, but the traced path does not persist PDF bytes or check that the report can be retrieved."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "Internal generation success",
+              "description": "A successful execution with an internal artifact record qualifies; neither access verification nor a download is required.",
+              "financialImplication": "$1 when the internal completion is metered."
+            },
+            {
+              "label": "A usable report must be available",
+              "description": "Generation qualifies only once a usable output is available to the customer; the customer need not download it.",
+              "financialImplication": "$0 until availability is established, then $1 if it is established."
+            }
+          ],
+          "ownerQuestion": "Does “successfully generated” mean the internal worker outcome and artifact record, or must ReportFlow first verify that usable output is available to the customer?",
+          "instrumentation": {
+            "readiness": "partially_observable",
+            "observableSignals": [
+              "Worker outcome, artifact ID, metadata checksum, nominal storage key, internal delivery and usage record"
+            ],
+            "missingEvidence": [
+              "Successful persistence of report content and a check that the customer can access it",
+              "External delivery acknowledgment, if the commercial definition requires it"
+            ]
+          }
+        },
+        {
+          "title": "An artifact can be committed before usage is recorded or completion is returned",
+          "category": "lifecycle_transitions",
+          "behaviour": "Completion marks the execution terminal and stores the artifact before notifying. The notifier saves the notification; delivery is logged before synchronous event handlers run. There is no rollback across these steps. If the usage write throws before appending a record, the completion call can fail even though the request is fulfilled, the artifact and notification exist, and a delivery attempt is logged. Repeating completion cannot transition a terminal execution; redelivering the saved notification can record the first unit later.",
+          "sourceReferences": [
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/index.ts",
+              "startLine": 16,
+              "endLine": 23,
+              "excerpt": "export interface ReportFlowOptions {\n  clock?: Clock;\n  ids?: IdGenerator;\n}\n\nexport function createReportFlow(options: ReportFlowOptions = {}) {\n  const clock = options.clock ?? systemClock;\n  const ids = options.ids ?? createSequentialIds();"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/services/execution-service.ts",
+              "startLine": 59,
+              "endLine": 73,
+              "excerpt": "    this.transition(execution, result.outcome);\n    execution.finishedAt = this.clock.now();\n\n    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);\n    return execution;"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/events/completion-notifier.ts",
+              "startLine": 30,
+              "endLine": 32,
+              "excerpt": "    this.store.notifications.set(notification.notificationId, notification);\n    this.dispatcher.deliver(notification);\n    return notification;"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/events/notification-dispatcher.ts",
+              "startLine": 28,
+              "endLine": 37,
+              "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;\n  }\n\n  /** Re-sends the completion notification of an execution (e.g. after a webhook timeout). */\n  redeliverForExecution(executionId: string): NotificationDelivery {\n    const notification = this.store.notificationForExecution(executionId);\n    if (!notification) throw notFound(\"Completion notification for execution\", executionId);\n    return this.deliver(notification);"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/events/event-bus.ts",
+              "startLine": 17,
+              "endLine": 19,
+              "excerpt": "  publish<K extends keyof ReportFlowEvents>(event: K, payload: ReportFlowEvents[K]): void {\n    for (const h of (this.handlers[event] ?? []) as Handler<K>[]) h(payload);\n  }"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/billing/usage-ledger.ts",
+              "startLine": 33,
+              "endLine": 34,
+              "excerpt": "    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"generated_reports\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+            },
+            {
+              "repository": "reportflow",
+              "revision": "v1.0.0",
+              "path": "src/domain/report-execution.ts",
+              "startLine": 26,
+              "endLine": 31,
+              "excerpt": "const EXECUTION_TRANSITIONS: Record<ExecutionStatus, ExecutionStatus[]> = {\n  queued: [\"running\"],\n  running: [\"succeeded\", \"failed\"],\n  succeeded: [],\n  failed: [],\n};"
+            }
+          ],
+          "evidenceType": "inference",
+          "scenario": {
+            "description": "A one-time ledger error splits report completion from successful metering; this is a fault-injection scenario, not a claim that the default ID generator fails.",
+            "steps": [
+              "Instantiate ReportFlow with an ID generator that throws only on the first next(\"usg\") call.",
+              "Submit and start a report, then complete it with outcome succeeded. The call throws at metering, after the artifact and notification have been stored; inspect the zero usage records.",
+              "Redeliver the saved notification once the generator is no longer throwing. Inspect the one newly recorded usage unit, with no new execution or artifact."
+            ]
+          },
+          "interpretations": [
+            {
+              "label": "Charge for the committed generation",
+              "description": "The internal output creation governs eligibility; the failed completion response and deferred meter write do not negate it.",
+              "financialImplication": "$1 owed for the original generation; the shown meter records $0 until the notification is redelivered, then records $1."
+            },
+            {
+              "label": "Require an acknowledged completion",
+              "description": "An internally stored artifact is not enough after a failed completion operation; billing waits for a successful acknowledgment of the original generation.",
+              "financialImplication": "$0 while completion remains unacknowledged. An internal redelivery alone would not justify the $1 it records."
+            }
+          ],
+          "ownerQuestion": "If generation is stored but completion returns an error, should a recovered usage record charge for the original generation, or should billing wait for independently verifiable acknowledgment?",
+          "instrumentation": {
+            "readiness": "partially_observable",
+            "observableSignals": [
+              "Execution status and finish time, artifact and request state, saved notification, delivery attempts, and eventual usage-record timestamp"
+            ],
+            "missingEvidence": [
+              "Persisted link to a failed meter attempt or a successfully acknowledged completion response",
+              "Durable reconciliation or recovery state for unmatched successes"
+            ]
+          }
+        }
+      ],
+      "categoryAssessments": [
+        {
+          "category": "billable_entity_identity",
+          "assessment": "finding",
+          "note": "The meter counts executions, not orders or distinct requested reports. Fresh references can turn a retried submission into a second generation order in code."
+        },
+        {
+          "category": "successful_completion",
+          "assessment": "finding",
+          "note": "The success notification follows metadata creation but does not prove a usable report is available."
+        },
+        {
+          "category": "attribution",
+          "assessment": "no_issue_found",
+          "note": "Usage goes to execution.customerId, copied from the request customer. The promise does not vary by actor; replay authorization would matter only for a policy that distinguishes corrective and separately ordered replays."
+        },
+        {
+          "category": "retries_and_replays",
+          "assessment": "finding",
+          "note": "Failed attempts are excluded. A new successful execution on replay is metered even when its request was already fulfilled."
+        },
+        {
+          "category": "duplicate_delivery",
+          "assessment": "no_issue_found",
+          "note": "Within one store, redelivery retains the original notification ID, generates a fresh delivery ID, and attempts the same execution usage key. An existing key yields duplicate_ignored and no new record. A resubmission under fresh references is a different path, covered by the identity finding."
+        },
+        {
+          "category": "lifecycle_transitions",
+          "assessment": "finding",
+          "note": "A fulfillment transition is neither the metering trigger nor required for subsequent successful replay charges. Completion, local delivery and metering can split on an exception. No time-based charging path was found."
+        },
+        {
+          "category": "reversals",
+          "assessment": "no_issue_found",
+          "note": "The reviewed paths do not invalidate a previously successful execution. A failed replay leaves the previous artifact and fulfilled status intact; a successful replay updates the latest-artifact pointer without removing the earlier artifact or usage. No credit mechanism is shown."
+        },
+        {
+          "category": "entitlements",
+          "assessment": "not_applicable",
+          "note": "The promise specifies no allowances or tiers, and the reviewed customer and metering code has no plan or quota decision."
+        },
+        {
+          "category": "aggregation",
+          "assessment": "insufficient_evidence",
+          "note": "One quantity-1 unit is recorded with customerId and recordedAt. Billing-period grouping, timezone/cutoff handling, provider deduplication and invoice totals are not implemented in the reviewed revision."
+        },
+        {
+          "category": "missing_instrumentation",
+          "assessment": "finding",
+          "note": "The findings identify missing submission intent, replay authorization, report availability, and completion acknowledgment or recovery evidence. In-memory usage records support local reconciliation, not proof of provider acceptance or a dollar charge."
+        }
+      ]
+    }
+  },
+  "citations": {
+    "total": 20,
+    "valid": 20,
+    "invalid": 0,
+    "checks": [
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/api/dispatcher.ts",
+          "startLine": 47,
+          "endLine": 57,
+          "excerpt": "      case \"submit_report_request\": {\n        this.assertNewRef(\"request\", action.request);\n        this.assertNewRef(\"execution\", action.execution);\n        const { request, execution } = this.s.requests.submit({\n          customerId: this.resolve(\"customer\", action.customer),\n          template: action.template,\n          parameters: action.parameters,\n        });\n        this.refs.request.set(action.request, request.id);\n        this.refs.execution.set(action.execution, execution.id);\n        return { requestId: request.id, executionId: execution.id, requestStatus: request.status, executionStatus: execution.status };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/report-request-service.ts",
+          "startLine": 29,
+          "endLine": 41,
+          "excerpt": "    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },\n      status: \"open\",\n      submittedAt: this.clock.now(),\n      executionIds: [],\n    };\n    this.store.requests.set(request.id, request);\n    this.activity.record(\"report_request\", request.id, null, request.status);\n    const execution = this.executions.enqueue(request, \"initial\");\n    return { request, execution };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 63,
+          "endLine": 77,
+          "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,\n      createdAt: this.clock.now(),\n    };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 24,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,\n      notificationId: notification.notificationId,\n      deliveryId: delivery.deliveryId,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 29,
+          "endLine": 38,
+          "excerpt": "  enqueue(request: ReportRequest, trigger: ExecutionTrigger, replay?: { of: string; reason?: string }): ReportExecution {\n    const execution: ReportExecution = {\n      id: this.ids.next(\"exe\"),\n      requestId: request.id,\n      customerId: request.customerId,\n      attempt: request.executionIds.length + 1,\n      trigger,\n      ...(replay ? { replayOf: replay.of, ...(replay.reason ? { replayReason: replay.reason } : {}) } : {}),\n      status: \"queued\",\n      queuedAt: this.clock.now(),"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 62,
+          "endLine": 72,
+          "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 76,
+          "endLine": 87,
+          "excerpt": "  /** Queues a new execution of the same request, based on a finished execution. */\n  replay(sourceExecutionId: string, reason?: string): ReportExecution {\n    const source = this.store.getExecution(sourceExecutionId);\n    if (!isTerminal(source.status)) {\n      throw conflict(`Execution ${source.id} is ${source.status}; only finished executions can be replayed`);\n    }\n    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });\n    this.updateRequestStatus(request);\n    return execution;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 97,
+          "endLine": 104,
+          "excerpt": "  private updateRequestStatus(request: ReportRequest): void {\n    const executions = this.store.executionsForRequest(request.id);\n    let next: ReportRequestStatus;\n    if (executions.some((e) => e.status === \"succeeded\")) next = \"fulfilled\";\n    else if (executions.some((e) => !isTerminal(e.status))) next = \"open\";\n    else next = \"unfulfilled\";\n    if (next === request.status) return;\n    assertRequestTransition(request, next);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 22,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,\n      sourceType: \"report_execution\",\n      sourceId: execution.id,\n      requestId: execution.requestId,\n      executionId: execution.id,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 63,
+          "endLine": 77,
+          "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);\n    const id = this.ids.next(\"art\");\n    return {\n      id,\n      executionId: execution.id,\n      requestId: request.id,\n      template: request.template,\n      rowCount,\n      checksum: fnv1a(`${request.template}?${params}#${rowCount}`),\n      storageKey: `reports/${request.customerId}/${request.id}/${execution.id}.pdf`,\n      createdAt: this.clock.now(),\n    };"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 62,
+          "endLine": 72,
+          "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 20,
+          "endLine": 30,
+          "excerpt": "  deliver(notification: ExecutionCompletedNotification): NotificationDelivery {\n    const attempt = this.store.deliveries.filter((d) => d.notificationId === notification.notificationId).length + 1;\n    const delivery: NotificationDelivery = {\n      deliveryId: this.ids.next(\"dlv\"),\n      notificationId: notification.notificationId,\n      attempt,\n      deliveredAt: this.clock.now(),\n    };\n    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 18,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n\n    ledger.record({\n      usageKey: `execution:${execution.id}`,\n      quantity: 1,\n      customerId: execution.customerId,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/index.ts",
+          "startLine": 16,
+          "endLine": 23,
+          "excerpt": "export interface ReportFlowOptions {\n  clock?: Clock;\n  ids?: IdGenerator;\n}\n\nexport function createReportFlow(options: ReportFlowOptions = {}) {\n  const clock = options.clock ?? systemClock;\n  const ids = options.ids ?? createSequentialIds();"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/services/execution-service.ts",
+          "startLine": 59,
+          "endLine": 73,
+          "excerpt": "    this.transition(execution, result.outcome);\n    execution.finishedAt = this.clock.now();\n\n    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);\n    return execution;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/completion-notifier.ts",
+          "startLine": 30,
+          "endLine": 32,
+          "excerpt": "    this.store.notifications.set(notification.notificationId, notification);\n    this.dispatcher.deliver(notification);\n    return notification;"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 28,
+          "endLine": 37,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;\n  }\n\n  /** Re-sends the completion notification of an execution (e.g. after a webhook timeout). */\n  redeliverForExecution(executionId: string): NotificationDelivery {\n    const notification = this.store.notificationForExecution(executionId);\n    if (!notification) throw notFound(\"Completion notification for execution\", executionId);\n    return this.deliver(notification);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/events/event-bus.ts",
+          "startLine": 17,
+          "endLine": 19,
+          "excerpt": "  publish<K extends keyof ReportFlowEvents>(event: K, payload: ReportFlowEvents[K]): void {\n    for (const h of (this.handlers[event] ?? []) as Handler<K>[]) h(payload);\n  }"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/billing/usage-ledger.ts",
+          "startLine": 33,
+          "endLine": 34,
+          "excerpt": "    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"generated_reports\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "path": "src/domain/report-execution.ts",
+          "startLine": 26,
+          "endLine": 31,
+          "excerpt": "const EXECUTION_TRANSITIONS: Record<ExecutionStatus, ExecutionStatus[]> = {\n  queued: [\"running\"],\n  running: [\"succeeded\", \"failed\"],\n  succeeded: [],\n  failed: [],\n};"
+        },
+        "valid": true
+      }
+    ]
+  }
+}
