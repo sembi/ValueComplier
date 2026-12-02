@@ -82,3 +82,23 @@ describe("duplicate notification delivery", () => {
       expect(trace.usage).toHaveLength(1);
     });
 });
+
+describe("v1.2.1 (support-backlog template) is commercially neutral relative to v1.2.0", () => {
+  for (const s of REPORTFLOW_SCENARIOS)
+    it(`${s.id}: same usage keys and quantities as v1.2.0`, () => {
+      const keys = (ref: string) => executeScenario("reportflow", ref, s.actions).usage.map((u) => [u.usageKey, u.quantity, u.causedByStep]);
+      expect(keys("v1.2.1")).toEqual(keys("v1.2.0"));
+    });
+
+  it("the new template works and is metered like any other request", () => {
+    const t = executeScenario("reportflow", "v1.2.1", [
+      { type: "create_customer", customer: "acme", name: "Acme" },
+      { type: "submit_report_request", request: "r1", customer: "acme", template: "support-backlog", parameters: { queue: "Tier 1", priority: "high" }, execution: "e1" },
+      { type: "start_execution", execution: "e1" },
+      { type: "complete_execution", execution: "e1", outcome: "succeeded" },
+    ]);
+    expect(t.status).toBe("completed");
+    expect(t.usage.map((u) => u.usageKey)).toEqual(["request:req_0001"]);
+    expect(executeScenario("reportflow", "v1.2.0", t.steps.map((x) => x.action)).status).toBe("rejected");
+  });
+});

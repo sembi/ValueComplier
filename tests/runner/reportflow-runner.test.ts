@@ -10,8 +10,8 @@ const base = [
 ];
 
 describe("runner", () => {
-  it("registers three ReportFlow revisions", () => {
-    expect(listRevisions("reportflow").map((r) => r.ref)).toEqual(["v1.0.0", "v1.1.0", "v1.2.0"]);
+  it("registers the ReportFlow revisions", () => {
+    expect(listRevisions("reportflow").map((r) => r.ref)).toEqual(["v1.0.0", "v1.1.0", "v1.2.0", "v1.2.1"]);
   });
 
   it("is deterministic", () => {

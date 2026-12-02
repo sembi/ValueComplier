@@ -17,10 +17,14 @@
     "manifest": "tsx scripts/build-source-manifest.ts",
     "sandbox:reportflow": "tsx scripts/sandbox-reportflow.ts",
     "prebuild": "tsx scripts/build-source-manifest.ts",
-    "sandbox:resolveai": "tsx scripts/sandbox-resolveai.ts"
+    "sandbox:resolveai": "tsx scripts/sandbox-resolveai.ts",
+    "llm:model-check": "tsx scripts/llm-model-check.ts",
+    "vc": "tsx scripts/vc.ts",
+    "eval:investigations": "tsx scripts/eval-investigations.ts"
   },
   "dependencies": {
     "next": "16.4.6",
+    "openai": "7.68.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "stripe": "23.2.0",

@@ -20,7 +20,11 @@
       "author": "reportflow-platform",
       "date": "2026-10-03T10:41:57Z",
       "message": "Exclude replayed executions from usage (SUP-2291)",
-      "changedFiles": ["CHANGELOG.md", "package.json", "src/billing/usage-metering.ts"]
+      "changedFiles": [
+        "CHANGELOG.md",
+        "package.json",
+        "src/billing/usage-metering.ts"
+      ]
     },
     {
       "ref": "v1.2.0",
@@ -29,7 +33,27 @@
       "author": "reportflow-platform",
       "date": "2026-11-19T17:26:40Z",
       "message": "Meter usage per report request (SUP-2317)",
-      "changedFiles": ["CHANGELOG.md", "package.json", "src/billing/usage-metering.ts"]
+      "changedFiles": [
+        "CHANGELOG.md",
+        "package.json",
+        "src/billing/usage-metering.ts"
+      ]
+    },
+    {
+      "ref": "v1.2.1",
+      "commit": "7a94e1b",
+      "parent": "v1.2.0",
+      "author": "reportflow-platform",
+      "date": "2026-11-27T11:18:05Z",
+      "message": "Add support-backlog report template",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "README.md",
+        "package.json",
+        "src/api/actions.ts",
+        "src/domain/report-request.ts",
+        "src/services/report-renderer.ts"
+      ]
     }
   ]
 }

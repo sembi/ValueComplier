@@ -1,0 +1,192 @@
+{
+  "kind": "scenario",
+  "runId": "scn_mx5zzghs_eb971c",
+  "startedAt": "2026-12-02T10:43:07.027Z",
+  "repository": "reportflow",
+  "revision": "v1.0.0",
+  "finding": {
+    "title": "A successful replay can charge again without another request fulfillment",
+    "category": "retries_and_replays",
+    "scenario": {
+      "description": "A fulfilled request is rerun as a replacement, not entered as a new request.",
+      "steps": [
+        "Submit and successfully complete an inventory-aging report.",
+        "Replay that success using reason 'replace original'; start and successfully complete the replay.",
+        "Compare the unchanged fulfilled request with its two artifact IDs and two usage records."
+      ]
+    },
+    "interpretations": [
+      {
+        "label": "Each successful artifact generation counts",
+        "description": "A replay generates another artifact and counts even when it replaces the previous result.",
+        "financialImplication": "$2 total."
+      },
+      {
+        "label": "One charge per fulfilled request",
+        "description": "The later version is another attempt or replacement within the same purchased report.",
+        "financialImplication": "$1 total."
+      },
+      {
+        "label": "Only an authorized regeneration adds a charge",
+        "description": "A customer-authorized new version counts; service recovery or an unrequested replacement does not.",
+        "financialImplication": "$1 without separate authorization; $2 if separately authorized."
+      }
+    ]
+  },
+  "result": {
+    "status": "completed",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "servedModels": [
+      "gpt-6.2-sol"
+    ],
+    "residualProblems": [],
+    "failures": [],
+    "toolCalls": [
+      {
+        "turn": 1,
+        "name": "search_repository_code",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "query": "inventory-aging",
+          "max_results": 12
+        },
+        "ok": true,
+        "summary": "\"inventory-aging\" → 5 matches",
+        "durationMs": 2
+      },
+      {
+        "turn": 2,
+        "name": "search_repository_code",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.0.0",
+          "query": "markFulfilled | replayReason | usage.record",
+          "max_results": 15
+        },
+        "ok": true,
+        "summary": "\"markFulfilled | replayReason | usage.record\" → 2 matches",
+        "durationMs": 1
+      },
+      {
+        "turn": 3,
+        "name": "submit_scenario",
+        "arguments": "(submission)",
+        "ok": true,
+        "summary": "accepted",
+        "durationMs": 7
+      }
+    ],
+    "repairRounds": 0,
+    "turns": 3,
+    "usage": {
+      "inputTokens": 9063,
+      "outputTokens": 431,
+      "reasoningTokens": 0,
+      "totalTokens": 9494
+    },
+    "durationMs": 11944,
+    "submission": {
+      "title": "A successful replay can charge again without another request fulfillment",
+      "rationale": "Submit one inventory-aging request and complete its initial execution. Replay that successful execution with reason 'replace original' and complete it successfully. The replay stays on the original fulfilled request as attempt 2. The two completions produce distinct artifact IDs and two one-unit usage records in v1.0.0, without a second request submission or fulfillment. No action records customer authorization for a billable regeneration.",
+      "actions": [
+        {
+          "type": "create_customer",
+          "customer": "customer",
+          "name": "Inventory Customer"
+        },
+        {
+          "type": "submit_report_request",
+          "request": "aging",
+          "customer": "customer",
+          "template": "inventory-aging",
+          "parameters": {
+            "warehouse": "main"
+          },
+          "execution": "original"
+        },
+        {
+          "type": "start_execution",
+          "execution": "original"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "original",
+          "outcome": "succeeded"
+        },
+        {
+          "type": "replay_execution",
+          "source": "original",
+          "execution": "replacement",
+          "reason": "replace original"
+        },
+        {
+          "type": "start_execution",
+          "execution": "replacement"
+        },
+        {
+          "type": "complete_execution",
+          "execution": "replacement",
+          "outcome": "succeeded"
+        }
+      ],
+      "proposedAssertions": [
+        {
+          "interpretation": "Each successful artifact generation counts",
+          "expectedUsageUnits": 2,
+          "reasoning": "The original completion and replay each produce a distinct successful artifact, so each counts for one unit."
+        },
+        {
+          "interpretation": "One charge per fulfilled request",
+          "expectedUsageUnits": 1,
+          "reasoning": "Only one request is fulfilled; replacing its artifact does not add a charge."
+        },
+        {
+          "interpretation": "Only an authorized regeneration adds a charge",
+          "expectedUsageUnits": 1,
+          "reasoning": "The initial successful fulfillment counts. The replacement reason does not establish customer authorization for an additional billable regeneration."
+        }
+      ]
+    }
+  },
+  "proposedAssertions": [
+    {
+      "interpretation": "Each successful artifact generation counts",
+      "expectedUsageUnits": 2,
+      "reasoning": "The original completion and replay each produce a distinct successful artifact, so each counts for one unit."
+    },
+    {
+      "interpretation": "One charge per fulfilled request",
+      "expectedUsageUnits": 1,
+      "reasoning": "Only one request is fulfilled; replacing its artifact does not add a charge."
+    },
+    {
+      "interpretation": "Only an authorized regeneration adds a charge",
+      "expectedUsageUnits": 1,
+      "reasoning": "The initial successful fulfillment counts. The replacement reason does not establish customer authorization for an additional billable regeneration."
+    }
+  ],
+  "execution": {
+    "status": "completed",
+    "steps": 7,
+    "usageUnits": 2,
+    "usage": [
+      {
+        "usageKey": "execution:exe_0001",
+        "quantity": 1,
+        "causedByStep": 3,
+        "causedByAction": "complete_execution",
+        "reason": "Report generated by execution exe_0001"
+      },
+      {
+        "usageKey": "execution:exe_0002",
+        "quantity": 1,
+        "causedByStep": 6,
+        "causedByAction": "complete_execution",
+        "reason": "Report generated by execution exe_0002"
+      }
+    ],
+    "events": []
+  }
+}

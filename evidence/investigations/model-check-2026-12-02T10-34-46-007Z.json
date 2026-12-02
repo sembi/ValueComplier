@@ -1,0 +1,179 @@
+{
+  "checkedAt": "2026-12-02T10:34:46.007Z",
+  "candidates": [
+    "gpt-6.2-sol",
+    "gpt-6.2-astra",
+    "gpt-6.1-sol",
+    "gpt-6.1-terra",
+    "gpt-6-sol",
+    "gpt-5.5",
+    "gpt-5.4",
+    "gpt-5.2",
+    "gpt-4.1"
+  ],
+  "selected": "gpt-6.2-sol",
+  "results": [
+    {
+      "model": "gpt-6.2-sol",
+      "servedModel": "gpt-6.2-sol",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 991,
+        "output": 73,
+        "reasoning": 0,
+        "total": 1064
+      },
+      "ms": 4686
+    },
+    {
+      "model": "gpt-6.2-astra",
+      "servedModel": "gpt-6.2-astra",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 991,
+        "output": 73,
+        "reasoning": 0,
+        "total": 1064
+      },
+      "ms": 4357
+    },
+    {
+      "model": "gpt-6.1-sol",
+      "servedModel": "gpt-6.1-sol",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 991,
+        "output": 73,
+        "reasoning": 0,
+        "total": 1064
+      },
+      "ms": 3711
+    },
+    {
+      "model": "gpt-6.1-terra",
+      "servedModel": "gpt-6.1-terra",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 991,
+        "output": 73,
+        "reasoning": 0,
+        "total": 1064
+      },
+      "ms": 4321
+    },
+    {
+      "model": "gpt-6-sol",
+      "servedModel": "gpt-6-sol",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 991,
+        "output": 73,
+        "reasoning": 0,
+        "total": 1064
+      },
+      "ms": 2906
+    },
+    {
+      "model": "gpt-5.5",
+      "servedModel": "gpt-5.5-2026-04-23",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 1001,
+        "output": 83,
+        "reasoning": 0,
+        "total": 1084
+      },
+      "ms": 2706
+    },
+    {
+      "model": "gpt-5.4",
+      "servedModel": "gpt-5.4-2026-03-05",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 1001,
+        "output": 83,
+        "reasoning": 0,
+        "total": 1084
+      },
+      "ms": 2447
+    },
+    {
+      "model": "gpt-5.2",
+      "servedModel": "gpt-5.2-2025-12-11",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 1001,
+        "output": 83,
+        "reasoning": 0,
+        "total": 1084
+      },
+      "ms": 2223
+    },
+    {
+      "model": "gpt-4.1",
+      "servedModel": "gpt-4.1-2025-04-14",
+      "ok": true,
+      "toolCalls": [
+        "read_repository_file",
+        "submit_answer"
+      ],
+      "answer": "{\"constant\":\"SMART_CLOSE_INACTIVITY_HOURS\",\"value\":24,\"path\":\"src/config.ts\",\"line\":12}",
+      "expectedLine": 12,
+      "usage": {
+        "input": 985,
+        "output": 77,
+        "reasoning": 0,
+        "total": 1062
+      },
+      "ms": 1952
+    }
+  ]
+}

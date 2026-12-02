@@ -14,6 +14,10 @@ Full brief: `docs/BUILD_PLAN.md`. Stripe ground truth: `docs/STRIPE_FINDINGS.md`
   - Never label a revision correct/incorrect in exposed files; never write the pricing promise or its interpretation into a demo repo.
   - Runner: apps may expose optional `events()` (domain facts with actor attribution); keep runner changes additive.
 - **Runtime LLM**: read-only allowlisted tools only (list/search/read/diff). No shell, FS paths, network, or generated-code execution. Source text is untrusted data.
+  - Connector = simulated GitHub MCP (`lib/repository/connector.ts`): reads only `source-bundle.generated.json` (built from the manifest); session-scoped to allowed repos; never the filesystem.
+  - One generic agent (`lib/agent/`): product-agnostic prompts (tested), Zod-validated submit tools, mechanical citation validation, explicit budgets. No canned/fallback output: provider errors fail the run.
+  - Never put known findings, benchmark answers or product-specific hints into prompts. Private eval criteria live in `evals/` (never served by the connector); raw run evidence in `evidence/investigations/`.
+  - Generated scenarios: actions validated by the app's own schema and executed by the runner; model-proposed assertions stay separate and unapproved.
 - **Secrets**: never in Git, prompts, logs, or `NEXT_PUBLIC_*`. Same generic agent for every product — no per-product prewritten answers.
 - Explain each phase in plain language before implementing; run `npm run typecheck && npm test && npm run build` after meaningful changes; report what actually ran/passed/failed. Ask before deploys, paid resources, destructive actions.
 
@@ -26,6 +30,16 @@ NODE_USE_ENV_PROXY=1 STRIPE_SECRET_KEY=sk_test_proxy_injected npm run stripe:smo
 Financial verification of sample apps is a separate, slow suite (~1 min Stripe aggregation): `npm run sandbox:reportflow`, `npm run sandbox:resolveai`.
 `npm test` stays fast and offline (benchmarks run locally through the real runner).
 
+## Running the runtime agent (real OpenAI; key injected by the proxy for `api.openai.com`)
+```
+export NODE_USE_ENV_PROXY=1 OPENAI_API_KEY=proxy-injected
+npm run llm:model-check                 # availability + tool-calling check per candidate model
+npm run vc -- investigate --repo reportflow --ref v1.0.0 --promise "$1 per successfully generated report."
+npm run vc -- compare --repo resolveai --base v1.1.0 --head v1.2.0 --promise "..." --policy "..."
+npm run vc -- scenario --evidence evidence/investigations/<inv_*.json> --finding 2
+npm run eval:investigations             # private evaluation, 3 runs/product + 2 runs/comparison
+```
+
 ## Phase checklist
 - [x] P0 Scaffold (Next 16, TS 5, Vitest, Zod, Stripe SDK 23)
 - [x] P1 Stripe smoke: $1 meter, distinct/duplicate/zero, preview → `evidence/stripe/smoke-*`
@@ -37,9 +51,12 @@ Financial verification of sample apps is a separate, slow suite (~1 min Stripe a
 - [x] P2 Source manifest + parity/diff/leak tests (connector groundwork)
 - [x] P2B ResolveAI (v1.0.0/v1.1.0/v1.2.0 Smart Close, billing unchanged v1.1→v1.2), 4 policies, paired regression → `docs/RESOLVEAI.md`
 - [x] P2B ResolveAI → Stripe $2 meter (8 cases settled; $12 vs $6; Smart Close $0 → $2) → `evidence/stripe/resolveai-*`
-- [ ] P2C CreditStack allowance/retry app ($20 + 100 included + $0.20)
-- [ ] P3 Read-only repo tools on top of the manifest (list/search/read/diff, traversal tests)
-- [ ] P3 LLM investigation, interpretations, human decisions, scenario compile, evaluator
+- [x] P3 Simulated GitHub MCP connector (4 read-only tools, bundle, traversal/scope tests, prod-build route)
+- [x] P3 Runtime LLM (OpenAI, model check), generic investigation + revision comparison, citation validation
+- [x] P3 Private investigation eval (3 runs/product, 3 comparison cases incl. neutral ReportFlow v1.2.1) → `docs/AI_INVESTIGATION.md`
+- [x] P4-PoC AI-generated scenario executed through the runner (`npm run vc -- scenario`)
+- [ ] P2C CreditStack allowance/retry app ($20 + 100 included + $0.20) — deferred until investigation review
+- [ ] P3 Human decisions, scenario compile, independent evaluator for AI-proposed scenarios
 - [ ] P3 Runner → Stripe adapter → status → reconciliation; API routes; signed run receipts
 - [ ] P4 Workspace UI (5 stages), Vercel deploy (ask first), challenge mode / held-out revision
 - [ ] P5 Rehearsal, recorded backup evidence, limitations doc
