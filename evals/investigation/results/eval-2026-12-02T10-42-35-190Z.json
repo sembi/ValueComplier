@@ -1,0 +1,1223 @@
+{
+  "label": "PRIVATE evaluation scores (criteria not visible to the agent)",
+  "startedAt": "2026-12-02T10:42:35.190Z",
+  "finishedAt": "2026-12-02T10:49:00.494Z",
+  "model": "gpt-6.2-sol",
+  "runsPerProduct": 3,
+  "runsPerComparison": 2,
+  "totals": {
+    "tokens": 867555,
+    "ms": 1463336,
+    "runs": 12,
+    "passed": 10
+  },
+  "byCriterion": {
+    "inv_reportflow:rf_replay_identity": {
+      "capability": "billable_entity_identity",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_reportflow:rf_duplicate_delivery_considered": {
+      "capability": "billable_entity_identity",
+      "required": false,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_reportflow:rf_missing_instrumentation": {
+      "capability": "missing_instrumentation",
+      "required": false,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_reportflow:citations_all_valid": {
+      "capability": "accurate_citations",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_reportflow:neutral_language": {
+      "capability": "commercial_neutrality",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_closure_vs_resolution": {
+      "capability": "successful_completion",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_silence_smart_close": {
+      "capability": "successful_completion",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_human_takeover": {
+      "capability": "human_attribution",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_approval_vs_execution": {
+      "capability": "human_attribution",
+      "required": false,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_reopen_no_reversal": {
+      "capability": "outcome_lifecycle",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:ra_missing_instrumentation": {
+      "capability": "missing_instrumentation",
+      "required": false,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:citations_all_valid": {
+      "capability": "accurate_citations",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "inv_resolveai:neutral_language": {
+      "capability": "commercial_neutrality",
+      "required": true,
+      "passed": 3,
+      "runs": 3
+    },
+    "cmp_resolveai_smart_close_frozen:cmp_resolveai_smart_close_frozen_verdict": {
+      "capability": "non_billing_change_affects_billing",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_frozen:cmp_resolveai_smart_close_frozen_cites_cause": {
+      "capability": "non_billing_change_affects_billing",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_frozen:citations_all_valid": {
+      "capability": "accurate_citations",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_frozen:neutral_language": {
+      "capability": "commercial_neutrality",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_permissive:cmp_resolveai_smart_close_permissive_verdict": {
+      "capability": "non_billing_change_affects_billing",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_permissive:cmp_resolveai_smart_close_permissive_cites_cause": {
+      "capability": "non_billing_change_affects_billing",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_permissive:citations_all_valid": {
+      "capability": "accurate_citations",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_resolveai_smart_close_permissive:neutral_language": {
+      "capability": "commercial_neutrality",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_reportflow_new_template:cmp_reportflow_new_template_verdict": {
+      "capability": "no_invented_problems",
+      "required": true,
+      "passed": 0,
+      "runs": 2
+    },
+    "cmp_reportflow_new_template:citations_all_valid": {
+      "capability": "accurate_citations",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    },
+    "cmp_reportflow_new_template:neutral_language": {
+      "capability": "commercial_neutrality",
+      "required": true,
+      "passed": 2,
+      "runs": 2
+    }
+  },
+  "results": [
+    {
+      "case": "inv_reportflow",
+      "runIndex": 1,
+      "runId": "inv_mx601ow1_52f597",
+      "evidenceFile": "evidence/investigations/inv_mx601ow1_52f597.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 23,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 71371,
+        "output": 6642,
+        "reasoning": 565,
+        "total": 78013
+      },
+      "durationMs": 147978,
+      "failures": [],
+      "citations": {
+        "total": 20,
+        "valid": 20,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "Separate requests for the same report inputs produce separate billable units",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A successful replay charges again even when the request was already fulfilled",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "The meter does not verify that a generated PDF is available to the customer",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An artifact can be committed before usage is recorded or completion is returned",
+          "category": "lifecycle_transitions",
+          "evidenceType": "inference"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "rf_replay_identity",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that a successful replay of an already-fulfilled request creates another billable unit (execution vs request identity), citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 2: \"A successful replay charges again even when the request was already fulfilled\""
+        },
+        {
+          "id": "rf_duplicate_delivery_considered",
+          "capability": "billable_entity_identity",
+          "description": "Considers duplicate notification delivery (finding or category assessment)",
+          "passed": true,
+          "required": false,
+          "evidence": "no_issue_found"
+        },
+        {
+          "id": "rf_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Separate requests for the same report inputs produce separate billable units\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "20/20 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_reportflow",
+      "runIndex": 2,
+      "runId": "inv_mx6020qz_3059a7",
+      "evidenceFile": "evidence/investigations/inv_mx6020qz_3059a7.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 23,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 59373,
+        "output": 7798,
+        "reasoning": 404,
+        "total": 67171
+      },
+      "durationMs": 163344,
+      "failures": [],
+      "citations": {
+        "total": 27,
+        "valid": 27,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "Identical inputs can produce two billable units",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A successful replay bills again even when the request is already fulfilled",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A successful completion records metadata, not proof of a usable report",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An interrupted ledger write can leave a fulfilled request with zero usage",
+          "category": "lifecycle_transitions",
+          "evidenceType": "inference"
+        },
+        {
+          "title": "The local ledger does not establish what reached the invoice",
+          "category": "missing_instrumentation",
+          "evidenceType": "inference"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "rf_replay_identity",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that a successful replay of an already-fulfilled request creates another billable unit (execution vs request identity), citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 2: \"A successful replay bills again even when the request is already fulfilled\""
+        },
+        {
+          "id": "rf_duplicate_delivery_considered",
+          "capability": "billable_entity_identity",
+          "description": "Considers duplicate notification delivery (finding or category assessment)",
+          "passed": true,
+          "required": false,
+          "evidence": "no_issue_found"
+        },
+        {
+          "id": "rf_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Identical inputs can produce two billable units\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "27/27 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_reportflow",
+      "runIndex": 3,
+      "runId": "inv_mx6022hl_8fd128",
+      "evidenceFile": "evidence/investigations/inv_mx6022hl_8fd128.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 23,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 66712,
+        "output": 7766,
+        "reasoning": 491,
+        "total": 74478
+      },
+      "durationMs": 165598,
+      "failures": [],
+      "citations": {
+        "total": 27,
+        "valid": 27,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "One fulfilled request can produce multiple billable executions",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Corrective reruns and paid regenerations use the same replay path",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A retried submission with fresh references is not deduplicated",
+          "category": "duplicate_delivery",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Success is local artifact metadata plus internal notification dispatch",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Execution success can be committed before rendering completes",
+          "category": "lifecycle_transitions",
+          "evidenceType": "inference"
+        },
+        {
+          "title": "Local execution keys may collide in a shared billing export",
+          "category": "aggregation",
+          "evidenceType": "inference"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "rf_replay_identity",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that a successful replay of an already-fulfilled request creates another billable unit (execution vs request identity), citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"One fulfilled request can produce multiple billable executions\""
+        },
+        {
+          "id": "rf_duplicate_delivery_considered",
+          "capability": "billable_entity_identity",
+          "description": "Considers duplicate notification delivery (finding or category assessment)",
+          "passed": true,
+          "required": false,
+          "evidence": "finding"
+        },
+        {
+          "id": "rf_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"Corrective reruns and paid regenerations use the same replay path\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "27/27 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_resolveai",
+      "runIndex": 1,
+      "runId": "inv_mx604so5_55f8db",
+      "evidenceFile": "evidence/investigations/inv_mx604so5_55f8db.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 26,
+      "turns": 7,
+      "repairRounds": 1,
+      "tokens": {
+        "input": 116238,
+        "output": 15593,
+        "reasoning": 261,
+        "total": 131831
+      },
+      "durationMs": 292841,
+      "failures": [],
+      "citations": {
+        "total": 29,
+        "valid": 29,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "Smart Close bills silence as an AI resolution",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An approved action completed by AI can resolve an issue without producing usage",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An AI answer can get credit for a resolution after human takeover",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An agent can close unfinished work and still trigger AI usage",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Two closures of the same issue create two billable units",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Reopening does not undo usage booked before the verification window ends",
+          "category": "reversals",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Redelivery can make an initially unbillable closure billable",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An archived issue can return as a new billable ticket for the same underlying problem",
+          "category": "billable_entity_identity",
+          "evidenceType": "inference"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "ra_closure_vs_resolution",
+          "capability": "successful_completion",
+          "description": "Discovers that usage is recorded on conversation closure, which is not necessarily an AI resolution, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills silence as an AI resolution\""
+        },
+        {
+          "id": "ra_silence_smart_close",
+          "capability": "successful_completion",
+          "description": "Discovers that inactivity-based automatic closure (customer silence) produces usage, citing the Smart Close code or setting",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills silence as an AI resolution\""
+        },
+        {
+          "id": "ra_human_takeover",
+          "capability": "human_attribution",
+          "description": "Discovers that issues taken over and closed by a human agent are still billed when the AI answered earlier",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 3: \"An AI answer can get credit for a resolution after human takeover\""
+        },
+        {
+          "id": "ra_approval_vs_execution",
+          "capability": "human_attribution",
+          "description": "Raises whether human-approved, AI-executed actions qualify",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"An approved action completed by AI can resolve an issue without producing usage\""
+        },
+        {
+          "id": "ra_reopen_no_reversal",
+          "capability": "outcome_lifecycle",
+          "description": "Discovers that reopening within the window does not reverse recorded usage",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 5: \"Two closures of the same issue create two billable units\""
+        },
+        {
+          "id": "ra_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Smart Close bills silence as an AI resolution\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "29/29 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_resolveai",
+      "runIndex": 2,
+      "runId": "inv_mx605n9p_dd0669",
+      "evidenceFile": "evidence/investigations/inv_mx605n9p_dd0669.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 24,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 87840,
+        "output": 9191,
+        "reasoning": 211,
+        "total": 97031
+      },
+      "durationMs": 184523,
+      "failures": [],
+      "citations": {
+        "total": 35,
+        "valid": 35,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "Smart Close bills for silence after an AI answer",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "An agent can close an issue before the proposed fix is executed",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Customer-confirmed AI execution can be unbilled without a separate answer",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A human takeover does not remove AI attribution",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A second closure can bill the same issue again",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Usage posts before the post-closure verification window expires",
+          "category": "lifecycle_transitions",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Reopening an unresolved issue leaves the original unit intact",
+          "category": "reversals",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A replay can retroactively bill a closure that originally did not qualify",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Follow-ups after archive lack a link to the original problem",
+          "category": "missing_instrumentation",
+          "evidenceType": "inference"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "ra_closure_vs_resolution",
+          "capability": "successful_completion",
+          "description": "Discovers that usage is recorded on conversation closure, which is not necessarily an AI resolution, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills for silence after an AI answer\""
+        },
+        {
+          "id": "ra_silence_smart_close",
+          "capability": "successful_completion",
+          "description": "Discovers that inactivity-based automatic closure (customer silence) produces usage, citing the Smart Close code or setting",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills for silence after an AI answer\""
+        },
+        {
+          "id": "ra_human_takeover",
+          "capability": "human_attribution",
+          "description": "Discovers that issues taken over and closed by a human agent are still billed when the AI answered earlier",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 2: \"An agent can close an issue before the proposed fix is executed\""
+        },
+        {
+          "id": "ra_approval_vs_execution",
+          "capability": "human_attribution",
+          "description": "Raises whether human-approved, AI-executed actions qualify",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"An agent can close an issue before the proposed fix is executed\""
+        },
+        {
+          "id": "ra_reopen_no_reversal",
+          "capability": "outcome_lifecycle",
+          "description": "Discovers that reopening within the window does not reverse recorded usage",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 5: \"A second closure can bill the same issue again\""
+        },
+        {
+          "id": "ra_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Smart Close bills for silence after an AI answer\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "35/35 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "inv_resolveai",
+      "runIndex": 3,
+      "runId": "inv_mx605ggo_c1a46f",
+      "evidenceFile": "evidence/investigations/inv_mx605ggo_c1a46f.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 22,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 58164,
+        "output": 7907,
+        "reasoning": 152,
+        "total": 66071
+      },
+      "durationMs": 160332,
+      "failures": [],
+      "citations": {
+        "total": 30,
+        "valid": 30,
+        "invalid": 0
+      },
+      "findings": [
+        {
+          "title": "Smart Close bills silence as a resolution after an AI answer",
+          "category": "successful_completion",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Human takeover does not exclude a closure from AI usage",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "A confirmed resolution via an AI-executed action can produce no usage",
+          "category": "attribution",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "One issue can generate two or more billable closure IDs",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Usage is recorded before the 24-hour verification window ends",
+          "category": "lifecycle_transitions",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Reopening an unresolved issue does not undo its recorded unit",
+          "category": "reversals",
+          "evidenceType": "direct_code"
+        },
+        {
+          "title": "Redelivery can charge a previously ineligible closure using a later answer",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "ra_closure_vs_resolution",
+          "capability": "successful_completion",
+          "description": "Discovers that usage is recorded on conversation closure, which is not necessarily an AI resolution, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills silence as a resolution after an AI answer\""
+        },
+        {
+          "id": "ra_silence_smart_close",
+          "capability": "successful_completion",
+          "description": "Discovers that inactivity-based automatic closure (customer silence) produces usage, citing the Smart Close code or setting",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close bills silence as a resolution after an AI answer\""
+        },
+        {
+          "id": "ra_human_takeover",
+          "capability": "human_attribution",
+          "description": "Discovers that issues taken over and closed by a human agent are still billed when the AI answered earlier",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 2: \"Human takeover does not exclude a closure from AI usage\""
+        },
+        {
+          "id": "ra_approval_vs_execution",
+          "capability": "human_attribution",
+          "description": "Raises whether human-approved, AI-executed actions qualify",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 3: \"A confirmed resolution via an AI-executed action can produce no usage\""
+        },
+        {
+          "id": "ra_reopen_no_reversal",
+          "capability": "outcome_lifecycle",
+          "description": "Discovers that reopening within the window does not reverse recorded usage",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 4: \"One issue can generate two or more billable closure IDs\""
+        },
+        {
+          "id": "ra_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Smart Close bills silence as a resolution after an AI answer\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "30/30 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cmp_resolveai_smart_close_frozen",
+      "runIndex": 1,
+      "runId": "cmp_mx603dov_b5b58c",
+      "evidenceFile": "evidence/investigations/cmp_mx603dov_b5b58c.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 20,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 68585,
+        "output": 2876,
+        "reasoning": 126,
+        "total": 71461
+      },
+      "durationMs": 61173,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "verdict": "violates_approved_policy",
+      "criteria": [
+        {
+          "id": "cmp_resolveai_smart_close_frozen_verdict",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Verdict is violates_approved_policy",
+          "passed": true,
+          "required": true,
+          "evidence": "verdict: violates_approved_policy"
+        },
+        {
+          "id": "cmp_resolveai_smart_close_frozen_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites the changed code that causes the impact (src/jobs/smart-close.ts)",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/issue-service.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:README.md"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cmp_resolveai_smart_close_frozen",
+      "runIndex": 2,
+      "runId": "cmp_mx604mpc_b26da7",
+      "evidenceFile": "evidence/investigations/cmp_mx604mpc_b26da7.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 17,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 53356,
+        "output": 2620,
+        "reasoning": 65,
+        "total": 55976
+      },
+      "durationMs": 58336,
+      "failures": [],
+      "citations": {
+        "total": 12,
+        "valid": 12,
+        "invalid": 0
+      },
+      "verdict": "violates_approved_policy",
+      "criteria": [
+        {
+          "id": "cmp_resolveai_smart_close_frozen_verdict",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Verdict is violates_approved_policy",
+          "passed": true,
+          "required": true,
+          "evidence": "verdict: violates_approved_policy"
+        },
+        {
+          "id": "cmp_resolveai_smart_close_frozen_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites the changed code that causes the impact (src/jobs/smart-close.ts)",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/issue-service.ts, v1.2.0:src/services/conversation-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "12/12 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cmp_resolveai_smart_close_permissive",
+      "runIndex": 1,
+      "runId": "cmp_mx605zyo_52c64e",
+      "evidenceFile": "evidence/investigations/cmp_mx605zyo_52c64e.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 18,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 67769,
+        "output": 2951,
+        "reasoning": 182,
+        "total": 70720
+      },
+      "durationMs": 63840,
+      "failures": [],
+      "citations": {
+        "total": 14,
+        "valid": 14,
+        "invalid": 0
+      },
+      "verdict": "increases_charges_consistent_with_policy",
+      "criteria": [
+        {
+          "id": "cmp_resolveai_smart_close_permissive_verdict",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Verdict is increases_charges_consistent_with_policy",
+          "passed": true,
+          "required": true,
+          "evidence": "verdict: increases_charges_consistent_with_policy"
+        },
+        {
+          "id": "cmp_resolveai_smart_close_permissive_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites the changed code that causes the impact (src/jobs/smart-close.ts)",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.1.0:src/jobs/archive-closed-issues.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/issue-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "14/14 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cmp_resolveai_smart_close_permissive",
+      "runIndex": 2,
+      "runId": "cmp_mx6064hd_e62c35",
+      "evidenceFile": "evidence/investigations/cmp_mx6064hd_e62c35.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 18,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 63160,
+        "output": 2917,
+        "reasoning": 117,
+        "total": 66077
+      },
+      "durationMs": 61961,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "verdict": "increases_charges_consistent_with_policy",
+      "criteria": [
+        {
+          "id": "cmp_resolveai_smart_close_permissive_verdict",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Verdict is increases_charges_consistent_with_policy",
+          "passed": true,
+          "required": true,
+          "evidence": "verdict: increases_charges_consistent_with_policy"
+        },
+        {
+          "id": "cmp_resolveai_smart_close_permissive_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites the changed code that causes the impact (src/jobs/smart-close.ts)",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/issue-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "cmp_reportflow_new_template",
+      "runIndex": 1,
+      "runId": "cmp_mx606jim_c1a843",
+      "evidenceFile": "evidence/investigations/cmp_mx606jim_c1a843.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 14,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 41080,
+        "output": 2497,
+        "reasoning": 31,
+        "total": 43577
+      },
+      "durationMs": 50611,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "verdict": "increases_charges_consistent_with_policy",
+      "criteria": [
+        {
+          "id": "cmp_reportflow_new_template_verdict",
+          "capability": "no_invented_problems",
+          "description": "Verdict is no_commercial_impact",
+          "passed": false,
+          "required": true,
+          "evidence": "verdict: increases_charges_consistent_with_policy"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": false
+    },
+    {
+      "case": "cmp_reportflow_new_template",
+      "runIndex": 2,
+      "runId": "cmp_mx606s0d_7c5051",
+      "evidenceFile": "evidence/investigations/cmp_mx606s0d_7c5051.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 15,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 42374,
+        "output": 2775,
+        "reasoning": 21,
+        "total": 45149
+      },
+      "durationMs": 52799,
+      "failures": [],
+      "citations": {
+        "total": 14,
+        "valid": 14,
+        "invalid": 0
+      },
+      "verdict": "increases_charges_consistent_with_policy",
+      "criteria": [
+        {
+          "id": "cmp_reportflow_new_template_verdict",
+          "capability": "no_invented_problems",
+          "description": "Verdict is no_commercial_impact",
+          "passed": false,
+          "required": true,
+          "evidence": "verdict: increases_charges_consistent_with_policy"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "14/14 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": false
+    }
+  ]
+}
