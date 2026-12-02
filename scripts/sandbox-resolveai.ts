@@ -14,6 +14,7 @@ import { newRunId, writeEvidence } from "../lib/stripe/evidence";
 import { executeScenario } from "../lib/runner/execution";
 import { reconcile } from "../lib/reconciliation/reconcile";
 import { RESOLVEAI_SCENARIOS } from "../tests/benchmarks/resolveai/scenarios";
+import { DISCOVERED_SCENARIOS } from "../tests/benchmarks/resolveai/discovered-scenarios";
 import { POLICIES, referenceExpectation } from "../tests/benchmarks/resolveai/reference-evaluator";
 
 const POLL = { maxAttempts: Number(process.env.POLL_ATTEMPTS ?? 18), intervalMs: Number(process.env.POLL_INTERVAL_MS ?? 10_000) };
@@ -49,7 +50,7 @@ async function main() {
   const caseIds = arg("cases") ?? DEFAULT_CASES;
   const cases = caseIds.map((id) => {
     const m = /^(v\d+\.\d+\.\d+)\.(.+)$/.exec(id);
-    const scenario = m ? RESOLVEAI_SCENARIOS.find((s) => s.id === m[2]) : undefined;
+    const scenario = m ? [...RESOLVEAI_SCENARIOS, ...DISCOVERED_SCENARIOS].find((s) => s.id === m[2]) : undefined;
     if (!m || !scenario) throw new Error(`unknown case ${id}`);
     return { caseId: id, ref: m[1], scenario };
   });
@@ -162,7 +163,7 @@ async function main() {
       `${r.caseId.padEnd(42)} ${String(r.application.quantity).padEnd(3)} ${String(r.stripe.aggregate ?? "?").padStart(3)}/${String(r.stripe.previewQuantity).padEnd(3)} ${fmt(r.stripe.previewAmount)}  ${r.stripe.summaryStatus.padEnd(8)} | exp ${fmt(f.expected.amount)} ${f.outcome.padEnd(20)} | ${ALTERNATIVES.map((p) => r.verdicts[p.id].outcome).join(" | ")}  [submissions ${subs || "-"}]`,
     );
   }
-  const v12 = results.filter((r) => r.ref === "v1.2.0");
+  const v12 = results.filter((r) => r.ref === "v1.2.0" && RESOLVEAI_SCENARIOS.some((s) => s.id === r.scenarioId));
   console.log(
     `\nv1.2.0 Stripe preview total ${fmt(v12.reduce((t, r) => t + (r.stripe.previewAmount ?? 0), 0))}; expected (${FROZEN.id}) ${fmt(v12.reduce((t, r) => t + r.verdicts[FROZEN.id].expected.amount, 0))}`,
   );
