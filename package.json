@@ -20,7 +20,10 @@
     "sandbox:resolveai": "tsx scripts/sandbox-resolveai.ts",
     "llm:model-check": "tsx scripts/llm-model-check.ts",
     "vc": "tsx scripts/vc.ts",
-    "eval:investigations": "tsx scripts/eval-investigations.ts"
+    "eval:investigations": "tsx scripts/eval-investigations.ts",
+    "analyze:investigations": "tsx scripts/analyze-investigation-evidence.ts",
+    "eval:targeted": "tsx scripts/eval-targeted.ts",
+    "sandbox:creditstack": "tsx scripts/sandbox-creditstack.ts"
   },
   "dependencies": {
     "next": "16.4.6",

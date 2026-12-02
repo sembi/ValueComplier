@@ -54,6 +54,21 @@
         "src/domain/report-request.ts",
         "src/services/report-renderer.ts"
       ]
+    },
+    {
+      "ref": "v1.2.2",
+      "commit": "b3c0d6f",
+      "parent": "v1.2.1",
+      "author": "reportflow-platform",
+      "date": "2026-11-30T15:44:12Z",
+      "message": "Move checksum helper into platform module; update code map",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "README.md",
+        "package.json",
+        "src/platform/checksum.ts",
+        "src/services/report-renderer.ts"
+      ]
     }
   ]
 }

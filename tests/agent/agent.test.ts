@@ -6,7 +6,7 @@ import { describe, expect, it } from "vitest";
 import { createRepositoryConnector } from "@/lib/repository/connector";
 import { validateCitation } from "@/lib/agent/citations";
 import { runAgentLoop, type AgentBudgets } from "@/lib/agent/loop";
-import { INVESTIGATION_SYSTEM_PROMPT, COMPARISON_SYSTEM_PROMPT, SCENARIO_SYSTEM_PROMPT, investigationUserMessage } from "@/lib/agent/prompts";
+import { INVESTIGATION_SYSTEM_PROMPT, COMPARISON_SYSTEM_PROMPT, COMPARISON_V2_SYSTEM_PROMPT, SCENARIO_SYSTEM_PROMPT, investigationUserMessage } from "@/lib/agent/prompts";
 import { Investigation } from "@/lib/agent/schemas";
 import type { LLMProvider, LLMTurnInput, LLMTurnResult } from "@/lib/agent/llm/provider";
 import { getRuntimeProvider } from "@/lib/agent/llm";
@@ -40,7 +40,7 @@ describe("structured output schema", () => {
 });
 
 describe("prompts are product-agnostic", () => {
-  for (const [name, p] of Object.entries({ INVESTIGATION_SYSTEM_PROMPT, COMPARISON_SYSTEM_PROMPT, SCENARIO_SYSTEM_PROMPT }))
+  for (const [name, p] of Object.entries({ INVESTIGATION_SYSTEM_PROMPT, COMPARISON_SYSTEM_PROMPT, COMPARISON_V2_SYSTEM_PROMPT, SCENARIO_SYSTEM_PROMPT }))
     it(name, () => {
       for (const term of [/reportflow/i, /resolveai/i, /creditstack/i, /smart.?close/i, /take.?over/i, /reopen/i, /\$\d/, /per request/i, /v1\.\d/, /benchmark/i, /expected/i])
         expect(p).not.toMatch(term);
@@ -71,7 +71,7 @@ function scripted(turns: Array<(input: LLMTurnInput) => Partial<LLMTurnResult>>)
         model: "none",
         async send(input) {
           const f = turns[Math.min(i++, turns.length - 1)];
-          return { responseId: `r${i}`, model: "none", text: "", toolCalls: [], usage: { inputTokens: 10, outputTokens: 10, reasoningTokens: 0, totalTokens: 20 }, status: "completed", ...f(input) };
+          return { responseId: `r${i}`, model: "none", text: "", toolCalls: [], usage: { inputTokens: 10, outputTokens: 10, reasoningTokens: 0, totalTokens: 20, cachedInputTokens: 0 }, status: "completed", ...f(input) };
         },
       };
     },

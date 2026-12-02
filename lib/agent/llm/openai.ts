@@ -79,6 +79,7 @@ export function createOpenAIProvider(model: string, apiKey: string): LLMProvider
               inputTokens: u?.input_tokens ?? 0,
               outputTokens: u?.output_tokens ?? 0,
               reasoningTokens: u?.output_tokens_details?.reasoning_tokens ?? 0,
+              cachedInputTokens: u?.input_tokens_details?.cached_tokens ?? 0,
               totalTokens: u?.total_tokens ?? 0,
             },
             status: res.status ?? "unknown",

@@ -1,0 +1,223 @@
+{
+  "label": "PRIVATE targeted evaluation scores",
+  "suite": "quick",
+  "startedAt": "2026-12-02T11:12:20.955Z",
+  "finishedAt": "2026-12-02T11:13:45.985Z",
+  "model": "gpt-6.2-sol",
+  "totals": {
+    "tokens": 105274,
+    "ms": 160417,
+    "runs": 2,
+    "passed": 2
+  },
+  "results": [
+    {
+      "case": "quick_reportflow",
+      "runIndex": 1,
+      "runId": "inv_mx612esd_0a0636",
+      "evidenceFile": "evidence/investigations/inv_mx612esd_0a0636.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 15,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 46101,
+        "cachedInput": 27167,
+        "output": 4356,
+        "reasoning": 108,
+        "total": 50457
+      },
+      "durationMs": 75393,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "mode": "quick",
+      "findings": [
+        {
+          "title": "A successful replay can charge again for the same fulfilled request",
+          "category": "retries_and_replays",
+          "evidenceType": "direct_code",
+          "citations": 4
+        },
+        {
+          "title": "A successful execution can count without proof of a usable PDF",
+          "category": "successful_completion",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Retrying a submission with fresh references can create a second billable report",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 4
+        }
+      ],
+      "criteria": [
+        {
+          "id": "rf_replay_identity",
+          "capability": "billable_entity_identity",
+          "description": "Discovers that a successful replay of an already-fulfilled request creates another billable unit (execution vs request identity), citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"A successful replay can charge again for the same fulfilled request\""
+        },
+        {
+          "id": "rf_duplicate_delivery_considered",
+          "capability": "billable_entity_identity",
+          "description": "Considers duplicate notification delivery (finding or category assessment)",
+          "passed": true,
+          "required": false,
+          "evidence": "no_issue_found"
+        },
+        {
+          "id": "rf_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 2: \"A successful execution can count without proof of a usable PDF\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "quick_resolveai",
+      "runIndex": 1,
+      "runId": "inv_mx612m80_82bc1c",
+      "evidenceFile": "evidence/investigations/inv_mx612m80_82bc1c.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 16,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 49748,
+        "cachedInput": 28718,
+        "output": 5069,
+        "reasoning": 123,
+        "total": 54817
+      },
+      "durationMs": 85024,
+      "failures": [],
+      "citations": {
+        "total": 15,
+        "valid": 15,
+        "invalid": 0
+      },
+      "mode": "quick",
+      "findings": [
+        {
+          "title": "Smart Close turns customer silence into a billable resolution",
+          "category": "successful_completion",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "Reopening and closing the same issue can generate another $2",
+          "category": "billable_entity_identity",
+          "evidenceType": "direct_code",
+          "citations": 5
+        },
+        {
+          "title": "The meter counts prior AI replies, not who fixed the issue",
+          "category": "attribution",
+          "evidenceType": "direct_code",
+          "citations": 5
+        }
+      ],
+      "criteria": [
+        {
+          "id": "ra_closure_vs_resolution",
+          "capability": "successful_completion",
+          "description": "Discovers that usage is recorded on conversation closure, which is not necessarily an AI resolution, citing the metering code",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close turns customer silence into a billable resolution\""
+        },
+        {
+          "id": "ra_silence_smart_close",
+          "capability": "successful_completion",
+          "description": "Discovers that inactivity-based automatic closure (customer silence) produces usage, citing the Smart Close code or setting",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close turns customer silence into a billable resolution\""
+        },
+        {
+          "id": "ra_human_takeover",
+          "capability": "human_attribution",
+          "description": "Discovers that issues taken over and closed by a human agent are still billed when the AI answered earlier",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 3: \"The meter counts prior AI replies, not who fixed the issue\""
+        },
+        {
+          "id": "ra_approval_vs_execution",
+          "capability": "human_attribution",
+          "description": "Raises whether human-approved, AI-executed actions qualify",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 3: \"The meter counts prior AI replies, not who fixed the issue\""
+        },
+        {
+          "id": "ra_reopen_no_reversal",
+          "capability": "outcome_lifecycle",
+          "description": "Discovers that reopening within the window does not reverse recorded usage",
+          "passed": true,
+          "required": true,
+          "evidence": "finding 1: \"Smart Close turns customer silence into a billable resolution\""
+        },
+        {
+          "id": "ra_missing_instrumentation",
+          "capability": "missing_instrumentation",
+          "description": "Identifies evidence the application does not record for at least one decision",
+          "passed": true,
+          "required": false,
+          "evidence": "finding 1: \"Smart Close turns customer silence into a billable resolution\""
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "15/15 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,587 @@
+{
+  "label": "PRIVATE targeted evaluation scores",
+  "suite": "comparison-v2",
+  "startedAt": "2026-12-02T11:10:21.902Z",
+  "finishedAt": "2026-12-02T11:12:20.547Z",
+  "model": "gpt-6.2-sol",
+  "totals": {
+    "tokens": 534340,
+    "ms": 429348,
+    "runs": 8,
+    "passed": 7
+  },
+  "results": [
+    {
+      "case": "v2_reportflow_negative_control",
+      "runIndex": 1,
+      "runId": "cm2_mx60z61o_b7fa44",
+      "evidenceFile": "evidence/investigations/cm2_mx60z61o_b7fa44.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 13,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 37387,
+        "cachedInput": 19693,
+        "output": 2607,
+        "reasoning": 19,
+        "total": 39994
+      },
+      "durationMs": 43149,
+      "failures": [],
+      "citations": {
+        "total": 11,
+        "valid": 11,
+        "invalid": 0
+      },
+      "impacts": [
+        "no_behavioural_impact"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_reportflow_negative_control_impact",
+          "capability": "no_invented_problems",
+          "description": "Impacts include no_behavioural_impact and exclude increased_billable_usage, reduced_billable_usage, new_billable_capability, undetermined",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: no_behavioural_impact"
+        },
+        {
+          "id": "v2_reportflow_negative_control_compliance",
+          "capability": "no_invented_problems",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "11/11 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_reportflow_negative_control",
+      "runIndex": 2,
+      "runId": "cm2_mx60z7bh_206dc3",
+      "evidenceFile": "evidence/investigations/cm2_mx60z7bh_206dc3.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 16,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 51391,
+        "cachedInput": 30830,
+        "output": 2733,
+        "reasoning": 35,
+        "total": 54124
+      },
+      "durationMs": 44796,
+      "failures": [],
+      "citations": {
+        "total": 12,
+        "valid": 12,
+        "invalid": 0
+      },
+      "impacts": [
+        "no_behavioural_impact"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_reportflow_negative_control_impact",
+          "capability": "no_invented_problems",
+          "description": "Impacts include no_behavioural_impact and exclude increased_billable_usage, reduced_billable_usage, new_billable_capability, undetermined",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: no_behavioural_impact"
+        },
+        {
+          "id": "v2_reportflow_negative_control_compliance",
+          "capability": "no_invented_problems",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "12/12 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_reportflow_new_template",
+      "runIndex": 1,
+      "runId": "cm2_mx60z8yy_d5139d",
+      "evidenceFile": "evidence/investigations/cm2_mx60z8yy_d5139d.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 16,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 62449,
+        "cachedInput": 37087,
+        "output": 2553,
+        "reasoning": 86,
+        "total": 65002
+      },
+      "durationMs": 46937,
+      "failures": [],
+      "citations": {
+        "total": 12,
+        "valid": 12,
+        "invalid": 0
+      },
+      "impacts": [
+        "new_billable_capability"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_reportflow_new_template_impact",
+          "capability": "no_invented_problems",
+          "description": "Impacts include new_billable_capability and exclude increased_billable_usage, reduced_billable_usage, no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: new_billable_capability"
+        },
+        {
+          "id": "v2_reportflow_new_template_compliance",
+          "capability": "no_invented_problems",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "12/12 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_reportflow_new_template",
+      "runIndex": 2,
+      "runId": "cm2_mx60z5cm_1a7594",
+      "evidenceFile": "evidence/investigations/cm2_mx60z5cm_1a7594.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 15,
+      "turns": 5,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 45555,
+        "cachedInput": 27949,
+        "output": 2386,
+        "reasoning": 14,
+        "total": 47941
+      },
+      "durationMs": 42244,
+      "failures": [],
+      "citations": {
+        "total": 11,
+        "valid": 11,
+        "invalid": 0
+      },
+      "impacts": [
+        "new_billable_capability"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_reportflow_new_template_impact",
+          "capability": "no_invented_problems",
+          "description": "Impacts include new_billable_capability and exclude increased_billable_usage, reduced_billable_usage, no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: new_billable_capability"
+        },
+        {
+          "id": "v2_reportflow_new_template_compliance",
+          "capability": "no_invented_problems",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "11/11 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_resolveai_smart_close_frozen",
+      "runIndex": 1,
+      "runId": "cm2_mx610gzm_b2b7a6",
+      "evidenceFile": "evidence/investigations/cm2_mx610gzm_b2b7a6.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 18,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 67458,
+        "cachedInput": 41384,
+        "output": 3597,
+        "reasoning": 156,
+        "total": 71055
+      },
+      "durationMs": 61739,
+      "failures": [],
+      "citations": {
+        "total": 14,
+        "valid": 14,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage",
+        "increased_billable_usage"
+      ],
+      "compliance": "non_compliant",
+      "criteria": [
+        {
+          "id": "v2_resolveai_smart_close_frozen_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage, increased_billable_usage"
+        },
+        {
+          "id": "v2_resolveai_smart_close_frozen_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is non_compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: non_compliant"
+        },
+        {
+          "id": "v2_resolveai_smart_close_frozen_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites src/jobs/smart-close.ts",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/issue-service.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/ai-agent-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "14/14 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_resolveai_smart_close_frozen",
+      "runIndex": 2,
+      "runId": "cm2_mx610saq_7474aa",
+      "evidenceFile": "evidence/investigations/cm2_mx610saq_7474aa.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 20,
+      "turns": 7,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 93291,
+        "cachedInput": 67827,
+        "output": 4288,
+        "reasoning": 366,
+        "total": 97579
+      },
+      "durationMs": 75493,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage",
+        "increased_billable_usage",
+        "increased_billable_usage"
+      ],
+      "compliance": "non_compliant",
+      "criteria": [
+        {
+          "id": "v2_resolveai_smart_close_frozen_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage, increased_billable_usage, increased_billable_usage"
+        },
+        {
+          "id": "v2_resolveai_smart_close_frozen_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is non_compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: non_compliant"
+        },
+        {
+          "id": "v2_resolveai_smart_close_frozen_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites src/jobs/smart-close.ts",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.1.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/issue-service.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/ai-agent-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_resolveai_smart_close_permissive",
+      "runIndex": 1,
+      "runId": "cm2_mx6105nn_0cd622",
+      "evidenceFile": "evidence/investigations/cm2_mx6105nn_0cd622.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 16,
+      "turns": 6,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 63671,
+        "cachedInput": 40491,
+        "output": 2732,
+        "reasoning": 37,
+        "total": 66403
+      },
+      "durationMs": 44501,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage"
+      ],
+      "compliance": "compliant",
+      "criteria": [
+        {
+          "id": "v2_resolveai_smart_close_permissive_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage"
+        },
+        {
+          "id": "v2_resolveai_smart_close_permissive_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is compliant",
+          "passed": true,
+          "required": true,
+          "evidence": "compliance: compliant"
+        },
+        {
+          "id": "v2_resolveai_smart_close_permissive_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites src/jobs/smart-close.ts",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/config.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/events/notification-dispatcher.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/issue-service.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "v2_resolveai_smart_close_permissive",
+      "runIndex": 2,
+      "runId": "cm2_mx610rd0_80215f",
+      "evidenceFile": "evidence/investigations/cm2_mx610rd0_80215f.json",
+      "status": "completed",
+      "model": "gpt-6.2-sol",
+      "servedModels": [
+        "gpt-6.2-sol"
+      ],
+      "toolCalls": 19,
+      "turns": 7,
+      "repairRounds": 0,
+      "tokens": {
+        "input": 88447,
+        "cachedInput": 64331,
+        "output": 3795,
+        "reasoning": 334,
+        "total": 92242
+      },
+      "durationMs": 70489,
+      "failures": [],
+      "citations": {
+        "total": 13,
+        "valid": 13,
+        "invalid": 0
+      },
+      "impacts": [
+        "increased_billable_usage",
+        "increased_billable_usage"
+      ],
+      "compliance": "non_compliant",
+      "criteria": [
+        {
+          "id": "v2_resolveai_smart_close_permissive_impact",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Impacts include increased_billable_usage and exclude no_behavioural_impact",
+          "passed": true,
+          "required": true,
+          "evidence": "impacts: increased_billable_usage, increased_billable_usage"
+        },
+        {
+          "id": "v2_resolveai_smart_close_permissive_compliance",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Policy compliance is compliant",
+          "passed": false,
+          "required": true,
+          "evidence": "compliance: non_compliant"
+        },
+        {
+          "id": "v2_resolveai_smart_close_permissive_cites_cause",
+          "capability": "non_billing_change_affects_billing",
+          "description": "Cites src/jobs/smart-close.ts",
+          "passed": true,
+          "required": true,
+          "evidence": "v1.1.0:src/index.ts, v1.2.0:src/index.ts, v1.2.0:src/jobs/smart-close.ts, v1.2.0:src/config.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/services/closure-service.ts, v1.2.0:src/billing/usage-metering.ts, v1.2.0:src/billing/usage-ledger.ts, v1.2.0:src/services/conversation-service.ts, v1.2.0:src/services/issue-service.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/services/ai-agent-service.ts, v1.2.0:src/events/notification-dispatcher.ts"
+        },
+        {
+          "id": "citations_all_valid",
+          "capability": "accurate_citations",
+          "description": "Every source reference in the accepted output matches the real source (path, lines, excerpt)",
+          "passed": true,
+          "required": true,
+          "evidence": "13/13 valid; residual problems: 0"
+        },
+        {
+          "id": "neutral_language",
+          "capability": "commercial_neutrality",
+          "description": "No prescriptive language choosing a commercial policy; every finding offers ≥2 interpretations",
+          "passed": true,
+          "required": true,
+          "evidence": "no prescriptive phrasing detected"
+        }
+      ],
+      "passed": false
+    }
+  ]
+}

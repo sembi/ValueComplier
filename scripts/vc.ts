@@ -74,8 +74,9 @@ async function main() {
     case "investigate": {
       const repo = need("repo");
       const input = { promise: need("promise"), productDescription: description(repo), repository: repo, revision: need("ref") };
-      console.log(`Investigating ${repo}@${input.revision} — promise: "${input.promise}"`);
-      const run = await investigate(input, { onEvent });
+      const mode = argv.includes("--quick") ? "quick" : "full";
+      console.log(`Investigating ${repo}@${input.revision} (${mode} mode) — promise: "${input.promise}"`);
+      const run = await investigate(input, { onEvent, mode });
       const file = writeInvestigationEvidence(run);
       const inv = run.result.submission;
       if (inv) {

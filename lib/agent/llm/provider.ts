@@ -22,6 +22,8 @@ export interface LLMUsage {
   outputTokens: number;
   reasoningTokens: number;
   totalTokens: number;
+  /** Input tokens served from the provider's prompt cache (subset of inputTokens). */
+  cachedInputTokens: number;
 }
 
 export interface LLMTurnResult {

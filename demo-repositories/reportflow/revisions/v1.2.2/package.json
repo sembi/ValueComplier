@@ -1,0 +1,10 @@
+{
+  "name": "reportflow",
+  "version": "1.2.2",
+  "private": true,
+  "description": "Template-based business report generation service",
+  "main": "src/index.ts",
+  "dependencies": {
+    "zod": "^4.0.0"
+  }
+}

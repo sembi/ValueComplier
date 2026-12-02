@@ -94,3 +94,34 @@ export function toolParameters(schema: z.ZodType): Record<string, unknown> {
   delete s.$schema;
   return s;
 }
+
+// ---------- Revision comparison V2: commercial impact and policy compliance as separate axes ----------
+export const CommercialImpactKind = z.enum([
+  "no_behavioural_impact",
+  "increased_billable_usage",
+  "reduced_billable_usage",
+  "new_billable_capability",
+  "undetermined",
+]);
+export const PolicyCompliance = z.enum(["compliant", "non_compliant", "commercial_decision_required", "insufficient_evidence"]);
+
+export const RevisionComparisonV2 = z
+  .object({
+    changeSummary: z.string().min(1),
+    commercialImpacts: z
+      .array(z.object({ kind: CommercialImpactKind, description: z.string().min(1) }))
+      .min(1)
+      .describe("Every distinct commercial effect of the change; use no_behavioural_impact alone when nothing billable changes"),
+    policyCompliance: PolicyCompliance,
+    complianceRationale: z.string().min(1),
+    affectedBehaviours: z.array(
+      z.object({ customerActivity: z.string().min(1), baseCharge: z.string().min(1), headCharge: z.string().min(1), allowedByPolicy: z.enum(["yes", "no", "unclear"]) }),
+    ),
+    sourceReferences: z.array(SourceReference).min(1),
+    evidenceType: EvidenceType,
+    missingEvidence: z.array(z.string()),
+  })
+  .refine((v) => !v.commercialImpacts.some((i) => i.kind === "no_behavioural_impact") || v.commercialImpacts.length === 1, {
+    message: "no_behavioural_impact cannot be combined with other impacts",
+  });
+export type RevisionComparisonV2 = z.infer<typeof RevisionComparisonV2>;

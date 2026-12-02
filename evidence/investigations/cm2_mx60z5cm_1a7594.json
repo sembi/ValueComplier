@@ -1,0 +1,485 @@
+{
+  "kind": "comparison_v2",
+  "runId": "cm2_mx60z5cm_1a7594",
+  "startedAt": "2026-12-02T11:10:21.906Z",
+  "input": {
+    "promise": "$1 per successfully generated report.",
+    "approvedPolicy": "Bill $1 once per original customer report request that has at least one successful execution. Replays of the same request and duplicate completion notifications do not add charges. Independent requests are billed separately even with identical inputs.",
+    "productDescription": "Template-based business report generation service",
+    "repository": "reportflow",
+    "base": "v1.2.0",
+    "head": "v1.2.1"
+  },
+  "prompt": {
+    "investigation": "00dd898e0ecacaef",
+    "comparison": "96ad6bc0e8e41e9a",
+    "comparisonV2": "d08419fcc596e6e2",
+    "tools": "512abe28208b6066"
+  },
+  "result": {
+    "status": "completed",
+    "provider": "openai",
+    "model": "gpt-6.2-sol",
+    "servedModels": [
+      "gpt-6.2-sol"
+    ],
+    "residualProblems": [],
+    "failures": [],
+    "toolCalls": [
+      {
+        "turn": 1,
+        "name": "get_repository_diff",
+        "arguments": {
+          "repository": "reportflow",
+          "base": "v1.2.0",
+          "head": "v1.2.1"
+        },
+        "ok": true,
+        "summary": "v1.2.0..v1.2.1: modified CHANGELOG.md, modified README.md, modified package.json, modified src/api/actions.ts, modified src/domain/report-request.ts, modified src/services/report-renderer.ts",
+        "durationMs": 4
+      },
+      {
+        "turn": 2,
+        "name": "list_repository_files",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1"
+        },
+        "ok": true,
+        "summary": "26 files",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-metering.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-metering.ts lines 1-31 of 31",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-ledger.ts"
+        },
+        "ok": true,
+        "summary": "src/billing/usage-ledger.ts lines 1-54 of 54",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/execution-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/execution-service.ts lines 1-109 of 109",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-request-service.ts"
+        },
+        "ok": true,
+        "summary": "src/services/report-request-service.ts lines 1-43 of 43",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/index.ts"
+        },
+        "ok": true,
+        "summary": "src/index.ts lines 1-51 of 51",
+        "durationMs": 0
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-renderer.ts"
+        },
+        "ok": true,
+        "summary": "src/services/report-renderer.ts lines 1-81 of 81",
+        "durationMs": 1
+      },
+      {
+        "turn": 3,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/api/dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/api/dispatcher.ts lines 1-110 of 110",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/completion-notifier.ts"
+        },
+        "ok": true,
+        "summary": "src/events/completion-notifier.ts lines 1-34 of 34",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/notification-dispatcher.ts"
+        },
+        "ok": true,
+        "summary": "src/events/notification-dispatcher.ts lines 1-39 of 39",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "README.md"
+        },
+        "ok": true,
+        "summary": "README.md lines 1-58 of 58",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.0",
+          "path": "src/api/actions.ts",
+          "start_line": 16,
+          "end_line": 23
+        },
+        "ok": true,
+        "summary": "src/api/actions.ts lines 16-23 of 110",
+        "durationMs": 0
+      },
+      {
+        "turn": 4,
+        "name": "read_repository_file",
+        "arguments": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/api/actions.ts",
+          "start_line": 16,
+          "end_line": 23
+        },
+        "ok": true,
+        "summary": "src/api/actions.ts lines 16-23 of 110",
+        "durationMs": 0
+      },
+      {
+        "turn": 5,
+        "name": "submit_comparison",
+        "arguments": "(submission)",
+        "ok": true,
+        "summary": "accepted",
+        "durationMs": 4
+      }
+    ],
+    "repairRounds": 0,
+    "turns": 5,
+    "usage": {
+      "inputTokens": 45555,
+      "outputTokens": 2386,
+      "reasoningTokens": 14,
+      "totalTokens": 47941,
+      "cachedInputTokens": 27949
+    },
+    "durationMs": 42244,
+    "submission": {
+      "changeSummary": "v1.2.1 adds support-backlog to the accepted report templates and the shared renderer. It does not change how successful requests are metered or how usage is deduplicated.",
+      "commercialImpacts": [
+        {
+          "kind": "new_billable_capability",
+          "description": "A support-backlog request was rejected by the v1.2.0 API and could not generate billable usage. In v1.2.1 it can generate one billable unit ($1 at the approved rate) once any execution succeeds. Charges for existing templates are unchanged."
+        }
+      ],
+      "policyCompliance": "compliant",
+      "complianceRationale": "The metering path is shared by all templates. Successful execution renders and stores an artifact before emitting completion; metering ignores failed outcomes and records one unit against the original request ID. A replay keeps that request ID, and redelivery reaches the same usage key, which the ledger records only once. A new request gets a new ID even if its inputs match another request, so each independently successful request is billed separately. The approved policy therefore covers the new template without changing the price or billing unit.",
+      "affectedBehaviours": [
+        {
+          "customerActivity": "Submit a valid support-backlog request that succeeds, either initially or after a replay",
+          "baseCharge": "Not supported; $0.",
+          "headCharge": "$1 total for the original request, on its first successful execution.",
+          "allowedByPolicy": "yes"
+        },
+        {
+          "customerActivity": "Submit a support-backlog request that never has a successful execution",
+          "baseCharge": "Not supported; $0.",
+          "headCharge": "$0.",
+          "allowedByPolicy": "yes"
+        },
+        {
+          "customerActivity": "Successfully generate a report from an existing template, including first success after a failed attempt",
+          "baseCharge": "$1 total per original request; $0 if no attempt succeeds.",
+          "headCharge": "Unchanged: $1 total per original request; $0 if no attempt succeeds.",
+          "allowedByPolicy": "yes"
+        },
+        {
+          "customerActivity": "Replay an already successful request or receive duplicate completion notifications",
+          "baseCharge": "$0 additional for supported templates.",
+          "headCharge": "$0 additional for all supported templates, including support-backlog.",
+          "allowedByPolicy": "yes"
+        },
+        {
+          "customerActivity": "Submit two independent requests with identical inputs and succeed on both",
+          "baseCharge": "$2 total for an existing template; support-backlog was unavailable.",
+          "headCharge": "$2 total for any supported template, including support-backlog.",
+          "allowedByPolicy": "yes"
+        }
+      ],
+      "sourceReferences": [
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.0",
+          "path": "src/api/actions.ts",
+          "startLine": 20,
+          "endLine": 20,
+          "excerpt": "  template: z.enum([\"revenue-summary\", \"inventory-aging\", \"churn-cohort\"]),"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/api/actions.ts",
+          "startLine": 20,
+          "endLine": 20,
+          "excerpt": "  template: z.enum([\"revenue-summary\", \"inventory-aging\", \"churn-cohort\", \"support-backlog\"]),"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 24,
+          "endLine": 24,
+          "excerpt": "  \"support-backlog\": { title: \"Support backlog\", required: { queue: SLUG }, optional: { asOf: DAY, priority: PRIORITY }, baseRows: 30 },"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 65,
+          "endLine": 68,
+          "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-request-service.ts",
+          "startLine": 26,
+          "endLine": 33,
+          "excerpt": "  submit(input: SubmitReportRequest): { request: ReportRequest; execution: ReportExecution } {\n    this.store.getCustomer(input.customerId);\n    validateParameters(input.template, input.parameters);\n    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/execution-service.ts",
+          "startLine": 62,
+          "endLine": 72,
+          "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/execution-service.ts",
+          "startLine": 82,
+          "endLine": 85,
+          "excerpt": "    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/completion-notifier.ts",
+          "startLine": 24,
+          "endLine": 31,
+          "excerpt": "      executionId: execution.id,\n      requestId: execution.requestId,\n      customerId: execution.customerId,\n      outcome: execution.status,\n      occurredAt: this.clock.now(),\n    };\n    this.store.notifications.set(notification.notificationId, notification);\n    this.dispatcher.deliver(notification);"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 28,
+          "endLine": 37,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;\n  }\n\n  /** Re-sends the completion notification of an execution (e.g. after a webhook timeout). */\n  redeliverForExecution(executionId: string): NotificationDelivery {\n    const notification = this.store.notificationForExecution(executionId);\n    if (!notification) throw notFound(\"Completion notification for execution\", executionId);\n    return this.deliver(notification);"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 21,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n    const request = store.getRequest(execution.requestId);\n\n    // Usage is keyed by the report request: the first successful execution of a request\n    // records it, and later executions of the same request resolve to the same key.\n    ledger.record({\n      usageKey: `request:${request.id}`,\n      quantity: 1,\n      customerId: request.customerId,"
+        },
+        {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-ledger.ts",
+          "startLine": 20,
+          "endLine": 34,
+          "excerpt": "    const existing = this.store.usageRecords.find((r) => r.usageKey === input.usageKey);\n    if (existing) {\n      const entry: UsageLedgerEntry = {\n        usageKey: input.usageKey,\n        outcome: \"duplicate_ignored\",\n        usageRecordId: existing.id,\n        notificationId: input.notificationId,\n        deliveryId: input.deliveryId,\n        at,\n      };\n      this.store.usageLedgerEntries.push(entry);\n      return entry;\n    }\n    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"generated_reports\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+        }
+      ],
+      "evidenceType": "direct_code",
+      "missingEvidence": [
+        "The repository shows metered units, not the billing provider's configured rate or actual invoices. Dollar amounts apply the supplied $1 policy to those units."
+      ]
+    }
+  },
+  "citations": {
+    "total": 11,
+    "valid": 11,
+    "invalid": 0,
+    "checks": [
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.0",
+          "path": "src/api/actions.ts",
+          "startLine": 20,
+          "endLine": 20,
+          "excerpt": "  template: z.enum([\"revenue-summary\", \"inventory-aging\", \"churn-cohort\"]),"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/api/actions.ts",
+          "startLine": 20,
+          "endLine": 20,
+          "excerpt": "  template: z.enum([\"revenue-summary\", \"inventory-aging\", \"churn-cohort\", \"support-backlog\"]),"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 24,
+          "endLine": 24,
+          "excerpt": "  \"support-backlog\": { title: \"Support backlog\", required: { queue: SLUG }, optional: { asOf: DAY, priority: PRIORITY }, baseRows: 30 },"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-renderer.ts",
+          "startLine": 65,
+          "endLine": 68,
+          "excerpt": "  render(request: ReportRequest, execution: ReportExecution): ReportArtifact {\n    const def = REPORT_TEMPLATES[request.template];\n    const params = canonicalParameters(request.parameters);\n    const rowCount = def.baseRows + (parseInt(fnv1a(params).slice(0, 2), 16) % 17);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/report-request-service.ts",
+          "startLine": 26,
+          "endLine": 33,
+          "excerpt": "  submit(input: SubmitReportRequest): { request: ReportRequest; execution: ReportExecution } {\n    this.store.getCustomer(input.customerId);\n    validateParameters(input.template, input.parameters);\n    const request: ReportRequest = {\n      id: this.ids.next(\"req\"),\n      customerId: input.customerId,\n      template: input.template,\n      parameters: { ...input.parameters },"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/execution-service.ts",
+          "startLine": 62,
+          "endLine": 72,
+          "excerpt": "    if (result.outcome === \"succeeded\") {\n      const artifact = this.renderer.render(request, execution);\n      this.store.artifacts.set(artifact.id, artifact);\n      execution.artifactId = artifact.id;\n      request.latestArtifactId = artifact.id;\n    } else {\n      execution.failureReason = result.failureReason.trim();\n    }\n\n    this.updateRequestStatus(request);\n    this.notifier.executionFinished(execution);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/services/execution-service.ts",
+          "startLine": 82,
+          "endLine": 85,
+          "excerpt": "    const request = this.store.getRequest(source.requestId);\n    const pending = this.store.executionsForRequest(request.id).find((e) => !isTerminal(e.status));\n    if (pending) throw conflict(`Request ${request.id} already has execution ${pending.id} in progress`);\n    const execution = this.enqueue(request, \"replay\", { of: source.id, reason });"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/completion-notifier.ts",
+          "startLine": 24,
+          "endLine": 31,
+          "excerpt": "      executionId: execution.id,\n      requestId: execution.requestId,\n      customerId: execution.customerId,\n      outcome: execution.status,\n      occurredAt: this.clock.now(),\n    };\n    this.store.notifications.set(notification.notificationId, notification);\n    this.dispatcher.deliver(notification);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/events/notification-dispatcher.ts",
+          "startLine": 28,
+          "endLine": 37,
+          "excerpt": "    this.store.deliveries.push(delivery);\n    this.bus.publish(\"notification.delivered\", { notification, delivery });\n    return delivery;\n  }\n\n  /** Re-sends the completion notification of an execution (e.g. after a webhook timeout). */\n  redeliverForExecution(executionId: string): NotificationDelivery {\n    const notification = this.store.notificationForExecution(executionId);\n    if (!notification) throw notFound(\"Completion notification for execution\", executionId);\n    return this.deliver(notification);"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-metering.ts",
+          "startLine": 10,
+          "endLine": 21,
+          "excerpt": "  bus.subscribe(\"notification.delivered\", ({ notification, delivery }) => {\n    if (notification.outcome !== \"succeeded\") return;\n\n    const execution = store.getExecution(notification.executionId);\n    const request = store.getRequest(execution.requestId);\n\n    // Usage is keyed by the report request: the first successful execution of a request\n    // records it, and later executions of the same request resolve to the same key.\n    ledger.record({\n      usageKey: `request:${request.id}`,\n      quantity: 1,\n      customerId: request.customerId,"
+        },
+        "valid": true
+      },
+      {
+        "reference": {
+          "repository": "reportflow",
+          "revision": "v1.2.1",
+          "path": "src/billing/usage-ledger.ts",
+          "startLine": 20,
+          "endLine": 34,
+          "excerpt": "    const existing = this.store.usageRecords.find((r) => r.usageKey === input.usageKey);\n    if (existing) {\n      const entry: UsageLedgerEntry = {\n        usageKey: input.usageKey,\n        outcome: \"duplicate_ignored\",\n        usageRecordId: existing.id,\n        notificationId: input.notificationId,\n        deliveryId: input.deliveryId,\n        at,\n      };\n      this.store.usageLedgerEntries.push(entry);\n      return entry;\n    }\n    const record: UsageRecord = { ...input, id: this.ids.next(\"usg\"), meter: \"generated_reports\", recordedAt: at };\n    this.store.usageRecords.push(record);"
+        },
+        "valid": true
+      }
+    ]
+  }
+}

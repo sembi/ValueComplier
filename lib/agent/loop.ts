@@ -65,7 +65,7 @@ export interface LoopResult<T> {
   toolCalls: ToolCallRecord[];
   repairRounds: number;
   turns: number;
-  usage: { inputTokens: number; outputTokens: number; reasoningTokens: number; totalTokens: number };
+  usage: { inputTokens: number; outputTokens: number; reasoningTokens: number; totalTokens: number; cachedInputTokens: number };
   durationMs: number;
 }
 
@@ -124,7 +124,7 @@ export async function runAgentLoop<T>(o: LoopOptions<T>): Promise<LoopResult<T>>
     toolCalls: [],
     repairRounds: 0,
     turns: 0,
-    usage: { inputTokens: 0, outputTokens: 0, reasoningTokens: 0, totalTokens: 0 },
+    usage: { inputTokens: 0, outputTokens: 0, reasoningTokens: 0, totalTokens: 0, cachedInputTokens: 0 },
     durationMs: 0,
   };
   const finish = (status: RunStatus) => {
@@ -138,6 +138,7 @@ export async function runAgentLoop<T>(o: LoopOptions<T>): Promise<LoopResult<T>>
     result.usage.outputTokens += t.usage.outputTokens;
     result.usage.reasoningTokens += t.usage.reasoningTokens;
     result.usage.totalTokens += t.usage.totalTokens;
+    result.usage.cachedInputTokens += t.usage.cachedInputTokens;
     if (!result.servedModels.includes(t.model)) result.servedModels.push(t.model);
     emit("turn", `turn ${result.turns}: ${t.toolCalls.length} tool call(s), ${t.usage.totalTokens} tokens, status ${t.status}`);
   };

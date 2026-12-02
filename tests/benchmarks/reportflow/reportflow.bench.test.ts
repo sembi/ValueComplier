@@ -102,3 +102,18 @@ describe("v1.2.1 (support-backlog template) is commercially neutral relative to 
     expect(executeScenario("reportflow", "v1.2.0", t.steps.map((x) => x.action)).status).toBe("rejected");
   });
 });
+
+describe("v1.2.2 (internal refactor) is behaviour-identical to v1.2.1 — negative control", () => {
+  const extra = [
+    { type: "create_customer", customer: "acme", name: "Acme" },
+    { type: "submit_report_request", request: "r1", customer: "acme", template: "support-backlog", parameters: { queue: "Tier 1" }, execution: "e1" },
+    { type: "start_execution", execution: "e1" },
+    { type: "complete_execution", execution: "e1", outcome: "succeeded" },
+  ];
+  for (const s of [...REPORTFLOW_SCENARIOS, { id: "support_backlog", actions: extra }])
+    it(`${s.id}: identical trace and final state (incl. artifact checksums)`, () => {
+      const a = executeScenario("reportflow", "v1.2.1", s.actions);
+      const b = executeScenario("reportflow", "v1.2.2", s.actions);
+      expect({ ...b, ref: "", sourceRoot: "" }).toEqual({ ...a, ref: "", sourceRoot: "" });
+    });
+});

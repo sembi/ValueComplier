@@ -1,0 +1,47 @@
+{
+  "id": "creditstack",
+  "name": "CreditStack",
+  "description": "AI document-processing service",
+  "defaultBranch": "main",
+  "revisions": [
+    {
+      "ref": "v1.0.0",
+      "commit": "2f6b1e9",
+      "parent": null,
+      "author": "creditstack-core",
+      "date": "2026-06-30T08:55:21Z",
+      "message": "CreditStack 1.0: document upload, page processing, manual retries, credit ledger",
+      "changedFiles": []
+    },
+    {
+      "ref": "v1.1.0",
+      "commit": "8d3a7c4",
+      "parent": "v1.0.0",
+      "author": "creditstack-core",
+      "date": "2026-10-14T13:20:47Z",
+      "message": "Retry transient page failures automatically",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "README.md",
+        "package.json",
+        "src/config.ts",
+        "src/domain/processing-attempt.ts",
+        "src/index.ts",
+        "src/services/automatic-retry-service.ts"
+      ]
+    },
+    {
+      "ref": "v1.2.0",
+      "commit": "f91e0b5",
+      "parent": "v1.1.0",
+      "author": "creditstack-core",
+      "date": "2026-11-25T10:02:33Z",
+      "message": "Record credits per processed page (CS-418)",
+      "changedFiles": [
+        "CHANGELOG.md",
+        "package.json",
+        "src/billing/usage-metering.ts"
+      ]
+    }
+  ]
+}
