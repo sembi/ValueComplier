@@ -1,0 +1,30 @@
+{
+  "note": "Commercial owner's decisions for the end-to-end harness, written as plain text. They are mapped onto the investigation's findings by the policy compiler (LLM) and validated mechanically.",
+  "promise": "$1 per successfully generated report.",
+  "investigation": { "kind": "fresh", "mode": "quick", "revision": "v1.0.0" },
+  "testRevision": "v1.0.0",
+  "policies": [
+    {
+      "name": "once_per_request",
+      "decisions": [
+        "Charge $1 once per original customer report request that has at least one successful execution. A successful replay or re-run of the same request is not charged again.",
+        "A redelivered completion notification is never charged again.",
+        "Independent requests are separate reports and are each charged, even if their inputs are identical."
+      ]
+    },
+    {
+      "name": "per_successful_execution",
+      "decisions": [
+        "Charge $1 for every distinct successful execution, including each successful replay of a request.",
+        "A redelivered completion notification is never charged again."
+      ]
+    }
+  ],
+  "requests": [
+    "A report succeeds and the customer then replays it, and the replay also succeeds.",
+    "A report fails and a replay of it then succeeds.",
+    "The completion notification of a successful report is delivered twice."
+  ],
+  "stripePolicies": ["once_per_request", "per_successful_execution"],
+  "regression": { "base": "v1.0.0", "head": "v1.2.0", "policies": ["once_per_request"], "stripe": false }
+}

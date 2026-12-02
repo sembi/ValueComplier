@@ -1,0 +1,37 @@
+{
+  "note": "Commercial owner's decisions for the end-to-end harness, written as plain text. They are mapped onto the investigation's findings by the policy compiler (LLM) and validated mechanically.",
+  "promise": "$2 for every issue successfully resolved by AI.",
+  "investigation": { "kind": "recorded", "evidence": "evidence/investigations/inv_mx605n9p_dd0669.json" },
+  "testRevision": "v1.2.0",
+  "policies": [
+    {
+      "name": "restrictive",
+      "decisions": [
+        "Charge $2 when the AI resolved the issue without human involvement and the customer confirmed it.",
+        "Also charge when the AI executed an action that a human approved and the customer then confirmed. Approval alone is not human work.",
+        "Customer silence, including automatic closure after a period of inactivity, is not a resolution and is not charged.",
+        "Issues a human agent took over, and issues an agent closed without customer confirmation, are not charged.",
+        "If the customer reopens the issue within 24 hours of its resolution, the resolution is not charged.",
+        "Eligibility is judged from the facts at the moment the issue was resolved. Redelivering a notification later never changes eligibility, and duplicate deliveries are never charged twice.",
+        "Charge at most once per issue."
+      ]
+    },
+    {
+      "name": "permissive",
+      "decisions": [
+        "Charge $2 whenever a conversation that the AI answered, or in which the AI executed an approved action, is resolved: by customer confirmation, by automatic closure after 24 hours of customer silence, or by an agent closing it, including after a human takeover.",
+        "A resolution stays charged even if the customer later reopens the issue.",
+        "Eligibility is judged from the facts at the moment the issue was resolved, and duplicate deliveries are never charged twice.",
+        "Charge at most once per issue."
+      ]
+    }
+  ],
+  "requests": [
+    "The AI answers and the customer never replies; more than 48 hours pass.",
+    "An agent closes the issue before the AI has answered; the customer reopens it, the AI then answers, and the original closure notification is delivered again.",
+    "The AI answers, a human agent takes over and closes the issue.",
+    "The AI answers, the customer confirms, then reopens six hours later."
+  ],
+  "stripePolicies": ["restrictive", "permissive"],
+  "regression": { "base": "v1.1.0", "head": "v1.2.0", "policies": ["restrictive", "permissive"], "stripe": true, "stripePolicies": ["restrictive"] }
+}

@@ -1,0 +1,31 @@
+{
+  "note": "Commercial owner's decisions for the end-to-end harness, written as plain text. They are mapped onto the investigation's findings by the policy compiler (LLM) and validated mechanically.",
+  "promise": "$20 per month, including 100 document-processing credits. Additional credits cost $0.20 each.",
+  "investigation": { "kind": "fresh", "mode": "quick", "revision": "v1.1.0" },
+  "testRevision": "v1.1.0",
+  "policies": [
+    {
+      "name": "successful_pages",
+      "decisions": [
+        "A credit is consumed once for each distinct page that is successfully processed, however many attempts it took.",
+        "Failed attempts and retries, whether started by the customer or automatically by the platform, do not consume credits.",
+        "The plan is $20 per month including 100 credits; each additional credit costs $0.20."
+      ]
+    },
+    {
+      "name": "processing_attempts",
+      "decisions": [
+        "Every processing attempt consumes one credit, including failed attempts and automatic retries started by the platform.",
+        "The plan is $20 per month including 100 credits; each additional credit costs $0.20."
+      ]
+    }
+  ],
+  "requests": [
+    "70 pages were already processed earlier this month; then a 20-page document is processed in which 5 pages fail once with a timeout and are retried.",
+    "90 pages were already processed earlier this month; then a 20-page document is processed in which 5 pages fail once with a timeout and are retried.",
+    "99 pages were already processed earlier this month; then a 2-page document is processed successfully.",
+    "The completion notification of a processed page is delivered twice."
+  ],
+  "stripePolicies": ["successful_pages", "processing_attempts"],
+  "regression": { "base": "v1.0.0", "head": "v1.1.0", "policies": ["successful_pages", "processing_attempts"], "stripe": true, "stripePolicies": ["successful_pages"] }
+}
