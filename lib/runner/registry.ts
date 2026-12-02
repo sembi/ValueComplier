@@ -1,0 +1,26 @@
+/**
+ * Static registry of executable sample-application revisions.
+ * Static imports keep the executed source identical to the source exposed by the
+ * repository connector (see tests/connector) and make it bundleable for deployment.
+ */
+import * as reportflowV100 from "@/demo-repositories/reportflow/revisions/v1.0.0/src/index";
+import * as reportflowV110 from "@/demo-repositories/reportflow/revisions/v1.1.0/src/index";
+import * as reportflowV120 from "@/demo-repositories/reportflow/revisions/v1.2.0/src/index";
+import { reportFlowRevision } from "./adapters/reportflow";
+import type { SampleAppRevision } from "./types";
+
+const REVISIONS: SampleAppRevision[] = [
+  reportFlowRevision("v1.0.0", reportflowV100),
+  reportFlowRevision("v1.1.0", reportflowV110),
+  reportFlowRevision("v1.2.0", reportflowV120),
+];
+
+export function listRevisions(repoId?: string): SampleAppRevision[] {
+  return REVISIONS.filter((r) => !repoId || r.repoId === repoId);
+}
+
+export function getRevision(repoId: string, ref: string): SampleAppRevision {
+  const rev = REVISIONS.find((r) => r.repoId === repoId && r.ref === ref);
+  if (!rev) throw new Error(`Unknown revision ${repoId}@${ref}`);
+  return rev;
+}

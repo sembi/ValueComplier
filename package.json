@@ -13,7 +13,10 @@
     "test": "vitest run",
     "stripe:smoke": "tsx scripts/stripe-smoke-test.ts",
     "stripe:hybrid": "tsx scripts/stripe-hybrid-test.ts",
-    "stripe:clock": "tsx scripts/stripe-test-clock.ts"
+    "stripe:clock": "tsx scripts/stripe-test-clock.ts",
+    "manifest": "tsx scripts/build-source-manifest.ts",
+    "sandbox:reportflow": "tsx scripts/sandbox-reportflow.ts",
+    "prebuild": "tsx scripts/build-source-manifest.ts"
   },
   "dependencies": {
     "next": "16.4.6",

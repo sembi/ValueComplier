@@ -1,0 +1,1995 @@
+{
+  "label": "RECORDED SANDBOX RUN — ReportFlow usage → Stripe meter; invoice PREVIEWS, not finalized invoices",
+  "runId": "rf_mx5xior1_ogeeaw",
+  "recordedAt": "2026-12-02T09:37:30.069Z",
+  "frozenPolicy": "per_successful_request",
+  "alternativePolicy": "per_successful_execution",
+  "config": {
+    "meter": "mtr_test_61VrXbz9Jdo993iPY41BNNStq9YfzOWW",
+    "eventName": "vc_smoke_unit",
+    "price": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+    "unitAmount": 100
+  },
+  "poll": {
+    "maxAttempts": 18,
+    "intervalMs": 10000
+  },
+  "results": [
+    {
+      "caseId": "v1.0.0.s1_single_success",
+      "ref": "v1.0.0",
+      "scenarioId": "s1_single_success",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBsQ3sWrg1hd",
+        "subscriptionId": "sub_1Ui9vaBNNStq9Yfz3h0cEr62",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s1_single_success.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_O4GwmM5vYGXH5g",
+            "submittedAt": "2026-12-02T09:34:18.867Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51633,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9YfzQj13uAn3",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_u96B3RHNXCRRTH"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.s2_success_then_replay",
+      "ref": "v1.0.0",
+      "scenarioId": "s2_success_then_replay",
+      "application": {
+        "quantity": 2,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          },
+          {
+            "usageId": "usg_0002",
+            "usageKey": "execution:exe_0002",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBfXjfY5BghE",
+        "subscriptionId": "sub_1Ui9vaBNNStq9YfzDVq5I3eB",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s2_success_then_replay.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_wq9zFQt7kWGTmz",
+            "submittedAt": "2026-12-02T09:34:19.159Z"
+          },
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s2_success_then_replay.execution:exe_0002",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_9WklZnvjJUuZVD",
+            "submittedAt": "2026-12-02T09:34:19.478Z"
+          }
+        ],
+        "aggregate": 2,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51394,
+        "previewStatus": "settled",
+        "previewQuantity": 2,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9Yfzghq0ZU9o",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_GbXG7n8MoKReSt"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "overbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 2 > expected 1"
+          ]
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.s3_failure_then_replay",
+      "ref": "v1.0.0",
+      "scenarioId": "s3_failure_then_replay",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0002",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBulos0q13iH",
+        "subscriptionId": "sub_1Ui9vaBNNStq9YfzqYTp7OjU",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s3_failure_then_replay.execution:exe_0002",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_PuvoLxRFRNwt08",
+            "submittedAt": "2026-12-02T09:34:19.040Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 62190,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9Yfz6xqzdKiG",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_gVWOppXnZqhGxF"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.s4_identical_requests",
+      "ref": "v1.0.0",
+      "scenarioId": "s4_identical_requests",
+      "application": {
+        "quantity": 2,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:05:00.000Z",
+            "causedByStep": 4,
+            "causedByAction": "complete_execution"
+          },
+          {
+            "usageId": "usg_0002",
+            "usageKey": "execution:exe_0002",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "related": {
+              "requestId": "req_0002",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBXkr3Smvhyb",
+        "subscriptionId": "sub_1Ui9vaBNNStq9YfzyulIOBh1",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s4_identical_requests.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_mH7IVH46XnrgZ1",
+            "submittedAt": "2026-12-02T09:34:19.080Z"
+          },
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s4_identical_requests.execution:exe_0002",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_xuHOir3bsrQ5Hm",
+            "submittedAt": "2026-12-02T09:34:19.329Z"
+          }
+        ],
+        "aggregate": 2,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51923,
+        "previewStatus": "settled",
+        "previewQuantity": 2,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9YfzWgZpYNWh",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_OV8K8mP2E7mJfh"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.s5_all_attempts_fail",
+      "ref": "v1.0.0",
+      "scenarioId": "s5_all_attempts_fail",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBVZTu6opaWD",
+        "subscriptionId": "sub_1Ui9vaBNNStq9Yfzmwu9ngyz",
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 227,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9Yfza3f3xgjv",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_UrNlXvPZD11Vkx"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.0.0.s6_duplicate_notification",
+      "ref": "v1.0.0",
+      "scenarioId": "s6_duplicate_notification",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [
+          {
+            "step": 4,
+            "usageKey": "execution:exe_0001",
+            "outcome": "duplicate_ignored",
+            "usageId": "usg_0001",
+            "trigger": {
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0002"
+            },
+            "at": "2026-11-02T09:05:00.000Z"
+          }
+        ],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 2,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBIa2ha41QUf",
+        "subscriptionId": "sub_1Ui9vaBNNStq9YfzmHiPBqON",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.0.0.s6_duplicate_notification.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_dfNJO2z8PEtzq2",
+            "submittedAt": "2026-12-02T09:34:19.017Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51466,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhaBNNStq9YfzejBNrj7w",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_27vxet03TZFnBm"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s1_single_success",
+      "ref": "v1.1.0",
+      "scenarioId": "s1_single_success",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdBsPHQRyGOq0",
+        "subscriptionId": "sub_1Ui9vcBNNStq9YfzbNyE1UO8",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.1.0.s1_single_success.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_Mhw2JP4RUCkNPB",
+            "submittedAt": "2026-12-02T09:34:20.761Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 51501,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOhcBNNStq9YfzmZlyyAaN",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204040,
+            "periodEnd": 1798882440
+          }
+        ],
+        "previewRequestId": "req_U7Pi8k9dwGjC9S"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s2_success_then_replay",
+      "ref": "v1.1.0",
+      "scenarioId": "s2_success_then_replay",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdClWKJQ7jdOp",
+        "subscriptionId": "sub_1Ui9wRBNNStq9YfzHGhD2Ym1",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.1.0.s2_success_then_replay.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_MgNa2uEaVMywoc",
+            "submittedAt": "2026-12-02T09:35:12.262Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 62014,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiRBNNStq9Yfzv6HFrLr1",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_pdQtu7VORBYODZ"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 < expected 2"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s3_failure_then_replay",
+      "ref": "v1.1.0",
+      "scenarioId": "s3_failure_then_replay",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCWid3BbS38y",
+        "subscriptionId": "sub_1Ui9wRBNNStq9YfzFueTGbwb",
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 262,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiRBNNStq9YfzFn3M9rBs",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_14rZYYszpL68e0"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 0 < expected 1"
+          ]
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 0 < expected 1"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s4_identical_requests",
+      "ref": "v1.1.0",
+      "scenarioId": "s4_identical_requests",
+      "application": {
+        "quantity": 2,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:05:00.000Z",
+            "causedByStep": 4,
+            "causedByAction": "complete_execution"
+          },
+          {
+            "usageId": "usg_0002",
+            "usageKey": "execution:exe_0002",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "related": {
+              "requestId": "req_0002",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCD2bNCLKbfg",
+        "subscriptionId": "sub_1Ui9wSBNNStq9Yfz9u0VtnOq",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.1.0.s4_identical_requests.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_I61auy64xROCLC",
+            "submittedAt": "2026-12-02T09:35:12.575Z"
+          },
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.1.0.s4_identical_requests.execution:exe_0002",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_zBJUuGDQoiN82K",
+            "submittedAt": "2026-12-02T09:35:12.804Z"
+          }
+        ],
+        "aggregate": 2,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61916,
+        "previewStatus": "settled",
+        "previewQuantity": 2,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiSBNNStq9YfzHZDVwXm4",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_X6VN8Uzhb0Jc0J"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s5_all_attempts_fail",
+      "ref": "v1.1.0",
+      "scenarioId": "s5_all_attempts_fail",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCZNTwXSN67y",
+        "subscriptionId": "sub_1Ui9wSBNNStq9YfzeRbqBH7s",
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 239,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiSBNNStq9YfzECk75Yab",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_ytzqEpkNAueXwF"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.1.0.s6_duplicate_notification",
+      "ref": "v1.1.0",
+      "scenarioId": "s6_duplicate_notification",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "execution:exe_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [
+          {
+            "step": 4,
+            "usageKey": "execution:exe_0001",
+            "outcome": "duplicate_ignored",
+            "usageId": "usg_0001",
+            "trigger": {
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0002"
+            },
+            "at": "2026-11-02T09:05:00.000Z"
+          }
+        ],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 2,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCj8Xa6KvktD",
+        "subscriptionId": "sub_1Ui9wTBNNStq9Yfz0h3tgc4P",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.1.0.s6_duplicate_notification.execution:exe_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_CMubclx3d3RxdR",
+            "submittedAt": "2026-12-02T09:35:14.030Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 61949,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiTBNNStq9Yfzb2Cn2NHe",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_wogVq9l5WXWNx1"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s1_single_success",
+      "ref": "v1.2.0",
+      "scenarioId": "s1_single_success",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "request:req_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCNWCsn9Cf6O",
+        "subscriptionId": "sub_1Ui9wTBNNStq9Yfzb6sL0K6U",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s1_single_success.request:req_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_PeYjq5FxXzrtLG",
+            "submittedAt": "2026-12-02T09:35:14.388Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 62076,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiTBNNStq9Yfz8M9MZUFH",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_763NxJzXKi53Tu"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s2_success_then_replay",
+      "ref": "v1.2.0",
+      "scenarioId": "s2_success_then_replay",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "request:req_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [
+          {
+            "step": 6,
+            "usageKey": "request:req_0001",
+            "outcome": "duplicate_ignored",
+            "usageId": "usg_0001",
+            "trigger": {
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "at": "2026-11-02T09:07:00.000Z"
+          }
+        ],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdCDkHj4pjIlC",
+        "subscriptionId": "sub_1Ui9wUBNNStq9YfzCUNdT1No",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s2_success_then_replay.request:req_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_wlvRuXaO4Tyu7l",
+            "submittedAt": "2026-12-02T09:35:14.855Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 72125,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOiUBNNStq9YfzHIFktOj9",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_aimLi8qtcpOuh1"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "underbilling",
+          "cause": "application_logic",
+          "details": [
+            "quantity 1 < expected 2"
+          ]
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s3_failure_then_replay",
+      "ref": "v1.2.0",
+      "scenarioId": "s3_failure_then_replay",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "request:req_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdDDVHBMpGaxa",
+        "subscriptionId": "sub_1Ui9wcBNNStq9YfzTpPMBzcA",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s3_failure_then_replay.request:req_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_1nT9co9EwfwWWl",
+            "submittedAt": "2026-12-02T09:35:23.200Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 52012,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOicBNNStq9YfzLEFSxkRx",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204100,
+            "periodEnd": 1798882500
+          }
+        ],
+        "previewRequestId": "req_86kkKMj9YB1qQA"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s4_identical_requests",
+      "ref": "v1.2.0",
+      "scenarioId": "s4_identical_requests",
+      "application": {
+        "quantity": 2,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "request:req_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:05:00.000Z",
+            "causedByStep": 4,
+            "causedByAction": "complete_execution"
+          },
+          {
+            "usageId": "usg_0002",
+            "usageKey": "request:req_0002",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0002"
+            },
+            "related": {
+              "requestId": "req_0002",
+              "executionId": "exe_0002",
+              "notificationId": "ntf_0002",
+              "deliveryId": "dlv_0002"
+            },
+            "occurredAtSimulated": "2026-11-02T09:07:00.000Z",
+            "causedByStep": 6,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdDJXJLxBAY21",
+        "subscriptionId": "sub_1Ui9xTBNNStq9YfzH5uaawbC",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s4_identical_requests.request:req_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_67NHzF4jQICAW8",
+            "submittedAt": "2026-12-02T09:36:16.076Z"
+          },
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s4_identical_requests.request:req_0002",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_1quDBcwia0ldfx",
+            "submittedAt": "2026-12-02T09:36:16.380Z"
+          }
+        ],
+        "aggregate": 2,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 72219,
+        "previewStatus": "settled",
+        "previewQuantity": 2,
+        "previewAmount": 200,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOjTBNNStq9YfzwUc8O36z",
+            "description": "2 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 200,
+            "currency": "usd",
+            "quantity": 2,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204160,
+            "periodEnd": 1798882560
+          }
+        ],
+        "previewRequestId": "req_PtZwJmRSC4v5LC"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 2,
+            "amount": 200
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s5_all_attempts_fail",
+      "ref": "v1.2.0",
+      "scenarioId": "s5_all_attempts_fail",
+      "application": {
+        "quantity": 0,
+        "usage": [],
+        "ignoredDuplicates": [],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 6,
+            "notificationId": "ntf_0002",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0002"
+            },
+            "outcome": "failed",
+            "deliveredAt": "2026-11-02T09:07:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdDqYVlgSzyta",
+        "subscriptionId": "sub_1Ui9xTBNNStq9Yfz68899oHw",
+        "submissions": [],
+        "aggregate": 0,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 218,
+        "previewStatus": "settled",
+        "previewQuantity": 0,
+        "previewAmount": 0,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOjTBNNStq9YfzVRXBOWb7",
+            "description": "0 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 0,
+            "currency": "usd",
+            "quantity": 0,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204160,
+            "periodEnd": 1798882560
+          }
+        ],
+        "previewRequestId": "req_kzBTqyFVWZXzMu"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 0,
+            "amount": 0
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    },
+    {
+      "caseId": "v1.2.0.s6_duplicate_notification",
+      "ref": "v1.2.0",
+      "scenarioId": "s6_duplicate_notification",
+      "application": {
+        "quantity": 1,
+        "usage": [
+          {
+            "usageId": "usg_0001",
+            "usageKey": "request:req_0001",
+            "quantity": 1,
+            "source": {
+              "type": "report_request",
+              "id": "req_0001"
+            },
+            "related": {
+              "requestId": "req_0001",
+              "executionId": "exe_0001",
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0001"
+            },
+            "occurredAtSimulated": "2026-11-02T09:04:00.000Z",
+            "causedByStep": 3,
+            "causedByAction": "complete_execution"
+          }
+        ],
+        "ignoredDuplicates": [
+          {
+            "step": 4,
+            "usageKey": "request:req_0001",
+            "outcome": "duplicate_ignored",
+            "usageId": "usg_0001",
+            "trigger": {
+              "notificationId": "ntf_0001",
+              "deliveryId": "dlv_0002"
+            },
+            "at": "2026-11-02T09:05:00.000Z"
+          }
+        ],
+        "deliveries": [
+          {
+            "step": 3,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0001",
+            "deliveryAttempt": 1,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:04:00.000Z"
+          },
+          {
+            "step": 4,
+            "notificationId": "ntf_0001",
+            "deliveryId": "dlv_0002",
+            "deliveryAttempt": 2,
+            "subject": {
+              "type": "report_execution",
+              "id": "exe_0001"
+            },
+            "outcome": "succeeded",
+            "deliveredAt": "2026-11-02T09:05:00.000Z"
+          }
+        ]
+      },
+      "stripe": {
+        "customerId": "cus_VjdDr8glqIlU1q",
+        "subscriptionId": "sub_1Ui9xUBNNStq9Yfz9rTCu3fD",
+        "submissions": [
+          {
+            "identifier": "rf.rf_mx5xior1_ogeeaw.v1.2.0.s6_duplicate_notification.request:req_0001",
+            "value": 1,
+            "outcome": "accepted",
+            "stripeRequestId": "req_pn4tO4IjmP9kUX",
+            "submittedAt": "2026-12-02T09:36:16.925Z"
+          }
+        ],
+        "aggregate": 1,
+        "summaryStatus": "settled",
+        "summaryElapsedMs": 72404,
+        "previewStatus": "settled",
+        "previewQuantity": 1,
+        "previewAmount": 100,
+        "previewLines": [
+          {
+            "id": "il_tmp_1UtOjUBNNStq9YfzmFSjeLqr",
+            "description": "1 × ValueCompiler smoke: $1 per unit (at $1.00 / month)",
+            "amount": 100,
+            "currency": "usd",
+            "quantity": 1,
+            "priceId": "price_1Ui9eeBNNStq9YfzgpSkzWvk",
+            "periodStart": 1796204160,
+            "periodEnd": 1798882560
+          }
+        ],
+        "previewRequestId": "req_POnK3qNLYw8ScO"
+      },
+      "verdicts": {
+        "per_successful_request": {
+          "expected": {
+            "policy": "per_successful_request",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        },
+        "per_successful_execution": {
+          "expected": {
+            "policy": "per_successful_execution",
+            "quantity": 1,
+            "amount": 100
+          },
+          "outcome": "match",
+          "cause": "none",
+          "details": []
+        }
+      }
+    }
+  ]
+}

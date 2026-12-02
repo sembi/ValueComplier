@@ -47,3 +47,9 @@ Observations:
 - Poll meter summaries for "accepted unique submitted" (a technical target, not a commercial expectation) with a bounded budget (~2–3 min). On timeout → `inconclusive`.
 - Labels: `invoice_preview` for previews; finalized invoices only from test-clock runs.
 - Show "pending" in the live demo for ~1 min after submission; keep these recorded runs as clearly labeled backup evidence.
+
+## ReportFlow application usage → Stripe (`npm run sandbox:reportflow`)
+Run `rf_mx5xior1_ogeeaw`, 18 isolated customers on the existing $1 meter, concurrency 6, total
+wall time ~3 min 14 s. All 18 cases settled within the 18 × 10 s poll budget (aggregation
+51–72 s). Stripe aggregate == ReportFlow ledger quantity in every case. Preview totals:
+v1.0.0 $7.00, v1.1.0 $5.00, v1.2.0 $6.00. Details: `docs/REPORTFLOW.md`.

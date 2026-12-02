@@ -1,0 +1,525 @@
+{
+  "version": 1,
+  "repositories": [
+    {
+      "id": "reportflow",
+      "name": "ReportFlow",
+      "description": "Template-based business report generation service",
+      "defaultBranch": "main",
+      "revisions": [
+        {
+          "ref": "v1.0.0",
+          "commit": "4e1a9c2",
+          "parent": null,
+          "author": "reportflow-platform",
+          "date": "2026-08-14T15:02:11Z",
+          "message": "Record report usage on completion",
+          "changedFiles": [],
+          "sourceRoot": "demo-repositories/reportflow/revisions/v1.0.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "11412f3371e1ca7d929c2168606f1e8851897969bb684ea305b628470d19d486",
+              "bytes": 188,
+              "lines": 6
+            },
+            {
+              "path": "package.json",
+              "sha256": "9547beea9822dfed51a75b4d5274402f5071427bb8edf67369a950a35ab14090",
+              "bytes": 209,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "461f7bb1f63b48d3464662cd03b55ed0cb1628380cff04e7cc72354685f8c247",
+              "bytes": 2851,
+              "lines": 57
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "65776d5cb2222772fe8e9f1a349be16b1318b7c53a6ba98027f68717e89ddede",
+              "bytes": 667,
+              "lines": 24
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "3c986f3bc82999da999b376c3a6a680b41cbfe08285b0b7f3e2f69b1064254ab",
+              "bytes": 4276,
+              "lines": 110
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "24b51742a294e11f500b349910f090c27aa0efc604b92db6c0adc3f04f1478ac",
+              "bytes": 4707,
+              "lines": 110
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "701925834d566760a25cd33035a3d78e72ce35e3c8db07cc7cfa4ab2acd4a922",
+              "bytes": 1829,
+              "lines": 54
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "9d7c93469cdc36576d1ab842ab8751da919f0e0644a1500ac87d4819ddcf24cb",
+              "bytes": 1078,
+              "lines": 28
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "39e6df8955df806dcd79f632965f8cd6b4e63d91dd05d1decf6fb8793379b637",
+              "bytes": 101,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "c6ad4fa1dab7061f741169e0feeef9f88e325b659b4326770a242667c0225dee",
+              "bytes": 453,
+              "lines": 17
+            },
+            {
+              "path": "src/domain/report-artifact.ts",
+              "sha256": "4284267cb2e135d264c43774ee517477d8144e4130450de58bab3984083fc755",
+              "bytes": 266,
+              "lines": 12
+            },
+            {
+              "path": "src/domain/report-execution.ts",
+              "sha256": "c90d245ac9b9bbfbe7c83a0d6b4be1edd6109daffd9549498b78cbef87d798cf",
+              "bytes": 1202,
+              "lines": 41
+            },
+            {
+              "path": "src/domain/report-request.ts",
+              "sha256": "b90e336f437bdc30d98ca2ac5bb6a9e82c08dd0f3d75f191e6f291317a23109c",
+              "bytes": 965,
+              "lines": 30
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "d822e7e7edbbbc56a3749aca19fcdc88832192c7be19475c9be530c36946550f",
+              "bytes": 721,
+              "lines": 29
+            },
+            {
+              "path": "src/events/completion-notifier.ts",
+              "sha256": "fe24ce4c1a67ac430ced7371080e0c3bdf5156b259275f3b85799bb39990955f",
+              "bytes": 1413,
+              "lines": 34
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "51937a000aaa73c006db49ca4deee6698969aac418ddcc8a6da47715c2a5e6a1",
+              "bytes": 859,
+              "lines": 20
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "5f514019fdd5a239bc1d70f74915df3d9181d39b3911625efe5ef90a41c9093a",
+              "bytes": 1644,
+              "lines": 39
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "55b0b3ea8f3cb477d148c24c9471ab8af0950afc7c0bfcec85907ffc8ae8ee3c",
+              "bytes": 2530,
+              "lines": 51
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "13015bcd25e8bb24bd50eec0e8b5a1867a0b726941f1c964e31246b3c6850592",
+              "bytes": 168,
+              "lines": 8
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "6d9648e7b75dd601a67a9333663424e4349394706eb91ff2f1e3a3501d0b9c28",
+              "bytes": 940,
+              "lines": 23
+            },
+            {
+              "path": "src/services/execution-service.ts",
+              "sha256": "25b822af814653a426a0304fc68588b488ae013b19d3bbf64d0852d86018de82",
+              "bytes": 4559,
+              "lines": 109
+            },
+            {
+              "path": "src/services/report-renderer.ts",
+              "sha256": "e8ad41f0068c8273ccfe98e3b3a4933106fbd8ea5c89cee461115ae30f0c9257",
+              "bytes": 3159,
+              "lines": 79
+            },
+            {
+              "path": "src/services/report-request-service.ts",
+              "sha256": "44c9d4b0b160672a719e138f65b3fc92362c88c9cce3cf2b3b0ddd101f977e02",
+              "bytes": 1672,
+              "lines": 43
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "03a5a695663897d7710463a0257a874caad812287270c3c00f823052413f5125",
+              "bytes": 1759,
+              "lines": 45
+            }
+          ]
+        },
+        {
+          "ref": "v1.1.0",
+          "commit": "9b07d5e",
+          "parent": "v1.0.0",
+          "author": "reportflow-platform",
+          "date": "2026-10-03T10:41:57Z",
+          "message": "Exclude replayed executions from usage (SUP-2291)",
+          "changedFiles": [
+            "CHANGELOG.md",
+            "package.json",
+            "src/billing/usage-metering.ts"
+          ],
+          "sourceRoot": "demo-repositories/reportflow/revisions/v1.1.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "cb8161960efc19742afbba6e57ffdc99d36e6890e469abcb35bbefd190b0457f",
+              "bytes": 262,
+              "lines": 9
+            },
+            {
+              "path": "package.json",
+              "sha256": "d57972dd229fcdde65c63b6aef3c7e01b832e8c083d91450b436716cd63f8c19",
+              "bytes": 209,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "461f7bb1f63b48d3464662cd03b55ed0cb1628380cff04e7cc72354685f8c247",
+              "bytes": 2851,
+              "lines": 57
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "65776d5cb2222772fe8e9f1a349be16b1318b7c53a6ba98027f68717e89ddede",
+              "bytes": 667,
+              "lines": 24
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "3c986f3bc82999da999b376c3a6a680b41cbfe08285b0b7f3e2f69b1064254ab",
+              "bytes": 4276,
+              "lines": 110
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "24b51742a294e11f500b349910f090c27aa0efc604b92db6c0adc3f04f1478ac",
+              "bytes": 4707,
+              "lines": 110
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "701925834d566760a25cd33035a3d78e72ce35e3c8db07cc7cfa4ab2acd4a922",
+              "bytes": 1829,
+              "lines": 54
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "13969ee1e80ff2ebcd7fb89ffc80fd1da7196b4e3fd602bab9d7aa2cc5fbc86f",
+              "bytes": 1204,
+              "lines": 31
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "39e6df8955df806dcd79f632965f8cd6b4e63d91dd05d1decf6fb8793379b637",
+              "bytes": 101,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "c6ad4fa1dab7061f741169e0feeef9f88e325b659b4326770a242667c0225dee",
+              "bytes": 453,
+              "lines": 17
+            },
+            {
+              "path": "src/domain/report-artifact.ts",
+              "sha256": "4284267cb2e135d264c43774ee517477d8144e4130450de58bab3984083fc755",
+              "bytes": 266,
+              "lines": 12
+            },
+            {
+              "path": "src/domain/report-execution.ts",
+              "sha256": "c90d245ac9b9bbfbe7c83a0d6b4be1edd6109daffd9549498b78cbef87d798cf",
+              "bytes": 1202,
+              "lines": 41
+            },
+            {
+              "path": "src/domain/report-request.ts",
+              "sha256": "b90e336f437bdc30d98ca2ac5bb6a9e82c08dd0f3d75f191e6f291317a23109c",
+              "bytes": 965,
+              "lines": 30
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "d822e7e7edbbbc56a3749aca19fcdc88832192c7be19475c9be530c36946550f",
+              "bytes": 721,
+              "lines": 29
+            },
+            {
+              "path": "src/events/completion-notifier.ts",
+              "sha256": "fe24ce4c1a67ac430ced7371080e0c3bdf5156b259275f3b85799bb39990955f",
+              "bytes": 1413,
+              "lines": 34
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "51937a000aaa73c006db49ca4deee6698969aac418ddcc8a6da47715c2a5e6a1",
+              "bytes": 859,
+              "lines": 20
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "5f514019fdd5a239bc1d70f74915df3d9181d39b3911625efe5ef90a41c9093a",
+              "bytes": 1644,
+              "lines": 39
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "55b0b3ea8f3cb477d148c24c9471ab8af0950afc7c0bfcec85907ffc8ae8ee3c",
+              "bytes": 2530,
+              "lines": 51
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "13015bcd25e8bb24bd50eec0e8b5a1867a0b726941f1c964e31246b3c6850592",
+              "bytes": 168,
+              "lines": 8
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "6d9648e7b75dd601a67a9333663424e4349394706eb91ff2f1e3a3501d0b9c28",
+              "bytes": 940,
+              "lines": 23
+            },
+            {
+              "path": "src/services/execution-service.ts",
+              "sha256": "25b822af814653a426a0304fc68588b488ae013b19d3bbf64d0852d86018de82",
+              "bytes": 4559,
+              "lines": 109
+            },
+            {
+              "path": "src/services/report-renderer.ts",
+              "sha256": "e8ad41f0068c8273ccfe98e3b3a4933106fbd8ea5c89cee461115ae30f0c9257",
+              "bytes": 3159,
+              "lines": 79
+            },
+            {
+              "path": "src/services/report-request-service.ts",
+              "sha256": "44c9d4b0b160672a719e138f65b3fc92362c88c9cce3cf2b3b0ddd101f977e02",
+              "bytes": 1672,
+              "lines": 43
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "03a5a695663897d7710463a0257a874caad812287270c3c00f823052413f5125",
+              "bytes": 1759,
+              "lines": 45
+            }
+          ]
+        },
+        {
+          "ref": "v1.2.0",
+          "commit": "c53f810",
+          "parent": "v1.1.0",
+          "author": "reportflow-platform",
+          "date": "2026-11-19T17:26:40Z",
+          "message": "Meter usage per report request (SUP-2317)",
+          "changedFiles": [
+            "CHANGELOG.md",
+            "package.json",
+            "src/billing/usage-metering.ts"
+          ],
+          "sourceRoot": "demo-repositories/reportflow/revisions/v1.2.0",
+          "files": [
+            {
+              "path": "CHANGELOG.md",
+              "sha256": "26d749871618cc315c0ee0e4bd8f6fa2018fb78d143958a787fdd980f3c17570",
+              "bytes": 442,
+              "lines": 13
+            },
+            {
+              "path": "package.json",
+              "sha256": "3820b77278f7f634aa8a8548e35cae91f5f44cf7f2188d1269cf573ddc73b9be",
+              "bytes": 209,
+              "lines": 10
+            },
+            {
+              "path": "README.md",
+              "sha256": "461f7bb1f63b48d3464662cd03b55ed0cb1628380cff04e7cc72354685f8c247",
+              "bytes": 2851,
+              "lines": 57
+            },
+            {
+              "path": "src/activity/activity-log.ts",
+              "sha256": "65776d5cb2222772fe8e9f1a349be16b1318b7c53a6ba98027f68717e89ddede",
+              "bytes": 667,
+              "lines": 24
+            },
+            {
+              "path": "src/api/actions.ts",
+              "sha256": "3c986f3bc82999da999b376c3a6a680b41cbfe08285b0b7f3e2f69b1064254ab",
+              "bytes": 4276,
+              "lines": 110
+            },
+            {
+              "path": "src/api/dispatcher.ts",
+              "sha256": "24b51742a294e11f500b349910f090c27aa0efc604b92db6c0adc3f04f1478ac",
+              "bytes": 4707,
+              "lines": 110
+            },
+            {
+              "path": "src/billing/usage-ledger.ts",
+              "sha256": "701925834d566760a25cd33035a3d78e72ce35e3c8db07cc7cfa4ab2acd4a922",
+              "bytes": 1829,
+              "lines": 54
+            },
+            {
+              "path": "src/billing/usage-metering.ts",
+              "sha256": "68e06464abd6c71d0a20ac5b82fa9b3d1cfeafa878fcc95fc84f36a6d0b7ea42",
+              "bytes": 1314,
+              "lines": 31
+            },
+            {
+              "path": "src/domain/customer.ts",
+              "sha256": "39e6df8955df806dcd79f632965f8cd6b4e63d91dd05d1decf6fb8793379b637",
+              "bytes": 101,
+              "lines": 6
+            },
+            {
+              "path": "src/domain/errors.ts",
+              "sha256": "872d7a1b2c2db7addbcbb148b757f5626cc5945c7e1149b51a750e5cd271abe2",
+              "bytes": 780,
+              "lines": 24
+            },
+            {
+              "path": "src/domain/notification.ts",
+              "sha256": "c6ad4fa1dab7061f741169e0feeef9f88e325b659b4326770a242667c0225dee",
+              "bytes": 453,
+              "lines": 17
+            },
+            {
+              "path": "src/domain/report-artifact.ts",
+              "sha256": "4284267cb2e135d264c43774ee517477d8144e4130450de58bab3984083fc755",
+              "bytes": 266,
+              "lines": 12
+            },
+            {
+              "path": "src/domain/report-execution.ts",
+              "sha256": "c90d245ac9b9bbfbe7c83a0d6b4be1edd6109daffd9549498b78cbef87d798cf",
+              "bytes": 1202,
+              "lines": 41
+            },
+            {
+              "path": "src/domain/report-request.ts",
+              "sha256": "b90e336f437bdc30d98ca2ac5bb6a9e82c08dd0f3d75f191e6f291317a23109c",
+              "bytes": 965,
+              "lines": 30
+            },
+            {
+              "path": "src/domain/usage.ts",
+              "sha256": "d822e7e7edbbbc56a3749aca19fcdc88832192c7be19475c9be530c36946550f",
+              "bytes": 721,
+              "lines": 29
+            },
+            {
+              "path": "src/events/completion-notifier.ts",
+              "sha256": "fe24ce4c1a67ac430ced7371080e0c3bdf5156b259275f3b85799bb39990955f",
+              "bytes": 1413,
+              "lines": 34
+            },
+            {
+              "path": "src/events/event-bus.ts",
+              "sha256": "51937a000aaa73c006db49ca4deee6698969aac418ddcc8a6da47715c2a5e6a1",
+              "bytes": 859,
+              "lines": 20
+            },
+            {
+              "path": "src/events/notification-dispatcher.ts",
+              "sha256": "5f514019fdd5a239bc1d70f74915df3d9181d39b3911625efe5ef90a41c9093a",
+              "bytes": 1644,
+              "lines": 39
+            },
+            {
+              "path": "src/index.ts",
+              "sha256": "55b0b3ea8f3cb477d148c24c9471ab8af0950afc7c0bfcec85907ffc8ae8ee3c",
+              "bytes": 2530,
+              "lines": 51
+            },
+            {
+              "path": "src/platform/clock.ts",
+              "sha256": "13015bcd25e8bb24bd50eec0e8b5a1867a0b726941f1c964e31246b3c6850592",
+              "bytes": 168,
+              "lines": 8
+            },
+            {
+              "path": "src/platform/ids.ts",
+              "sha256": "115bd052348a1e1e6ce7c426ad0c1a635498f75c4ac2688e77ae5f93655a25cf",
+              "bytes": 421,
+              "lines": 15
+            },
+            {
+              "path": "src/services/customer-service.ts",
+              "sha256": "6d9648e7b75dd601a67a9333663424e4349394706eb91ff2f1e3a3501d0b9c28",
+              "bytes": 940,
+              "lines": 23
+            },
+            {
+              "path": "src/services/execution-service.ts",
+              "sha256": "25b822af814653a426a0304fc68588b488ae013b19d3bbf64d0852d86018de82",
+              "bytes": 4559,
+              "lines": 109
+            },
+            {
+              "path": "src/services/report-renderer.ts",
+              "sha256": "e8ad41f0068c8273ccfe98e3b3a4933106fbd8ea5c89cee461115ae30f0c9257",
+              "bytes": 3159,
+              "lines": 79
+            },
+            {
+              "path": "src/services/report-request-service.ts",
+              "sha256": "44c9d4b0b160672a719e138f65b3fc92362c88c9cce3cf2b3b0ddd101f977e02",
+              "bytes": 1672,
+              "lines": 43
+            },
+            {
+              "path": "src/store/in-memory-store.ts",
+              "sha256": "03a5a695663897d7710463a0257a874caad812287270c3c00f823052413f5125",
+              "bytes": 1759,
+              "lines": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

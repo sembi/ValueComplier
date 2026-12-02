@@ -1,0 +1,13 @@
+# Changelog
+
+## 1.2.0
+- Usage: usage is recorded per report request, keyed by the request id. Replays and
+  executions after a failure are attributed to the request they belong to (SUP-2317).
+
+## 1.1.0
+- Usage: replayed executions no longer record usage (SUP-2291).
+
+## 1.0.0
+- Report requests, executions and replays.
+- Completion notifications with at-least-once delivery.
+- Usage ledger: usage is recorded when report executions complete.
